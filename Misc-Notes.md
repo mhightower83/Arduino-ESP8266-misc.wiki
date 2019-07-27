@@ -1,0 +1,67 @@
+# ESP8266 Board Summary
+[here](https://tttapa.github.io/ESP8266/Chap04%20-%20Microcontroller.html) TODO: Need to verify internal pull-up and pull-down options against Expressive documentation.
+
+# Atomic Operators on ESP8266
+I tried to use an `std::atomic_exchange(&lock, 1)` function. The sketch compiles; however, it cannot link because of an "undefined reference to __atomic_exchange_4". Apparently, there are no [test-and-set instructions](https://github.com/esp8266/Arduino/pull/6039#issuecomment-490935483) on the ESP8266. So far it looks like, for memory exchanges that need to be atomic, you will need to disable and restore interrupts around the sensitive area.
+* For multi-architecture Arduino platforms, [this repo looks good](https://github.com/wizard97/SimplyAtomic). He creates an ATOMIC() macro similar to the ATOMIC_BLOCK() that is available for Arduino AVRs.
+* In the Arduino ESP8266 core the `interrupts.h` file has two class-based options for doing this:
+  * `InterruptsLock` - Disables all interrupts through level 15.
+    ```
+    {
+         InterruptLock lock;
+         // Do sensitive stuff with interrupts locked out.
+    }
+    // Back to normal interrupt operations in background.
+    ```
+  * A macro `AutoInterruptLock(level)` that defines a class inline, then uses it to start the process.
+    ```
+    {
+         AutoInterruptLock(3);  // Allows interrupt levels above 3
+         // Do sensitive stuff with interrupts up to 3 locked out.
+    }
+    // Back to normal interrupt operations in background.
+    ```
+  * Something like this also seems to compile down nicely:
+    ```
+    int interlocked_exchange_int(volatile int *target, int value) {
+        uint32_t ps = xt_rsil(15);
+        int oldValue = *target;
+        *target = value;
+        xt_wsr_ps(ps);
+        return oldValue;
+    }
+    ```
+
+# *String* Class - Use Considerations
+"In Libraries String use is not recommended by inexperienced programmers."
+
+[Based on Develo's comments:](https://github.com/esp8266/Arduino/issues/5886#issuecomment-473596808):
+The *String* class manages its own dynamic allocs internally, and the user must be aware of how it behaves in a tiny system like the ESP. Usage such as pass-by-value (Creates a copy, use pass by reference.) or long sequences of concats (Many small allocs causes heap fragmentation, use [`.reserve`](https://github.com/esp8266/Arduino/issues/5886#issuecomment-473593427).) are bad. Using when receiving chars and not knowing when the sequence ends is preferable to C-style manual handling of the dynamic allocs, so it's good.
+As a user, it can ease a whole lot of use cases, but you must be a responsible adult and use them correctly.
+* Use `.reserve` when many small `concat` operations may occur.
+* Pass by reference, not by value and use `const` when possible.
+* Starting with Core 2.5.0, Small String Optimization, SSO, was added. A *String* object can hold up to an [11 character string](https://github.com/esp8266/Arduino/pull/5690#issue-248304882) (+ '/0', 12 chars total) before an `alloc` is done.
+
+# WiFi Init Notes
+Start by extracting some interesting details from [Arduino ESP8266 Core Issue #1054](https://github.com/esp8266/Arduino/issues/1054#issuecomment-469923743) There are a lot more interesting points in this issue discussion.
+
+* Correct order Set `mode` before calling `softAP`. [[ref]](https://github.com/esp8266/Arduino/issues/1054#issuecomment-158611389)
+```
+WiFi.mode(WIFI_AP_STA);
+WiFi.softAP(ap_ssid, SecuritySettings.WifiAPKey);
+```
+* Only call these when there is a change in WiFi settings.
+```
+WiFi.mode(WIFI_STA);
+WiFi.begin(id, pass);
+```
+Each time these are done, the Espressif SDK writes these settings to flash memory. If these are done at every boot, depending on your frequency, this might result in some wear to these sectors of flash memory. [[ref]](https://github.com/esp8266/Arduino/issues/1054#issuecomment-158404894)
+
+* If I am reading this correctly, using `WiFi.persistent(false);` will result in using the SDK calls that do not save the WiFi credential information in flash. Thus a sketch that always calls WiFi.mode/WiFi.begin should be able to avoid wearing out the flash. [[ref]](https://github.com/esp8266/Arduino/issues/1054#issuecomment-158663415)
+
+* As it relates to the use of `WiFi.persistent(false);`, there is an interesting [code summary of `ESP8266WiFiGeneric.cpp`.](https://github.com/esp8266/Arduino/issues/1054#issuecomment-361566646) However, I miss the point he makes in his final summary. It implies a need to do a `WiFi.persistent(true);`. Maybe this is in the context of using DeepSleep. TODO: reread description.
+
+* Concerns of FLASH wear -
+Suggestion to use SPIFFS which has wear leveling built in. [[ref]](https://github.com/esp8266/Arduino/issues/1054#issuecomment-158611718)
+
+* Polymorphism -What is it? It would appear that C++ overloaded function calls would qualify as a simple form; however, there is much more to it than that. Needs more googling. [Hmm, this description of Polymorphism sounds good.](https://stackoverflow.com/a/40314797)The point to note, it cannot be used from an [ISR](https://github.com/markszabo/IRremoteESP8266/issues/634#issuecomment-472015378), when *vtables* are in flash.

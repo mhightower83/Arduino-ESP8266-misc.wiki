@@ -1,0 +1,16 @@
+Some References:
+* [ESP8266 SDK Getting Started Guide Version 3.1](https://www.espressif.com/sites/default/files/documentation/2a-esp8266-sdk_getting_started_guide_en.pdf)
+* [ESP8266 Non-OS SDK API Reference Version 3.0](https://www.espressif.com/sites/default/files/documentation/2C-ESP8266_Non_OS_SDK_API_Reference__EN.pdf)
+* [ESP8266 Reset Causes and Common Fatal Exception Causes](https://www.espressif.com/sites/default/files/documentation/esp8266_reset_causes_and_common_fatal_exception_causes_en.pdf)
+* [Expressif's ESP8266 Documents](https://www.espressif.com/en/support/download/documents)
+* [esp-open-sdk](https://github.com/pfalcon/esp-open-sdk)
+
+Pointers to lwIP stuff:
+* [lwIP wiki](http://lwip.wikia.com/wiki/LwIP_Wiki)
+* [m-lab lwIP](https://github.com/m-labs/lwip)
+* [m-labs/lwip/doc](https://github.com/m-labs/lwip/tree/master/doc)
+* [Self documentation of the source code, extracted from Git sources.](http://www.nongnu.org/lwip/2_0_x/index.html)
+* [esp82xx-nonos-linklayer](https://github.com/d-a-v/esp82xx-nonos-linklayer)
+
+Interesting Arduino ESP8266 Projects:
+* [fauxmoESP (Alexa support via Philips Hue)](https://bitbucket.org/xoseperez/fauxmoesp)

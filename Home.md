@@ -1,1 +1,26 @@
-Welcome to the Arduino-ESP8266-misc wiki!
+# Arduino IDE and ESP8266 - tweaks and more
+
+Some ESP8266 centric tweaks for the Arduino IDE setup, that I find useful. These methods in principle should have applications with other 3rd Party Board Manager selections.
+
+Global Sketch Specific Defines - [global defines](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/global-defines)
+
+Adds ESPurna as a board type with multiple board models. This gives a little more build control, when using the [ESPurna project](https://github.com/xoseperez/espurna/wiki), under the Arduino IDE - [ESPurna Build Aids](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/ESPurna-Build-Aids)
+
+Generate MAP or MAP Summary information of your build. In particular get the size of section `.text` (iram) - [ELF map](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/ELF-map)
+
+# Links to Some Useful Information
+[Arduino Build](https://github.com/arduino/arduino/wiki/build-process) - describes the Arduino build process
+
+[Arduino IDE 1.5 3rd party Hardware specification](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification) - descibes how to extend the Arduino build process. Defines the elements you can use in `board.local.txt` and `platform.local.txt`.
+
+Information on optimization found [here](http://www.instructables.com/id/Arduino-IDE-16x-compiler-optimisations-faster-code/)
+
+Arduino ESP8266 [core documentation](https://arduino-esp8266.readthedocs.io/en/latest/index.html)
+
+[A Beginner's Guide to the ESP8266, Pieter P, 08-03-2017-2017](https://tttapa.github.io/ESP8266/Chap01%20-%20ESP8266.html)
+
+[Kolban’s book on the ESP8266](http://neilkolban.com/tech/esp8266/)
+
+Look here for info on creating/managing libraries as well as other useful details for the Arduino-IDE: [Arduino Wiki](https://github.com/arduino/Arduino/wiki)
+
+
