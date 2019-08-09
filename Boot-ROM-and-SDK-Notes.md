@@ -1,0 +1,65 @@
+## Printing
+### `void ets_install_putc1(void * fn)`
+Installs a driver function to print a character.
+The driver function is defined as `void fn(int c);`.
+To ensure that printing can be handled from an ISR, the driver must be in IRAM or ROM.
+
+Notes:
+* Boot ROM function at `0x4000242c`
+* putc1 driver stored at `0x3fffdd48`
+* called by `ets_install_uart_printf()`
+* Proper handling of line ending characters `\n` and/or `\r` must be performed by the putc1 driver.
+  * eg. filter out `\r` occurances and print `\n` as `\r`,`\n`
+* No stack frame
+### `void ets_install_putc2(void * fn)`
+Installs a driver function to print a character.
+The driver function is defined as `void fn(int c);`.
+To ensure that printing can be handled from an ISR, the driver must be in IRAM or ROM.
+
+Notes:
+* Boot ROM function at `0x4000248c`
+* putc2 driver stored at `0x3fffdd4c`
+* called by `ets_install_uart_printf()`
+* Proper handling of line ending characters `\n` and/or `\r` must be performed by the putc2 driver.
+  * eg. filter out `\r` occurances and print `\n` as `\r`,`\n`
+* No stack frame
+### `void *ets_install_uart_printf(void)`
+Installs the default putc1 driver function.
+
+Notes:
+* Boot ROM function at `0x40002438`
+* Default putc1 driver `0x40001dcc`
+* Calls `ets_install_putc1()`
+* Happens to return the address of the default putc1 driver.
+* Stack frame
+### `void system_set_os_print(bool)`
+When true, enables SDK debug printing to the device installed at putc1.
+
+Notes:
+* SDK function
+* A 0 or 1 is stored at `0x3ffe8008`.
+### `bool system_get_os_print(void)`
+Returns a 1 when SDK debug printing is enabled otherwise it returns zero.
+
+Notes:
+* SDK function
+* Returns byte value from `0x3ffe8008`.
+* No stack frame
+### `int os_printf_plus(const char *fmt, ...)`
+Debug printf function. Output can be muted or enabled by calls to `system_set_print()`.
+
+Notes:
+* SDK IRAM function
+* Supports `fmt` in flash, flash string **must be align(4)**.
+* uses ~180 bytes of stack space
+* May call: `ets_strlen`, `ets_write_char`, `ets_vprintf`, `ets_memcpy`, `pvPortMalloc`, `vPortFree`, `xPortWantedSizeAlign`, `system_get_free_heap_size`
+* Will call _malloc_ if `fmt` is in flash.
+* Not sure of behavior when heap space is below size required.
+* Stack frame.
+### `void ets_write_char(int)`
+Prints a character with the installed/registered putc1 and putc2 drivers. If both drivers are present both are given the character to print.
+
+Notes:
+* Boot ROM function at `0x40001da0`
+* Registered driver addresses for _putc1_ `0x3fffdd48` and _putc2_ `0x3fffdd4c` are checked for null and skipped.
+* Stack frame
