@@ -32,14 +32,18 @@ Notes:
 * Calls `ets_install_putc1()`
 * Happens to return the address of the default putc1 driver.
 * Stack frame
-### `void system_set_os_print(bool)`
-When true, enables SDK debug printing to the device installed at putc1.
+### `void system_set_os_print(uint_t onoff)`
+Debug logging control. When enabled the SDK will print cryptic strings through the installed UART drivers.
+1 - enables SDK debug printing
+0 - disable printing debug logging
 
 Notes:
 * SDK function
 * A 0 or 1 is stored at `0x3ffe8008`.
-### `bool system_get_os_print(void)`
-Returns a 1 when SDK debug printing is enabled otherwise it returns zero.
+* onoff is evaluaded as 0 or not 0.
+* may not have stack frame
+### `uint8_t system_get_os_print(void)`
+Returns a 1 when SDK debug printing is enabled otherwise it returns 0.
 
 Notes:
 * SDK function
