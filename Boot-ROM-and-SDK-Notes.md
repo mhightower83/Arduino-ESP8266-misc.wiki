@@ -67,3 +67,12 @@ Notes:
 * Boot ROM function at `0x40001da0`
 * Registered driver addresses for _putc1_ `0x3fffdd48` and _putc2_ `0x3fffdd4c` are checked for null and skipped.
 * Stack frame
+### TODO: `int ets_printf(const char *fmt, ...)`
+Curious comment in `ESP8266_RTOS_SDK/components/esp8266/source/ets_printf.c`:
+> Re-write ets_printf in SDK side, since ets_printf in ROM will use a global
+variable which address is in heap region of SDK side. If use ets_printf in ROM,
+this variable maybe re-write when heap alloc and modification.
+
+The question I have is this a bug in the Boot ROM or did the RTOS SDK take over some of the data area assigned to the Boot ROM? I am still looking for the address that violates the heap space.
+
+
