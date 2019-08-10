@@ -34,9 +34,12 @@ Notes:
 * Stack frame
 ### `void uart_buff_switch(uint8_t uartno)`
 Use to select from UART0 or UART1 for printing.
+* 0 - selects UART0
+* 1 - selects UART1
 
 Notes:
-...
+* Boot ROM function at `0x400038a4`
+* Stack frame
 ### `int ets_uart_printf(const char *fmt, ...)`
 Uses Boot ROM default putc1 driver.
 Use `uart_buff_switch()` to select UART for printing.
@@ -49,7 +52,7 @@ Notes:
 
 ### `void system_set_os_print(uint_t onoff)`
 Debug logging control. When enabled the SDK will print cryptic strings through the installed UART drivers.
-1 - enables SDK debug printing
+1 - enables SDK debug logging
 0 - disable printing debug logging
 
 Notes:
@@ -70,6 +73,7 @@ Debug printf function. Output can be muted or enabled by calls to `system_set_pr
 Notes:
 * SDK IRAM function
 * Supports `fmt` in flash, flash string **must be align(4)**.
+* alias `os_printf`
 * uses ~180 bytes of stack space
 * May call: `ets_strlen`, `ets_write_char`, `ets_vprintf`, `ets_memcpy`, `pvPortMalloc`, `vPortFree`, `xPortWantedSizeAlign`, `system_get_free_heap_size`
 * Will call _malloc_ if `fmt` is in flash.
