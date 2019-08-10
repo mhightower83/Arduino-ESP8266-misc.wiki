@@ -24,7 +24,7 @@ Notes:
   * eg. filter out `\r` occurances and print `\n` as `\r`,`\n`
 * No stack frame
 ### `void *ets_install_uart_printf(void)`
-Installs the default putc1 driver function.
+Installs the default putc1 driver function. Use 
 
 Notes:
 * Boot ROM function at `0x40002438`
@@ -32,6 +32,21 @@ Notes:
 * Calls `ets_install_putc1()`
 * Happens to return the address of the default putc1 driver.
 * Stack frame
+### `void uart_buff_switch(uint8_t uartno)`
+Use to select from UART0 or UART1 for printing.
+
+Notes:
+...
+### `int ets_uart_printf(const char *fmt, ...)`
+Uses Boot ROM default putc1 driver.
+Use `uart_buff_switch()` to select UART for printing.
+
+Notes:
+* Boot ROM function at `0x40002438`
+* Default putc1 driver `0x40001dcc`
+* Uses `ets_vprintf()`
+* Stack frame
+
 ### `void system_set_os_print(uint_t onoff)`
 Debug logging control. When enabled the SDK will print cryptic strings through the installed UART drivers.
 1 - enables SDK debug printing
@@ -75,4 +90,8 @@ this variable maybe re-write when heap alloc and modification.
 
 The question I have is this a bug in the Boot ROM or did the RTOS SDK take over some of the data area assigned to the Boot ROM? I am still looking for the address that violates the heap space.
 
+This printf is just weird. Loads values from 0x0x3fffdd3c +12, +16, +20
+Best quess `ets_printf` supports print on putc1, putc2, and external_printf stuff.
 
+### `void ets_install_external_printf(arg1, arg2, arg3)` - Uknown - not used
+### `int ets_external_printf(...)` - Unkown - not used
