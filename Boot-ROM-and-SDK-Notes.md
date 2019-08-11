@@ -1,7 +1,7 @@
 ## Printing
 ### `void ets_install_putc1(void * fn)`
 Installs a driver function to print a character.
-The driver function is defined as `void fn(int c);`.
+The driver function is defined as `int fn(int c);`.
 To ensure that printing can be handled from an ISR, the driver must be in IRAM or ROM.
 
 Notes:
@@ -11,6 +11,7 @@ Notes:
 * Proper handling of line ending characters `\n` and/or `\r` must be performed by the putc1 driver.
   * eg. filter out `\r` occurances and print `\n` as `\r`,`\n`
 * No stack frame
+
 ### `void ets_install_putc2(void * fn)`
 Installs a driver function to print a character.
 The driver function is defined as `void fn(int c);`.
@@ -19,10 +20,47 @@ To ensure that printing can be handled from an ISR, the driver must be in IRAM o
 Notes:
 * Boot ROM function at `0x4000248c`
 * putc2 driver stored at `0x3fffdd4c`
-* called by `ets_install_uart_printf()`
+* called by `ets_install_external_printf()`
+* Boot ROM default putc2 driver function is at `0x400024a8`.
 * Proper handling of line ending characters `\n` and/or `\r` must be performed by the putc2 driver.
   * eg. filter out `\r` occurances and print `\n` as `\r`,`\n`
 * No stack frame
+
+### `int default_putc2(int c)`
+Default _putc2 driver. Special driver captures output to a buffer until the buffer is full.
+Don't see any code to set buffer ptr and length.
+
+This functions is weird and does not appear to be used by the SDK may be broken along with `ets_printf`
+
+See also:
+`void est_reset_printf_buf_len(void)`, `uint16_t est_get_printf_buf_remain_len(void)`, `ets_install_putc2`, `ets_printf`
+
+Notes:
+* Boot ROM default putc2 driver function is at `0x400024a8`.
+* `?????????? *((fn_t     *)0x3fffdd4c) 3fffdd3c + 16` registered putc2 function
+* `?????????? *((uint32_t *)0x3fffdd54) 3fffdd3c + 24` 3rd argument of `ets_install_external_printf` call
+* `buffer_len *((uint16_t *)0x3fffdd58) 3fffdd3c + 28`
+* `buffer_ptr *((uint32_t *)0x3fffdd5c) 3fffdd3c + 32`
+* `?????????? *((uint32_t *)0x3fffdd60) 3fffdd3c + 36`
+* no stack frame
+
+### `void est_reset_printf_buf_len(void)`
+Reset available for write buffer length. No furthur writing will occur.
+
+Notes:
+* `*((uint16_t *)0x3fffdd58) = 0; // buffer_len @ 3fffdd3c + 28`
+* no stack frame
+
+### `uint16_t est_get_printf_buf_remain_len(void)`
+Get free space in buffer for putc2 to write.
+
+Returns:
+* unsigned short, number of bytes free in buffer
+
+Notes:
+* `return *((uint16_t *)0x3fffdd58); // buffer_len @ 3fffdd3c + 28`
+* no stack frame
+
 ### `void *ets_install_uart_printf(void)`
 Installs the default putc1 driver function. Use 
 
@@ -32,6 +70,14 @@ Notes:
 * Calls `ets_install_putc1()`
 * Happens to return the address of the default putc1 driver.
 * Stack frame
+
+### `int ets_putc(int ch)`
+A wrapper for `uart_tx_one_char()`. Prints character ch on the selected UART. At boot the selected UART defaults to UART0. This selection can be change through calls to `uart_buff_switch()`.
+
+Notes:
+* Boot ROM function at `0x40002be8`
+* defines a stack frame
+
 ### `void uart_buff_switch(uint8_t uartno)`
 Use to select from UART0 or UART1 for printing.
 * 0 - selects UART0
@@ -40,6 +86,7 @@ Use to select from UART0 or UART1 for printing.
 Notes:
 * Boot ROM function at `0x400038a4`
 * Stack frame
+
 ### `int ets_uart_printf(const char *fmt, ...)`
 Uses Boot ROM default putc1 driver.
 Use `uart_buff_switch()` to select UART for printing.
@@ -79,6 +126,7 @@ Notes:
 * Will call _malloc_ if `fmt` is in flash.
 * Not sure of behavior when heap space is below size required.
 * Stack frame.
+
 ### `void ets_write_char(int)`
 Prints a character with the installed/registered putc1 and putc2 drivers. If both drivers are present both are given the character to print.
 
@@ -86,6 +134,7 @@ Notes:
 * Boot ROM function at `0x40001da0`
 * Registered driver addresses for _putc1_ `0x3fffdd48` and _putc2_ `0x3fffdd4c` are checked for null and skipped.
 * Stack frame
+
 ### TODO: `int ets_printf(const char *fmt, ...)`
 Curious comment in `ESP8266_RTOS_SDK/components/esp8266/source/ets_printf.c`:
 > Re-write ets_printf in SDK side, since ets_printf in ROM will use a global
@@ -99,3 +148,5 @@ Best quess `ets_printf` supports print on putc1, putc2, and external_printf stuf
 
 ### `void ets_install_external_printf(arg1, arg2, arg3)` - Uknown - not used
 ### `int ets_external_printf(...)` - Unkown - not used
+Uses mystery function at `0x3fffdd50`
+Uses putc2 driver.
