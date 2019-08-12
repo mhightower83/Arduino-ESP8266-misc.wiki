@@ -6,7 +6,7 @@ To ensure that printing can be handled from an ISR, the driver must be in IRAM o
 
 Notes:
 * Boot ROM function at `0x4000242c`
-* putc1 driver stored at `0x3fffdd48`
+* putc1 driver stored at `0x3fffdd48`, `0x3fffdd3c + 12`
 * called by `ets_install_uart_printf()`
 * Proper handling of line ending characters `\n` and/or `\r` must be performed by the putc1 driver.
   * eg. filter out `\r` occurances and print `\n` as `\r`,`\n`
@@ -19,7 +19,7 @@ To ensure that printing can be handled from an ISR, the driver must be in IRAM o
 
 Notes:
 * Boot ROM function at `0x4000248c`
-* putc2 driver stored at `0x3fffdd4c`
+* putc2 driver stored at `0x3fffdd4c`, `0x3fffdd3c + 16`
 * called by `ets_install_external_printf()`
 * Boot ROM default putc2 driver function is at `0x400024a8`.
 * Proper handling of line ending characters `\n` and/or `\r` must be performed by the putc2 driver.
@@ -37,7 +37,9 @@ See also:
 
 Notes:
 * Boot ROM default putc2 driver function is at `0x400024a8`.
+* `?????????? *((fn_t     *)0x3fffdd48) 3fffdd3c + 12` registered putc1 function
 * `?????????? *((fn_t     *)0x3fffdd4c) 3fffdd3c + 16` registered putc2 function
+* `?????????? *((uint32_t *)0x3fffdd50) 3fffdd3c + 20` 1st argument of `ets_install_external_printf` call
 * `?????????? *((uint32_t *)0x3fffdd54) 3fffdd3c + 24` 3rd argument of `ets_install_external_printf` call
 * `buffer_len *((uint16_t *)0x3fffdd58) 3fffdd3c + 28`
 * `buffer_ptr *((uint32_t *)0x3fffdd5c) 3fffdd3c + 32`
@@ -147,7 +149,7 @@ The question I have is this a bug in the Boot ROM or did the RTOS SDK take over 
 This printf is just weird. Loads values from 0x0x3fffdd3c +12, +16, +20
 Best quess `ets_printf` supports print on putc1, putc2, and external_printf stuff.
 
-### `void ets_install_external_printf(arg1, arg2, arg3)` - Uknown - not used
+### `void ets_install_external_printf(arg1, void *_putc2, arg3)` - Uknown - not used
 ### `int ets_external_printf(...)` - Unkown - not used
 Uses mystery function at `0x3fffdd50`
 Uses putc2 driver.
