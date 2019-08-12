@@ -116,6 +116,7 @@ Notes:
 * No stack frame
 ### `int os_printf_plus(const char *fmt, ...)`
 Debug printf function. Output can be muted or enabled by calls to `system_set_print()`.
+If `fmt` is in flash a check is made to see if there is enough heap space to handle copying from flash to DRAM. If not an attempt is made to copy `fmt` to a small buffer in the stack.
 
 Notes:
 * SDK IRAM function
