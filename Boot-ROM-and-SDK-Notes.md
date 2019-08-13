@@ -21,7 +21,7 @@ There are many _printf_ functions int the Boot ROM and SDK most if not all use `
 
 ### `void ets_install_putc1( void (* pfn)(char c) )`
 Installs a `character print driver` function to print a character.
-The POSIX form of this driver is seen defined as `int fn(int c);`. That will work with casting.
+This function is similar to `int putchar(int c)` found in Linux.
 To ensure that printing can be handled from an ISR, the driver must be in IRAM or ROM.
 
 Notes:
@@ -36,7 +36,7 @@ Notes:
 
 ### `void ets_install_putc2( void (* pfn)(char c) )`
 Installs a `character print driver` function to print a character.
-The POSIX form of this driver is seen defined as `int fn(int c);`. That will work with casting.
+This function is similar to `int putchar(int c)` found in Linux.
 To ensure that printing can be handled from an ISR, the driver must be in IRAM or ROM.
 
 Notes:
