@@ -108,6 +108,7 @@ See also:
 Notes:
 * Boot ROM function address `0x40003f4c`
 * Returns UartDevice address `0x3fffde10`
+* Issue, The data presented may not be true. The hardware can be reconfigured without `UartDev` being updated. eg. baud rate, bits, etc. If one UART is configured differently from the other, then even a call to `uart_buff_switch` can result in a mismatch of parameters, aside from the one or two that it sets.
 * no stack frame
 
 ### `int ets_putc(int ch)`
@@ -118,7 +119,7 @@ Notes:
 * defines a stack frame
 
 ### `void uart_buff_switch(uint8_t uart_no)`
-This API only works with the internal `default_putc1` driver and updates entries in UartDev, `(0x0x3fffde10)`.
+This API updates entries in UartDev, `(0x0x3fffde10)`, which in turn are referenced by the internal `default_putc1` driver and in turn `uart_tx_one_char`.
 
 Use to select from UART0 or UART1 for printing.
 * 0 - Selects UART0, and clears RX FIFO.
