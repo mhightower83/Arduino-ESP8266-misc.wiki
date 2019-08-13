@@ -51,47 +51,6 @@ Notes:
 * pointer to registered putc1 print driver. *((fn_t     *)0x3fffdd48) 3fffdd3c + 12`
 * no stack frame
 
-<!--
-<del>
-### `int default_putc2(int c)`
-Default putc2 driver. Special driver captures output to a buffer until the buffer is full.
-Don't see any code to set buffer pointer or its length.
-
-This functions is weird and does not appear to be used by the SDK may be broken along with `ets_printf`
-
-See also:
-`void est_reset_printf_buf_len`, `uint16_t est_get_printf_buf_remain_len`, `ets_install_putc2`, `ets_printf`
-
-Notes:
-* Boot ROM default putc2 driver function is at `0x400024a8`.
-* `?????????? *((fn_t     *)0x3fffdd48) 3fffdd3c + 12` registered putc1 function
-* `?????????? *((fn_t     *)0x3fffdd4c) 3fffdd3c + 16` registered putc2 function
-* `?????????? *((uint32_t *)0x3fffdd50) 3fffdd3c + 20` 1st argument of `ets_install_external_printf` call
-* `?????????? *((uint32_t *)0x3fffdd54) 3fffdd3c + 24` 3rd argument of `ets_install_external_printf` call
-* `buffer_len *((uint16_t *)0x3fffdd58) 3fffdd3c + 28`
-* `buffer_ptr *((uint32_t *)0x3fffdd5c) 3fffdd3c + 32`
-* `?????????? *((uint32_t *)0x3fffdd60) 3fffdd3c + 36`
-* no stack frame
-
-### `void est_reset_printf_buf_len(void)`
-Reset available for write buffer length. No furthur writing will occur.
-
-Notes:
-* `*((uint16_t *)0x3fffdd58) = 0; // buffer_len @ 3fffdd3c + 28`
-* no stack frame
-
-### `uint16_t est_get_printf_buf_remain_len(void)`
-Get free space in buffer for putc2 to write.
-
-Returns:
-* unsigned short, number of bytes free in buffer
-
-Notes:
-* `return *((uint16_t *)0x3fffdd58); // buffer_len @ 3fffdd3c + 28`
-* no stack frame
-</del>
--->
-
 ### `void *ets_install_uart_printf(void)`
 Installs the default putc1 driver function. Use 
 
@@ -159,16 +118,28 @@ Notes:
 * Not sure of behavior when heap space is below size required.
 * Stack frame.
 
-### `void ets_write_char(int)`
-Prints a character with the installed/registered putc1 and putc2 drivers. If both drivers are present both are given the character to print.
+### `void ets_write_char(int c)`
+A simple function that calls the registered print drive callback functions, _putc1_, then _putc2_. If their registry entry is NULL, they are skipped.
+
+Parameter:
+c - character to be printed
+
+Returns:
+void
+
+See also:
+ets_install_putc1, ets_install_putc2, default_putc1, default_putc2
+
+Used by:
+`ets_printf`
 
 Notes:
 * Boot ROM function at `0x40001da0`
 * Registered driver addresses for _putc1_ `0x3fffdd48` and _putc2_ `0x3fffdd4c` are checked for null and skipped.
+* Assumes `character driver functions` have void returns.
+* If the `character driver functions` return the character they were given then `ets_write_char` could be declared type `int` and the printed character would be returned.
 * Stack frame
 
-<!--
-<del>
 ### TODO: `int ets_printf(const char *fmt, ...)`
 Curious comment in `ESP8266_RTOS_SDK/components/esp8266/source/ets_printf.c`:
 > Re-write ets_printf in SDK side, since ets_printf in ROM will use a global
@@ -180,9 +151,83 @@ The question I have is this a bug in the Boot ROM or did the RTOS SDK take over 
 This printf is just weird. Loads values from 0x0x3fffdd3c +12, +16, +20
 Best quess `ets_printf` supports print on putc1, putc2, and external_printf stuff.
 
-### `void ets_install_external_printf(arg1, void *_putc2, arg3)` - Uknown - not used
+### `void ets_install_external_printf(void pre_cb(...), ...)`
+```cpp
+void ets_install_external_printf(
+   void pre_printf_callback(uint16_t *length, char *buffer, void *context),
+   void _putc2(int c), 
+   void post_printf_callback(void *context))
+```
+
+`void pre_printf_callback(uint16_t *length, char *buffer, void *context);`
+* The buffer length and buffer pointer are required.
+* The variable `context` is supplied to the post-printf callback function. It must be a non-zero value or the CB will not be called.
+
+`void _putc2(int c);` Optional - a default putc2 driver will be supplied if this is NULL.
+
+`void post_printf_callback(void *context);` For a reliable system this option is required!
+* Required if _pre-printf_ function is supplied.
+* This function *MUST* reset buffer pointer and length to ensure no more writing to the buffer address occurs after this function exits! Failure to do so may result in heap corruption and other disasters.
+
+Examples:
+```cpp
+void pre_prinf_cb(uint16_t *len, char **pC, void **pContext) {
+  size_t constexpr sz = 128;
+  *pC = zalloc(sz);
+  *len = sz;
+  *pContext = (void *)pC;
+}
+void post_printf_cb(void *pContext) { 
+  *((char **)pContext) = NULL;
+  est_reset_printf_buf_len();
+}
+ets_install_external_printf(pre_prinf_cb, NULL, post_printf_cb);
+ets_printf("this is fun\n");
+ets_install_external_printf(NULL, NULL, NULL); // clear external prinf
+```
+
+Notes:
+* calls to `ets_install_external_printf` must be done with IRQ disabled!
+* at completion, the _post-printf_ callback, must reset the buffer length to ensure no further use is made of the buffer pointer.
+
 ### `int ets_external_printf(...)` - Unkown - not used
 Uses mystery function at `0x3fffdd50`
 Uses putc2 driver.
-</del>
--->
+
+### `int default_putc2(int c)`
+Default putc2 driver. Special driver captures output to a buffer until the buffer is full.
+Buffer pointer setup and length is set by a pre-printf callback function supplied as the 1st argument to `ets_install_external_printf`.
+
+This functions is weird and does not appear to be used by the SDK may be broken along with `ets_printf`
+OR very misunderstood :)
+
+See also:
+`void est_reset_printf_buf_len`, `uint16_t est_get_printf_buf_remain_len`, `ets_install_putc2`, `ets_printf`
+
+Notes:
+* Boot ROM default putc2 driver function is at `0x400024a8`.
+* `??????????    *((fn_t     *)0x3fffdd48) 3fffdd3c + 12` registered putc1 function
+* `??????????    *((fn_t     *)0x3fffdd4c) 3fffdd3c + 16` registered putc2 function
+* `pre CB        *((uint32_t *)0x3fffdd50) 3fffdd3c + 20` 1st argument of `ets_install_external_printf` call
+* `post CB       *((uint32_t *)0x3fffdd54) 3fffdd3c + 24` 3rd argument of `ets_install_external_printf` call
+* `buffer_len    *((uint16_t *)0x3fffdd58) 3fffdd3c + 28`
+* `buffer_ptr    *((uint32_t *)0x3fffdd5c) 3fffdd3c + 32`
+* `post CB data  *((uint32_t *)0x3fffdd60) 3fffdd3c + 36`
+* no stack frame
+
+### `void est_reset_printf_buf_len(void)`
+Reset available for write buffer length. No furthur writing will occur.
+
+Notes:
+* `*((uint16_t *)0x3fffdd58) = 0; // buffer_len @ 3fffdd3c + 28`
+* no stack frame
+
+### `uint16_t est_get_printf_buf_remain_len(void)`
+Get free space in buffer for putc2 to write.
+
+Returns:
+* unsigned short, number of bytes free in buffer
+
+Notes:
+* `return *((uint16_t *)0x3fffdd58); // buffer_len @ 3fffdd3c + 28`
+* no stack frame
