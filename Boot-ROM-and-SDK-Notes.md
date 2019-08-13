@@ -1,20 +1,30 @@
+# WIP - some information has not been verified.
 ## Printing
+There are two UARTs: 0 and 1. They are not equal. UART0 has both a TX and RX pin available. UART1 only has the TX pin available. UART1's RX pin was reassigned so that an external FLASH chip could be supported. Device programming happens with UART0. UART0 is also the default serial device when the ESP8266 boots. It always reports boot status messages at startup. UART1 is considered an optional debug output/printer port.
+
+There are many _printf_ functions int the Boot ROM and SDK most if not all use `ets_vprintf()` to complete the task. `ets_vprintf()` argument list is **not** modeled after the POSIX `vprintf()` that you may be familiar with. This _printf_ differs by having a `character print driver` as the 1st argument. The ESP8266 RTOS SDK maps its Boot ROM function address to `ets_io_vprintf()` which I think is a more appropriate name.
+
+
+
 ### `void ets_install_putc1(void * fn)`
-Installs a driver function to print a character.
-The driver function is defined as `int fn(int c);`.
+Installs a `character print driver` function to print a character.
+This driver function is often defined as `int fn(int c);`. 
+You may see it as `void fn(char c)` or `void fn(int c)` 
 To ensure that printing can be handled from an ISR, the driver must be in IRAM or ROM.
 
 Notes:
 * Boot ROM function at `0x4000242c`
 * putc1 driver stored at `0x3fffdd48`, `0x3fffdd3c + 12`
 * called by `ets_install_uart_printf()`
+* Boot ROM default putc1 driver function is at `0x40001dcc`.
 * Proper handling of line ending characters `\n` and/or `\r` must be performed by the putc1 driver.
   * eg. filter out `\r` occurances and print `\n` as `\r`,`\n`
 * No stack frame
 
 ### `void ets_install_putc2(void * fn)`
-Installs a driver function to print a character.
-The driver function is defined as `void fn(int c);`.
+Installs a `character print driver` function to print a character.
+This driver function is often defined as `int fn(int c);`. 
+You may see it as `void fn(char c)` or `void fn(int c)` 
 To ensure that printing can be handled from an ISR, the driver must be in IRAM or ROM.
 
 Notes:
@@ -26,14 +36,26 @@ Notes:
   * eg. filter out `\r` occurances and print `\n` as `\r`,`\n`
 * No stack frame
 
+
+### `int default_putc1(int c)`
+Default _putc1 driver.
+
+See also:
+`uart_buff_switch`, `ets_install_putc1`, `ets_install_uart_printf`, `ets_printf`
+
+Notes:
+* Boot ROM default putc1 driver function address `0x40001dcc`.
+* pointer to registered putc1 print driver. *((fn_t     *)0x3fffdd48) 3fffdd3c + 12`
+* no stack frame
+
 ### `int default_putc2(int c)`
-Default _putc2 driver. Special driver captures output to a buffer until the buffer is full.
-Don't see any code to set buffer ptr and length.
+Default putc2 driver. Special driver captures output to a buffer until the buffer is full.
+Don't see any code to set buffer pointer or its length.
 
 This functions is weird and does not appear to be used by the SDK may be broken along with `ets_printf`
 
 See also:
-`void est_reset_printf_buf_len(void)`, `uint16_t est_get_printf_buf_remain_len(void)`, `ets_install_putc2`, `ets_printf`
+`void est_reset_printf_buf_len`, `uint16_t est_get_printf_buf_remain_len`, `ets_install_putc2`, `ets_printf`
 
 Notes:
 * Boot ROM default putc2 driver function is at `0x400024a8`.
