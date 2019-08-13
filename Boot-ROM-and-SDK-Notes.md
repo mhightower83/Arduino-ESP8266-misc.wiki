@@ -118,17 +118,18 @@ Notes:
 * defines a stack frame
 
 ### `void uart_buff_switch(uint8_t uart_no)`
-This API only works with the internal `default_putc1` driver.
+This API only works with the internal `default_putc1` driver. This API updates entries in UartDev, (0x0x3fffde10).
 
 Use to select from UART0 or UART1 for printing.
 * 0 - Selects UART0, and clears RX FIFO.
 * 1 - selects UART1
 
 Supports:
-{ ets_install_uart_printf`, `ets_uart_printf`, `default_putc1` }, `ets_putc`, `uart_tx_one_char`
+{ ets_install_uart_printf`, `ets_uart_printf`, `default_putc1` }, `ets_putc`, `uart_tx_one_char`, `GetUartDevice`, `UartDev`
 
 Notes:
 * Boot ROM function at `0x400038a4`
+* There is only one `UartDev` structure so its values represent the current UART selected; however, this API only changes two entries. Most of the entries are not changed and may be stale. putc1 only uses the `buff_uart_no` entry, which this API sets.
 * Sets `*((uint32_t *)(0x40003224 + 44)) = 0;` only _if (uart_no == 0)_
 * Sets `*((uint32_t *)(0x40003224 + 64)) = uart_no;`
 * Stack frame
