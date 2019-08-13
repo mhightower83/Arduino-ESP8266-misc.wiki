@@ -5,11 +5,23 @@ There are two UARTs: 0 and 1. They are not equal. UART0 has both a TX and RX pin
 There are many _printf_ functions int the Boot ROM and SDK most if not all use `ets_vprintf()` to complete the task. `ets_vprintf()` argument list is **not** modeled after the POSIX `vprintf()` that you may be familiar with. This _printf_ differs by having a `character print driver` as the 1st argument. The ESP8266 RTOS SDK maps its Boot ROM function address to `ets_io_vprintf()` which I think is a more appropriate name.
 
 
+**Summary of printf functions:**
 
-### `void ets_install_putc1(void * fn)`
+`ets_install_uart_printf` - Registers internal `default_putc1` (a UART driver) driver for _putc1_
+
+`ets_uart_printf` - Uses internal `default_putc1`, ignores registered _putc1_.
+
+`ets_install_external_printf` - Registers pre and post printf callbacks as well as optional _putc2_ driver.
+
+`ets_external_printf` - Uses internal `default_putc2`, ignores registered _putc2_. Also calls pre and post printf callbacks.
+
+`ets_printf` - Uses `ets_write_char` to write to the registered _putc1_ and/or _putc2_ drivers. Also uses the registered pre and post printf callbacks.
+
+`ets_vprintf`
+
+### `void ets_install_putc1( void (* pfn)(char c) )`
 Installs a `character print driver` function to print a character.
-This driver function is often defined as `int fn(int c);`. 
-You may see it as `void fn(char c)` or `void fn(int c)` 
+The POSIX form of this driver is seen defined as `int fn(int c);`. That will work with casting.
 To ensure that printing can be handled from an ISR, the driver must be in IRAM or ROM.
 
 Notes:
@@ -21,12 +33,10 @@ Notes:
   * eg. filter out `\r` occurances and print `\n` as `\r`,`\n`
 * No stack frame
 
-<!--
-<del>
-### `void ets_install_putc2(void * fn)`
+
+### `void ets_install_putc2( void (* pfn)(char c) )`
 Installs a `character print driver` function to print a character.
-This driver function is often defined as `int fn(int c);`. 
-You may see it as `void fn(char c)` or `void fn(int c)` 
+The POSIX form of this driver is seen defined as `int fn(int c);`. That will work with casting.
 To ensure that printing can be handled from an ISR, the driver must be in IRAM or ROM.
 
 Notes:
@@ -37,8 +47,7 @@ Notes:
 * Proper handling of line ending characters `\n` and/or `\r` must be performed by the putc2 driver.
   * eg. filter out `\r` occurrences and print `\n` as `\r`,`\n`
 * No stack frame
-</del>
--->
+
 
 ### `int default_putc1(int c)`
 Default _putc1 driver.
@@ -70,11 +79,13 @@ Notes:
 
 ### `void uart_buff_switch(uint8_t uartno)`
 Use to select from UART0 or UART1 for printing.
-* 0 - selects UART0
+* 0 - Selects UART0, and clears RX FiFO.
 * 1 - selects UART1
 
 Notes:
 * Boot ROM function at `0x400038a4`
+* Sets `*((uint32_t *)(0x40003224 + 44)) = 0;` only _if (uart_no == 0)_
+* Sets `*((uint32_t *)(0x40003224 + 64)) = uart_no;`
 * Stack frame
 
 ### `int ets_uart_printf(const char *fmt, ...)`
@@ -160,14 +171,14 @@ void ets_install_external_printf(
 ```
 
 `void pre_printf_callback(char **buffer, uint16_t *length, void **context);`
-* `char **buffer` is a pointer to the character buffer to store the printf result.
+* `char **buffer` is a pointer to the character buffer for storing the printf result.
 * `uint16_t *length` should be set to the length of the buffer.
-* Optional, `void **context` is supplied to the post-printf callback function.
+* `void **context`, optional, is supplied to the post-printf callback function.
 
 `void _putc2(int c);` Optional - a default putc2 driver will be supplied if this is NULL.
 
 `void post_printf_callback(void **context);` For a reliable system this option is required!
-* Required if _pre-printf_ function is supplied, but not inforced.
+* Required if `pre_printf_callback` is supplied, but not inforced.
 * This function *MUST* reset buffer pointer and length to ensure no more writing to the buffer address occurs after this function exits! Failure to do so may result in heap corruption and other disasters.
 
 Examples:
@@ -191,22 +202,23 @@ Notes:
 * calls to `ets_install_external_printf` must be done with IRQ disabled!
 * at completion, the _post-printf_ callback, must reset the buffer length to ensure no further use is made of the buffer pointer.
 
-### `int ets_external_printf(...)` - Unkown - not used
-Uses mystery function at `0x3fffdd50`
-Uses putc2 driver.
+### `int ets_external_printf(...)`
+**Do Not Use!**
+
+A _printf_ function that only prints using the results from `ets_install_external_printf`; however, it ignores the installed _putc2_ driver and use the internal `default_putc2` driver. 
+It will call the registered pre and post printf callbacks.
 
 ### `int default_putc2(int c)`
 Default putc2 driver. Special driver captures output to a buffer until the buffer is full.
-Buffer pointer setup and length is set by a pre-printf callback function supplied as the 1st argument to `ets_install_external_printf`.
+Buffer pointer setup and length gets initialized by the `pre_printf_callback` function registered by a previous call to ets_install_external_printf`.
 
-This functions is weird and does not appear to be used by the SDK may be broken along with `ets_printf`
-OR very misunderstood :)
+This functions is weird and does not appear to be used by the SDK. I suspect it has been grossly misunderstood :)
 
 See also:
 `void est_reset_printf_buf_len`, `uint16_t est_get_printf_buf_remain_len`, `ets_install_putc2`, `ets_printf`
 
 Notes:
-* Boot ROM default putc2 driver function is at `0x400024a8`.
+* Boot ROM default putc2 driver function address `0x400024a8`.
 * `??????????    *((fn_t     *)0x3fffdd48) 3fffdd3c + 12` registered putc1 function
 * `??????????    *((fn_t     *)0x3fffdd4c) 3fffdd3c + 16` registered putc2 function
 * `pre CB        *((uint32_t *)0x3fffdd50) 3fffdd3c + 20` 1st argument of `ets_install_external_printf` call
