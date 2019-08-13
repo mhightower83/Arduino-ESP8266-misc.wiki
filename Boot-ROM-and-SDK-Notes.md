@@ -154,7 +154,7 @@ Best quess `ets_printf` supports print on putc1, putc2, and external_printf stuf
 ### `void ets_install_external_printf(void pre_cb(...), ...)`
 ```cpp
 void ets_install_external_printf(
-   void pre_printf_callback(uint16_t *length, char *buffer, void *context),
+   void pre_printf_callback(char *buffer, uint16_t *length, void *context),
    void _putc2(int c), 
    void post_printf_callback(void *context))
 ```
@@ -171,7 +171,7 @@ void ets_install_external_printf(
 
 Examples:
 ```cpp
-void pre_prinf_cb(uint16_t *len, char **pC, void **pContext) {
+void pre_prinf_cb(char **pC, uint16_t *len, void **pContext) {
   size_t constexpr sz = 128;
   *pC = zalloc(sz);
   *len = sz;
