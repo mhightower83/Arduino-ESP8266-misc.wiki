@@ -21,6 +21,8 @@ Notes:
   * eg. filter out `\r` occurances and print `\n` as `\r`,`\n`
 * No stack frame
 
+<!--
+<del>
 ### `void ets_install_putc2(void * fn)`
 Installs a `character print driver` function to print a character.
 This driver function is often defined as `int fn(int c);`. 
@@ -33,9 +35,10 @@ Notes:
 * called by `ets_install_external_printf()`
 * Boot ROM default putc2 driver function is at `0x400024a8`.
 * Proper handling of line ending characters `\n` and/or `\r` must be performed by the putc2 driver.
-  * eg. filter out `\r` occurances and print `\n` as `\r`,`\n`
+  * eg. filter out `\r` occurrences and print `\n` as `\r`,`\n`
 * No stack frame
-
+</del>
+-->
 
 ### `int default_putc1(int c)`
 Default _putc1 driver.
@@ -48,6 +51,8 @@ Notes:
 * pointer to registered putc1 print driver. *((fn_t     *)0x3fffdd48) 3fffdd3c + 12`
 * no stack frame
 
+<!--
+<del>
 ### `int default_putc2(int c)`
 Default putc2 driver. Special driver captures output to a buffer until the buffer is full.
 Don't see any code to set buffer pointer or its length.
@@ -84,6 +89,8 @@ Returns:
 Notes:
 * `return *((uint16_t *)0x3fffdd58); // buffer_len @ 3fffdd3c + 28`
 * no stack frame
+</del>
+-->
 
 ### `void *ets_install_uart_printf(void)`
 Installs the default putc1 driver function. Use 
@@ -160,6 +167,8 @@ Notes:
 * Registered driver addresses for _putc1_ `0x3fffdd48` and _putc2_ `0x3fffdd4c` are checked for null and skipped.
 * Stack frame
 
+<!--
+<del>
 ### TODO: `int ets_printf(const char *fmt, ...)`
 Curious comment in `ESP8266_RTOS_SDK/components/esp8266/source/ets_printf.c`:
 > Re-write ets_printf in SDK side, since ets_printf in ROM will use a global
@@ -175,3 +184,5 @@ Best quess `ets_printf` supports print on putc1, putc2, and external_printf stuf
 ### `int ets_external_printf(...)` - Unkown - not used
 Uses mystery function at `0x3fffdd50`
 Uses putc2 driver.
+</del>
+-->
