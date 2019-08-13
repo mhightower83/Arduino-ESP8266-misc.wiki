@@ -50,14 +50,14 @@ Notes:
 
 
 ### `int default_putc1(int c)`
-Default _putc1 driver.
+Default putc1 driver. This uses 
 
 See also:
 `uart_buff_switch`, `ets_install_putc1`, `ets_install_uart_printf`, `ets_printf`
 
 Notes:
 * Boot ROM default putc1 driver function address `0x40001dcc`.
-* pointer to registered putc1 print driver. *((fn_t     *)0x3fffdd48) 3fffdd3c + 12`
+* pointer to registered putc1 print driver. `*((void **)0x3fffdd48) 3fffdd3c + 12`
 * no stack frame
 
 ### `void *ets_install_uart_printf(void)`
@@ -69,6 +69,46 @@ Notes:
 * Calls `ets_install_putc1()`
 * Happens to return the address of the default putc1 driver.
 * Stack frame
+
+### `UartDevice *GetUartDevice(void)`
+UartDevice structure is used by `default_putc1` driver and updated by `uart_buff_switch`.
+
+Return:
+Pointer to UartDevice structure.
+
+```cpp
+typedef struct {
+    UartBautRate         baut_rate;     //  +0
+    UartBitsNum4Char     data_bits;     //  +4
+    UartExistParity      exist_parity;  //  +8
+    UartParityMode       parity;        // +12
+    UartStopBitsNum      stop_bits;     // +16
+    UartFlowCtrl         flow_ctrl;     // +20
+    typedef struct {
+        uint32_t     RcvBuffSize;       // +24
+        uint8_t     *pRcvMsgBuff;       // +28
+        uint8_t     *pWritePos;         // +32
+        uint8_t     *pReadPos;          // +38
+        uint8_t      TrigLvl;           // +40 //JLU: may need to pad
+        RcvMsgBuffState  BuffState;     // +44
+    } RcvMsgBuff         rcv_buff;
+    typedef struct {
+        uint32_t     TrxBuffSize;       // +48
+        uint8_t     *pTrxBuff;          // +52
+    } TrxMsgBuff         trx_buff;
+    RcvMsgState          rcv_state;     // +56
+    int32_t              received;      // +60
+    int32_t              buff_uart_no;  // +64 - indicate which uart use tx/rx buffer
+} UartDevice;
+```
+See also:
+`ESP8266_NONOS_SDK/driver_lib/include/driver/uart.h`
+
+
+Notes:
+* Boot ROM function address `0x40003f4c`
+* Returns UartDevice address `0x3fffde10`
+* no stack frame
 
 ### `int ets_putc(int ch)`
 A wrapper for `uart_tx_one_char()`. Prints character ch on the selected UART. At boot the selected UART defaults to UART0. This selection can be change through calls to `uart_buff_switch()`.
