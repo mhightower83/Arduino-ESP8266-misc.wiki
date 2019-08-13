@@ -77,10 +77,15 @@ Notes:
 * Boot ROM function at `0x40002be8`
 * defines a stack frame
 
-### `void uart_buff_switch(uint8_t uartno)`
+### `void uart_buff_switch(uint8_t uart_no)`
+This API only works with the internal `default_putc1` driver.
+
 Use to select from UART0 or UART1 for printing.
-* 0 - Selects UART0, and clears RX FiFO.
+* 0 - Selects UART0, and clears RX FIFO.
 * 1 - selects UART1
+
+Supports:
+{ ets_install_uart_printf`, `ets_uart_printf`, `default_putc1` }, `ets_putc`, `uart_tx_one_char`
 
 Notes:
 * Boot ROM function at `0x400038a4`
