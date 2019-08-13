@@ -154,19 +154,20 @@ Best quess `ets_printf` supports print on putc1, putc2, and external_printf stuf
 ### `void ets_install_external_printf(void pre_cb(...), ...)`
 ```cpp
 void ets_install_external_printf(
-   void pre_printf_callback(char *buffer, uint16_t *length, void *context),
+   void pre_printf_callback(char **buffer, uint16_t *length, void **context),
    void _putc2(int c), 
-   void post_printf_callback(void *context))
+   void post_printf_callback(void **context))
 ```
 
-`void pre_printf_callback(uint16_t *length, char *buffer, void *context);`
-* The buffer length and buffer pointer are required.
-* The variable `context` is supplied to the post-printf callback function. It must be a non-zero value or the CB will not be called.
+`void pre_printf_callback(char **buffer, uint16_t *length, void **context);`
+* `char **buffer` is a pointer to the character buffer to store the printf result.
+* `uint16_t *length` should be set to the length of the buffer.
+* Optional, `void **context` is supplied to the post-printf callback function.
 
 `void _putc2(int c);` Optional - a default putc2 driver will be supplied if this is NULL.
 
-`void post_printf_callback(void *context);` For a reliable system this option is required!
-* Required if _pre-printf_ function is supplied.
+`void post_printf_callback(void **context);` For a reliable system this option is required!
+* Required if _pre-printf_ function is supplied, but not inforced.
 * This function *MUST* reset buffer pointer and length to ensure no more writing to the buffer address occurs after this function exits! Failure to do so may result in heap corruption and other disasters.
 
 Examples:
