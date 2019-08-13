@@ -118,7 +118,7 @@ Notes:
 * defines a stack frame
 
 ### `void uart_buff_switch(uint8_t uart_no)`
-This API only works with the internal `default_putc1` driver. This API updates entries in UartDev, (0x0x3fffde10).
+This API only works with the internal `default_putc1` driver and updates entries in UartDev, `(0x0x3fffde10)`.
 
 Use to select from UART0 or UART1 for printing.
 * 0 - Selects UART0, and clears RX FIFO.
