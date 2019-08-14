@@ -8,6 +8,9 @@ There are two UARTs: 0 and 1. They are not equal. UART0 has both a TX and RX pin
 There are many _printf_ like functions int the Boot ROM and SDK most if not all use `ets_vprintf()` to complete the task. `ets_vprintf()` argument list is **not** modeled after the POSIX `vprintf()` that you may be familiar with. This _printf_ differs by having a `character print driver` as the 1st argument. The ESP8266 RTOS SDK maps its Boot ROM function address to `ets_io_vprintf()` which I think is a more appropriate name.
 
 
+It should be noted, that the SDK does not document much in the way of Boot ROM or SDK printf functions.
+There are `os_printf`, `os_printf_plus`, `ets_install_putc1`, `system_set_os_print`, `uart_init`, `uart0_tx_buffer`, `uart0_rx_intr_handler`, `uart_div_modify`, `system_uart_swap`, `system_uart_de_swap`, ...
+
 **Summary of printf functions:**
 
 `ets_install_uart_printf` - Registers internal `default_putc1` (a UART driver) driver for _putc1_
