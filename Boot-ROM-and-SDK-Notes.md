@@ -251,7 +251,7 @@ void pre_printf_cb(char **pC, uint16_t *len, void **pContext) {
 void post_printf_cb(void **pContext) {
   if (print_buf) {
     print_buf[print_buf_sz - ets_get_printf_buf_remain_len()] = '\0';
-    est_reset_printf_buf_len();
+    ets_reset_printf_buf_len();
   }
   if (*pContext)
     *pContext = NULL;   // Zero the buffer pointer that putc2 has access to.
@@ -287,7 +287,7 @@ Buffer pointer setup and length gets initialized by the `pre_printf_callback` fu
 This functions is weird and does not appear to be used by the SDK. I suspect it has been grossly misunderstood :)
 
 See also:
-`void est_reset_printf_buf_len`, `uint16_t ets_get_printf_buf_remain_len`, `ets_install_putc2`, `ets_printf`
+`void ets_reset_printf_buf_len`, `uint16_t ets_get_printf_buf_remain_len`, `ets_install_putc2`, `ets_printf`
 
 Notes:
 * Boot ROM default putc2 driver function address `0x400024a8`.
@@ -300,7 +300,7 @@ Notes:
 * `post CB data  *((uint32_t *)0x3fffdd60) 3fffdd3c + 36`
 * no stack frame
 
-### `void est_reset_printf_buf_len(void)`
+### `void ets_reset_printf_buf_len(void)`
 Reset available for write buffer length. No furthur writing will occur.
 
 Notes:
