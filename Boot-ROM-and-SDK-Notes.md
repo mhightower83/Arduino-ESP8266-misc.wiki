@@ -2,7 +2,10 @@
 ## Printing
 There are two UARTs: 0 and 1. They are not equal. UART0 has both a TX and RX pin available. UART1 only has the TX pin available. UART1's RX pin was reassigned so that an external FLASH chip could be supported. Device programming happens with UART0. UART0 is also the default serial device when the ESP8266 boots. It always reports boot status messages at startup. UART1 is considered an optional debug output/printer port.
 
-There are many _printf_ functions int the Boot ROM and SDK most if not all use `ets_vprintf()` to complete the task. `ets_vprintf()` argument list is **not** modeled after the POSIX `vprintf()` that you may be familiar with. This _printf_ differs by having a `character print driver` as the 1st argument. The ESP8266 RTOS SDK maps its Boot ROM function address to `ets_io_vprintf()` which I think is a more appropriate name.
+`putc1` and `putc2` are character print drivers, they are called to print a character, which may result in writing a character to the UART TX register or some other defined destination, like a memory buffer. The ESP8266 has internal/builtin drivers, I have named them default_putc1 and default_putc2. There is also an allowance for external drivers being installed/registered, using `ets_install_putc1` or `ets_install_putc2`. Now things get confusing. Some _printf_ functions use the builtin _putc_ drivers only, some use the registered drivers only. And in some, not all cases, the builtin driver will be used if one is not registered.
+
+
+There are many _printf_ like functions int the Boot ROM and SDK most if not all use `ets_vprintf()` to complete the task. `ets_vprintf()` argument list is **not** modeled after the POSIX `vprintf()` that you may be familiar with. This _printf_ differs by having a `character print driver` as the 1st argument. The ESP8266 RTOS SDK maps its Boot ROM function address to `ets_io_vprintf()` which I think is a more appropriate name.
 
 
 **Summary of printf functions:**
@@ -119,7 +122,7 @@ Notes:
 * defines a stack frame
 
 ### `void uart_buff_switch(uint8_t uart_no)`
-This API updates entries in UartDev, `(0x0x3fffde10)`, which in turn are referenced by the internal `default_putc1` driver and in turn `uart_tx_one_char`.
+This API updates entries in UartDev, `(0x3fffde10)`, which in turn are referenced by the internal `default_putc1` driver and in turn `uart_tx_one_char`.
 
 Use to select from UART0 or UART1 for printing.
 * 0 - Selects UART0, and clears RX FIFO.
@@ -204,10 +207,12 @@ Curious comment in `ESP8266_RTOS_SDK/components/esp8266/source/ets_printf.c`:
 variable which address is in heap region of SDK side. If use ets_printf in ROM,
 this variable maybe re-write when heap alloc and modification.
 
-The question I have is this a bug in the Boot ROM or did the RTOS SDK take over some of the data area assigned to the Boot ROM? I am still looking for the address that violates the heap space.
+I think the problem described may be due to miss use of `ets_install_external_printf`.
+I can see how the miss use of a pre printf callback and `default_putc2` could lead to
+late prints that write to a freed heap allocation.
 
-This printf is just weird. Loads values from 0x0x3fffdd3c +12, +16, +20
-Best quess `ets_printf` supports print on putc1, putc2, and external_printf stuff.
+A lot is going on with this print option. If pre-printf and post-printf callbacks are registered they will be called. Only the registered putc1 and putc2 drivers are called on; however, if you supplied NULL for the putc2 driver with `ets_install_external_printf` you got the `default_putc2` driver registered.
+
 
 ### `void ets_install_external_printf(void pre_cb(...), ...)`
 ```cpp
@@ -250,8 +255,8 @@ void pre_printf_cb(char **pC, uint16_t *len, void **pContext) {
 
 void post_printf_cb(void **pContext) {
   if (print_buf) {
-    print_buf[print_buf_sz - ets_get_printf_buf_remain_len()] = '\0';
-    ets_reset_printf_buf_len();
+    print_buf[print_buf_sz - est_get_printf_buf_remain_len() - 1] = '\0';
+    est_reset_printf_buf_len();
   }
   if (*pContext)
     *pContext = NULL;   // Zero the buffer pointer that putc2 has access to.
@@ -272,6 +277,7 @@ print_buf = NULL:
 
 Notes:
 * calls to `ets_install_external_printf` must be done with IRQ disabled!
+* `ets_install_external_printf(NULL, NULL, NULL);` will not completely remove the effects of a previous install. The `default_putc2` driver gets installed for putc2 with this attempt to uninstall. To complete the operation you should finish with `ets_install_putc2(NULL);`.
 * at completion, the _post-printf_ callback, must reset the buffer length to ensure no further use is made of the buffer pointer.
 
 ### `int ets_external_printf(...)`
@@ -287,12 +293,12 @@ Buffer pointer setup and length gets initialized by the `pre_printf_callback` fu
 This functions is weird and does not appear to be used by the SDK. I suspect it has been grossly misunderstood :)
 
 See also:
-`void ets_reset_printf_buf_len`, `uint16_t ets_get_printf_buf_remain_len`, `ets_install_putc2`, `ets_printf`
+`void est_reset_printf_buf_len`, `uint16_t est_get_printf_buf_remain_len`, `ets_install_putc2`, `ets_printf`
 
 Notes:
 * Boot ROM default putc2 driver function address `0x400024a8`.
-* `??????????    *((fn_t     *)0x3fffdd48) 3fffdd3c + 12` registered putc1 function
-* `??????????    *((fn_t     *)0x3fffdd4c) 3fffdd3c + 16` registered putc2 function
+* `putc1         *((void     *)0x3fffdd48) 3fffdd3c + 12` registered putc1 function
+* `putc2         *((void     *)0x3fffdd4c) 3fffdd3c + 16` registered putc2 function
 * `pre CB        *((uint32_t *)0x3fffdd50) 3fffdd3c + 20` 1st argument of `ets_install_external_printf` call
 * `post CB       *((uint32_t *)0x3fffdd54) 3fffdd3c + 24` 3rd argument of `ets_install_external_printf` call
 * `buffer_len    *((uint16_t *)0x3fffdd58) 3fffdd3c + 28`
@@ -300,15 +306,18 @@ Notes:
 * `post CB data  *((uint32_t *)0x3fffdd60) 3fffdd3c + 36`
 * no stack frame
 
-### `void ets_reset_printf_buf_len(void)`
-Reset available for write buffer length. No furthur writing will occur.
+### `void est_reset_printf_buf_len(void)`
+Reset available for write buffer length. No further writing will occur.
+(Note, the misspelling with "est" vs "ets" is correct. This is what's in the SDK)
 
 Notes:
 * `*((uint16_t *)0x3fffdd58) = 0; // buffer_len @ 3fffdd3c + 28`
 * no stack frame
 
-### `uint16_t ets_get_printf_buf_remain_len(void)`
+### `uint16_t est_get_printf_buf_remain_len(void)`
 Get free space in buffer for putc2 to write.
+(Note, the misspelling with "est" vs "ets" is correct. This is what's in the SDK)
+
 
 Returns:
 * unsigned short, number of bytes free in buffer
