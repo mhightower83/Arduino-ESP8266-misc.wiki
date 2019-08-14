@@ -212,7 +212,7 @@ Best quess `ets_printf` supports print on putc1, putc2, and external_printf stuf
 ### `void ets_install_external_printf(void pre_cb(...), ...)`
 ```cpp
 void ets_install_external_printf(
-   void pre_printf_callback(char **buffer, uint16_t *length, void **context),
+   void pre_printtf_callback(char **buffer, uint16_t *length, void **context),
    void _putc2(int c), 
    void post_printf_callback(void **context))
 ```
@@ -230,19 +230,39 @@ void ets_install_external_printf(
 
 Examples:
 ```cpp
-void pre_prinf_cb(char **pC, uint16_t *len, void **pContext) {
-  size_t constexpr sz = 128;
-  *pC = zalloc(sz);
-  *len = sz;
-  *pContext = (void *)pC;
+size_t constexpr print_buf_sz = 128;
+char *print_buf = NULL;
+
+void pre_printf_cb(char **pC, uint16_t *len, void **pContext) {
+  if (print_buf) {
+    *pC = print_buf;
+  } else {
+    print_buf = *pC = (char *)zalloc(print_buf_sz);
+  }
+  if (print_buf) {
+    *pContext = (void *)pC;
+    *len = print_buf_sz - 1;
+  } else {
+    *len = 0;         // Make sure there are no attempts to write
+    *pContext = NULL;
+  }
 }
-void post_printf_cb(void *pContext) { 
-  *((char **)pContext) = NULL;
-  est_reset_printf_buf_len();
+
+void post_printf_cb(void **pContext) {
+  if (print_buf) {
+    print_buf[print_buf_sz - est_get_printf_buf_remain_len()] = '\0';
+    est_reset_printf_buf_len();
+  }
+  if (*pContext)
+    *pContext = NULL;   // Zero the buffer pointer that putc2 has access to.
 }
+
 ets_install_external_printf(pre_prinf_cb, NULL, post_printf_cb);
-ets_printf("this is fun\n");
+ets_printf("this is fun? :/\n");
 ets_install_external_printf(NULL, NULL, NULL); // clear external prinf
+... // Do something with print_buf
+free(print_buf);
+
 ```
 
 Notes:
