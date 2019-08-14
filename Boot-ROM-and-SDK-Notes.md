@@ -257,11 +257,16 @@ void post_printf_cb(void **pContext) {
     *pContext = NULL;   // Zero the buffer pointer that putc2 has access to.
 }
 
-ets_install_external_printf(pre_prinf_cb, NULL, post_printf_cb);
+ets_install_external_printf(pre_printf_cb, NULL, post_printf_cb);
 ets_printf("this is fun? :/\n");
 ets_install_external_printf(NULL, NULL, NULL); // clear external prinf
-... // Do something with print_buf
+
+... // Do something with print_buf, 
+    // eg. copy to RTC_memory so you have the last error message 
+    // generated after a crash.
+
 free(print_buf);
+print_buf = NULL:
 
 ```
 
