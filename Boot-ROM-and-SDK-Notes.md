@@ -2,10 +2,10 @@
 ## Printing
 There are two UARTs: 0 and 1. They are not equal. UART0 has both a TX and RX pin available. UART1 only has the TX pin available. UART1's RX pin was reassigned so that an external FLASH chip could be supported. Device programming happens with UART0. UART0 is also the default serial device when the ESP8266 boots. It always reports boot status messages at startup. UART1 is considered an optional debug output/printer port.
 
-`putc1` and `putc2` are character print drivers, they are called to print a character, which may result in writing a character to the UART TX register or some other defined destination, like a memory buffer. The ESP8266 has internal/builtin drivers, I have named them default_putc1 and default_putc2. There is also an allowance for external drivers being installed/registered, using `ets_install_putc1` or `ets_install_putc2`. Now things get confusing. Some _printf_ functions use the builtin _putc_ drivers only, some use the registered drivers only. And in some, not all cases, the builtin driver will be used if one is not registered.
+`putc1` and `putc2` are character print drivers, they are called to print a character, which may result in writing a character to the UART TX register or some other defined destination, like a memory buffer. The ESP8266 has internal/builtin drivers, They have no symbol names so I refer to them as default_putc1 and default_putc2. There is an allowance for external drivers being installed/registered, using `ets_install_putc1` or `ets_install_putc2`. Now things get confusing. Some _printf_ functions use the builtin _putc_ drivers only, some use the registered drivers only. And in some, not all cases, the builtin driver will be used if one is not registered.
 
 
-There are many _printf_ like functions int the Boot ROM and SDK most if not all use `ets_vprintf()` to complete the task. `ets_vprintf()` argument list is **not** modeled after the POSIX `vprintf()` that you may be familiar with. This _printf_ differs by having a `character print driver` as the 1st argument. The ESP8266 RTOS SDK maps its Boot ROM function address to `ets_io_vprintf()` which I think is a more appropriate name.
+There are many _printf_ like functions int the Boot ROM and SDK most if not all use `ets_vprintf()` to complete the task. `ets_vprintf()` argument list is **not** modeled after the POSIX `vprintf()` that you may be familiar with. This _printf_ differs by having a function, `character print driver`, as the 1st argument. The ESP8266 RTOS SDK maps its Boot ROM function address to `ets_io_vprintf()` which I think is a more appropriate name.
 
 
 It should be noted, that the SDK does not document much in the way of Boot ROM or SDK printf functions.
@@ -42,6 +42,9 @@ Notes:
 
 ### `void ets_install_putc2( void (* pfn)(char c) )`
 Installs a `character print driver` function to print a character.
+The purpose of this driver is totally not clear. 
+It looks like it is intended for non-standard device printing, maybe to a buffer. 
+In fact, that is what the default_putc2 does.
 This function is similar to `int putchar(int c)` found in Linux.
 To ensure that printing can be handled from an ISR, the driver must be in IRAM or ROM.
 
@@ -49,9 +52,7 @@ Notes:
 * Boot ROM function at `0x4000248c`
 * putc2 driver stored at `0x3fffdd4c`, `0x3fffdd3c + 16`
 * called by `ets_install_external_printf()`
-* Boot ROM default putc2 driver function is at `0x400024a8`.
-* Proper handling of line ending characters `\n` and/or `\r` must be performed by the putc2 driver.
-  * eg. filter out `\r` occurrences and print `\n` as `\r`,`\n`
+* Boot ROM `default_putc2` driver function address is `0x400024a8`.
 * No stack frame
 
 
@@ -62,8 +63,9 @@ See also:
 `uart_buff_switch`, `ets_install_putc1`, `ets_install_uart_printf`, `ets_printf`
 
 Notes:
-* Boot ROM default putc1 driver function address `0x40001dcc`.
+* Boot ROM `default_putc1` driver function address `0x40001dcc`.
 * pointer to registered putc1 print driver. `*((void **)0x3fffdd48) 3fffdd3c + 12`
+* Internal Boot ROM function, no LD mappings.
 * no stack frame
 
 ### `void *ets_install_uart_printf(void)`
@@ -73,6 +75,7 @@ Notes:
 * Boot ROM function at `0x40002438`
 * Default putc1 driver `0x40001dcc`
 * Calls `ets_install_putc1()`
+* Not included in SDK header files.
 * Happens to return the address of the default putc1 driver.
 * Stack frame
 
@@ -115,13 +118,15 @@ Notes:
 * Boot ROM function address `0x40003f4c`
 * Returns UartDevice address `0x3fffde10`
 * Issue, The data presented may not be true. The hardware can be reconfigured without `UartDev` being updated. eg. baud rate, bits, etc. If one UART is configured differently from the other, then even a call to `uart_buff_switch` can result in a mismatch of parameters, aside from the one or two that it sets.
+* Not included in SDK header files.
 * no stack frame
 
-### `int ets_putc(int ch)`
-A wrapper for `uart_tx_one_char()`. Prints character ch on the selected UART. At boot the selected UART defaults to UART0. This selection can be change through calls to `uart_buff_switch()`.
+### `void ets_putc(char ch)`
+A wrapper for `uart_tx_one_char()`. Prints character ch on the selected UART. At boot, the selected UART defaults to UART0. This selection can be changed through calls to `uart_buff_switch`. 
 
 Notes:
 * Boot ROM function at `0x40002be8`
+* If the function is redefined to have prototype `int ets_putc(int ch)` the return value will be the character `ch` as an unsigned char upgraded to int.
 * defines a stack frame
 
 ### `void uart_buff_switch(uint8_t uart_no)`
@@ -282,6 +287,8 @@ Notes:
 * calls to `ets_install_external_printf` must be done with IRQ disabled!
 * `ets_install_external_printf(NULL, NULL, NULL);` will not completely remove the effects of a previous install. The `default_putc2` driver gets installed for putc2 with this attempt to uninstall. To complete the operation you should finish with `ets_install_putc2(NULL);`.
 * at completion, the _post-printf_ callback, must reset the buffer length to ensure no further use is made of the buffer pointer.
+* Not included in SDK header files.
+
 
 ### `int ets_external_printf(...)`
 **Do Not Use!**
@@ -315,6 +322,7 @@ Reset available for write buffer length. No further writing will occur.
 
 Notes:
 * `*((uint16_t *)0x3fffdd58) = 0; // buffer_len @ 3fffdd3c + 28`
+* Not included in SDK header files.
 * no stack frame
 
 ### `uint16_t est_get_printf_buf_remain_len(void)`
@@ -327,4 +335,5 @@ Returns:
 
 Notes:
 * `return *((uint16_t *)0x3fffdd58); // buffer_len @ 3fffdd3c + 28`
+* Not included in SDK header files.
 * no stack frame
