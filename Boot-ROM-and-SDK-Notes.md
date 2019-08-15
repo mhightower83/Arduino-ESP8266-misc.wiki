@@ -318,16 +318,16 @@ Notes:
 
 ### `void est_reset_printf_buf_len(void)`
 Reset available for write buffer length. No further writing will occur.
-(Note, the misspelling with "est" vs "ets" is correct. This is what's in the SDK)
 
 Notes:
 * `*((uint16_t *)0x3fffdd58) = 0; // buffer_len @ 3fffdd3c + 28`
+* The misspelling with "est" vs "ets" is from the `.ld` file.
 * Not included in SDK header files.
 * no stack frame
 
 ### `uint16_t est_get_printf_buf_remain_len(void)`
 Get free space in buffer for putc2 to write.
-(Note, the misspelling with "est" vs "ets" is correct. This is what's in the SDK)
+
 
 
 Returns:
@@ -335,5 +335,6 @@ Returns:
 
 Notes:
 * `return *((uint16_t *)0x3fffdd58); // buffer_len @ 3fffdd3c + 28`
+* The misspelling with "est" vs "ets" is from the `.ld` file.
 * Not included in SDK header files.
 * no stack frame
