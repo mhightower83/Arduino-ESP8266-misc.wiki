@@ -276,7 +276,7 @@ ets_install_external_printf(NULL, NULL, NULL); // clear external prinf
 
 ... // Do something with print_buf, 
     // eg. copy to RTC_memory so you have the last error message 
-    // generated after a crash.
+    // generated before a crash.
 
 free(print_buf);
 print_buf = NULL:
