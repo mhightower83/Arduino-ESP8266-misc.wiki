@@ -25,12 +25,29 @@ There are `os_printf`, `os_printf_plus`, `ets_install_putc1`, `system_set_os_pri
 
 `ets_vprintf`
 
-### `void ets_install_putc1( void (* pfn)(char c) )`
-Installs a `character print driver` function to print a character.
+## ets_install_putc1
+Installs a _character print driver_ function to print a character.
 This function is similar to `int putchar(int c)` found in Linux.
 To ensure that printing can be handled from an ISR, the driver must be in IRAM or ROM.
 
-Notes:
+### Syntax
+```cpp
+void ets_install_putc1( void (* pfn)(char c) );
+```
+### Parameter
+Pointer to print driver function.
+```cpp
+void pfn(char c);
+```
+### Return Value
+* none
+### Example
+```cpp
+void nullPrint(char c) { (void)c; }
+...
+ets_install_putc1(nullPrint);
+```
+### Remarks
 * Boot ROM function at `0x4000242c`
 * putc1 driver stored at `0x3fffdd48`, `0x3fffdd3c + 12`
 * called by `ets_install_uart_printf()`
@@ -39,8 +56,10 @@ Notes:
   * eg. filter out `\r` occurances and print `\n` as `\r`,`\n`
 * No stack frame
 
+### See Also
+* [`ets_install_uart_printf`](ets_install_uart_printf)
 
-### `void ets_install_putc2( void (* pfn)(char c) )`
+## `void ets_install_putc2( void (* pfn)(char c) )`
 Installs a `character print driver` function to print a character.
 The purpose of this driver is totally not clear. 
 It looks like it is intended for non-standard device printing, maybe to a buffer. 
@@ -68,7 +87,10 @@ Notes:
 * Internal Boot ROM function, no LD mappings.
 * no stack frame
 
-### `void *ets_install_uart_printf(void)`
+## ets_install_uart_printf
+```cpp
+void *ets_install_uart_printf(void)
+```
 Installs the default putc1 driver function. Use 
 
 Notes:
