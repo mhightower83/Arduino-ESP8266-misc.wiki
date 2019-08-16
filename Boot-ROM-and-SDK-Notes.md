@@ -56,7 +56,7 @@ ets_install_putc1(nullPrint);
   * eg. filter out `\r` occurances and print `\n` as `\r`,`\n`
 * No stack frame
 ### See Also
-* [`ets_install_uart_printf`](Boot-ROM-and-SDK-Notes#ets_install_uart_printf)
+* [`ets_install_uart_printf`](#ets_install_uart_printf)
 
 ## ets_install_putc2
 Installs a _character print driver_ function to print a character.
@@ -124,10 +124,10 @@ int default_putc1(int c)`
 * Internal Boot ROM function, no LD mappings.
 * no stack frame
 ### See Also
-* [`uart_buff_switch`](Boot-ROM-and-SDK-Notes#uart_buff_switch)
+* [`uart_buff_switch`](#uart_buff_switch)
 * [`ets_install_putc1`](#ets_install_putc1)
-* [`ets_install_uart_printf`](Boot-ROM-and-SDK-Notes#ets_install_uart_printf)
-* [`ets_printf`](Boot-ROM-and-SDK-Notes#ets_printf)
+* [`ets_install_uart_printf`](#ets_install_uart_printf)
+* [`ets_printf`](#ets_printf)
 
 ## ets_install_uart_printf
 Installs the default putc1 driver function.
