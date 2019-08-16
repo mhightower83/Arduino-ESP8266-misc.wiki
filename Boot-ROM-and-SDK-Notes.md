@@ -55,19 +55,55 @@ ets_install_putc1(nullPrint);
 * Proper handling of line ending characters `\n` and/or `\r` must be performed by the putc1 driver.
   * eg. filter out `\r` occurances and print `\n` as `\r`,`\n`
 * No stack frame
-
 ### See Also
-* [`ets_install_uart_printf`](ets_install_uart_printf)
+* [`ets_install_uart_printf`](Boot-ROM-and-SDK-Notes#ets_install_uart_printf)
 
-## `void ets_install_putc2( void (* pfn)(char c) )`
-Installs a `character print driver` function to print a character.
-The purpose of this driver is totally not clear. 
+## ets_install_putc2
+Installs a _character print driver_ function to print a character.
+The purpose of this driver is not clear. 
 It looks like it is intended for non-standard device printing, maybe to a buffer. 
 In fact, that is what the default_putc2 does.
 This function is similar to `int putchar(int c)` found in Linux.
 To ensure that printing can be handled from an ISR, the driver must be in IRAM or ROM.
 
-Notes:
+### Syntax
+```cpp
+void ets_install_putc2( void (* pfn)(char c) )
+```
+### Parameter
+Pointer to print driver function.
+```cpp
+void pfn(char c);
+```
+### Return Value
+* none
+### Example
+```cpp
+struc _BUFFERED_PRINT {
+  unsigned short length;
+  unsigned short space; 
+  char          *buffer;
+  char          *next_char;
+} buffered_print = {0, 0, NULL, NULL};
+
+size_t constexpr buffer_size = 128;
+...
+buffered_print.next_char = buffered_print.buffer = (char *)malloc(buffer_size);
+if (buffered_print.buffer) {
+  buffered_print.length = buffered_print.space = buffer_size;
+  buffered_print.space -= 1;
+}
+
+void my_putc2(char c) {
+  if (buffered_print.space && buffered_print.next_char) {
+    *buffered_print.next_char++ = c;
+     buffered_print.space -= 1;
+  }
+}
+...
+ets_install_putc2(my_putc2);
+```
+### Remarks
 * Boot ROM function at `0x4000248c`
 * putc2 driver stored at `0x3fffdd4c`, `0x3fffdd3c + 16`
 * called by `ets_install_external_printf()`
@@ -75,25 +111,33 @@ Notes:
 * No stack frame
 
 
-### `int default_putc1(int c)`
+### default_putc1
 Default putc1 driver. This uses 
+### Syntax
+```cpp
+int default_putc1(int c)`
+```
 
-See also:
-`uart_buff_switch`, `ets_install_putc1`, `ets_install_uart_printf`, `ets_printf`
-
-Notes:
+### Remarks
 * Boot ROM `default_putc1` driver function address `0x40001dcc`.
 * pointer to registered putc1 print driver. `*((void **)0x3fffdd48) 3fffdd3c + 12`
 * Internal Boot ROM function, no LD mappings.
 * no stack frame
+### See Also
+* [`uart_buff_switch`](Boot-ROM-and-SDK-Notes#uart_buff_switch)
+* [`ets_install_putc1`](#ets_install_putc1)
+* [`ets_install_uart_printf`](Boot-ROM-and-SDK-Notes#ets_install_uart_printf)
+* [`ets_printf`](Boot-ROM-and-SDK-Notes#ets_printf)
 
 ## ets_install_uart_printf
+Installs the default putc1 driver function.
+### Syntax
 ```cpp
 void *ets_install_uart_printf(void)
 ```
-Installs the default putc1 driver function. Use 
 
-Notes:
+
+### Remarks
 * Boot ROM function at `0x40002438`
 * Default putc1 driver `0x40001dcc`
 * Calls `ets_install_putc1()`
