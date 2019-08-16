@@ -276,18 +276,31 @@ Notes:
 * If the `character driver functions` return the character they were given then `ets_write_char` could be declared type `int` and the printed character would be returned.
 * Stack frame
 
-## TODO: `int ets_printf(const char *fmt, ...)`
+## TODO: ets_printf
 Curious comment in `ESP8266_RTOS_SDK/components/esp8266/source/ets_printf.c`:
 > Re-write ets_printf in SDK side, since ets_printf in ROM will use a global
 variable which address is in heap region of SDK side. If use ets_printf in ROM,
-this variable maybe re-write when heap alloc and modification.
+this variable may be re-write when heap alloc and modification.
 
-I think the problem described may be due to miss use of `ets_install_external_printf`.
-I can see how the miss use of a pre printf callback and `default_putc2` could lead to
-late prints that write to a freed heap allocation.
+What I think this means: Many Boot ROM functions have a single thread perspective.
+There are often ROM functions that require a data area. These areas are statically
+defined and cannot maintain a thread-specific context. The `default_putc2` function
+is a good example. In the Boot ROM data area, it has a `buffer` pointer and a `length` value.
+It uses these when adding print data to the buffer. After each character is printed, the `buffer`
+pointer is advanced and the length is decremented. I see two things that can go wrong.
+1. A context switch while printing could corrupt the content of the buffer if a 2nd thread tried to print.
+2. Once finished the owning thread frees the memory; however, does not zero the `length` 
+then any later printing will be writing to the `buffer` which is on the heap or allocated to a new thread.
 
-A lot is going on with this print option. If pre-printf and post-printf callbacks are registered they will be called. Only the registered putc1 and putc2 drivers are called on; however, if you supplied NULL for the putc2 driver with `ets_install_external_printf` you got the `default_putc2` driver registered.
+I think similar issues exist for the single-threaded case where printing happens from an ISR, which in effect turns it into a two-thread case.
 
+A lot is going on with this print option. If pre-printf and post-printf callbacks are registered they will be called. Only the registered putc1 and putc2 drivers are called on; however, if you supply NULL for the putc2 driver with `ets_install_external_printf` you will get the `default_putc2` driver registered.
+
+As far as I can tell `ets_printf` should be safe as long as you never call `ets_install_external_printf`. Or call on something that calls it. And, that is a good question, is anyone calling? None that I have found so far.
+### Syntax
+```cpp
+int ets_printf(const char *fmt, ...);
+```
 
 ## ets_install_external_printf
 ```cpp
@@ -308,7 +321,7 @@ void ets_install_external_printf(
 * Required if `pre_printf_callback` is supplied, but not inforced.
 * This function *MUST* reset buffer pointer and length to ensure no more writing to the buffer address occurs after this function exits! Failure to do so may result in heap corruption and other disasters.
 
-Examples:
+### Examples
 ```cpp
 size_t constexpr print_buf_sz = 128;
 char *print_buf = NULL;
