@@ -112,7 +112,7 @@ ets_install_putc2(my_putc2);
 * No stack frame
 
 
-### default_putc1
+## default_putc1
 Default putc1 driver. This uses 
 ### Syntax
 ```cpp
@@ -146,7 +146,7 @@ void *ets_install_uart_printf(void)
 * Happens to return the address of the default putc1 driver.
 * Stack frame
 
-### `UartDevice *GetUartDevice(void)`
+## `UartDevice *GetUartDevice(void)`
 UartDevice structure is used by `default_putc1` driver and updated by `uart_buff_switch`.
 
 Return:
@@ -188,7 +188,7 @@ Notes:
 * Not included in SDK header files.
 * no stack frame
 
-### `void ets_putc(char ch)`
+## `void ets_putc(char ch)`
 A wrapper for `uart_tx_one_char()`. Prints character ch on the selected UART. At boot, the selected UART defaults to UART0. This selection can be changed through calls to `uart_buff_switch`. 
 
 Notes:
@@ -196,7 +196,7 @@ Notes:
 * If the function is redefined to have prototype `int ets_putc(int ch)` the return value will be the character `ch` as an unsigned char upgraded to int.
 * defines a stack frame
 
-### `void uart_buff_switch(uint8_t uart_no)`
+## `void uart_buff_switch(uint8_t uart_no)`
 This API updates entries in UartDev, `(0x3fffde10)`, which in turn are referenced by the internal `default_putc1` driver and in turn `uart_tx_one_char`.
 
 Use to select from UART0 or UART1 for printing.
@@ -223,7 +223,7 @@ Notes:
 * Uses `ets_vprintf()`
 * Stack frame
 
-### `void system_set_os_print(uint_t onoff)`
+## `void system_set_os_print(uint_t onoff)`
 Debug logging control. When enabled the SDK will print cryptic strings through the installed UART drivers.
 1 - enables SDK debug logging
 0 - disable printing debug logging
@@ -254,7 +254,7 @@ Notes:
 * Not sure of behavior when heap space is below size required.
 * Stack frame.
 
-### `void ets_write_char(int c)`
+## `void ets_write_char(int c)`
 A simple function that calls the registered print drive callback functions, _putc1_, then _putc2_. If their registry entry is NULL, they are skipped.
 
 Parameter:
@@ -276,7 +276,7 @@ Notes:
 * If the `character driver functions` return the character they were given then `ets_write_char` could be declared type `int` and the printed character would be returned.
 * Stack frame
 
-### TODO: `int ets_printf(const char *fmt, ...)`
+## TODO: `int ets_printf(const char *fmt, ...)`
 Curious comment in `ESP8266_RTOS_SDK/components/esp8266/source/ets_printf.c`:
 > Re-write ets_printf in SDK side, since ets_printf in ROM will use a global
 variable which address is in heap region of SDK side. If use ets_printf in ROM,
@@ -357,7 +357,7 @@ print_buf = NULL:
 * Not included in SDK header files.
 
 
-### ets_external_printf
+## ets_external_printf
 **Do Not Use!**
 
 A _printf_ function that only prints using the results from `ets_install_external_printf`; however, it ignores the installed _putc2_ driver and use the internal `default_putc2` driver. 
@@ -393,7 +393,7 @@ Notes:
 * `post CB data  *((uint32_t *)0x3fffdd60) 3fffdd3c + 36`
 * no stack frame
 
-### est_reset_printf_buf_len
+## est_reset_printf_buf_len
 Reset available for write buffer length. No further writing will occur.
 ```cpp
 void est_reset_printf_buf_len(void);
