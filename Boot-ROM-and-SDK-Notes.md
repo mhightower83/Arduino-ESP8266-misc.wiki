@@ -96,7 +96,8 @@ if (buffered_print.buffer) {
 
 void my_putc2(char c) {
   if (buffered_print.space && buffered_print.next_char) {
-    *buffered_print.next_char++ = c;
+    *buffered_print.next_char = c;
+     buffered_print.next_char++;
      buffered_print.space -= 1;
   }
 }
@@ -288,12 +289,12 @@ late prints that write to a freed heap allocation.
 A lot is going on with this print option. If pre-printf and post-printf callbacks are registered they will be called. Only the registered putc1 and putc2 drivers are called on; however, if you supplied NULL for the putc2 driver with `ets_install_external_printf` you got the `default_putc2` driver registered.
 
 
-### `void ets_install_external_printf(void pre_cb(...), ...)`
+## ets_install_external_printf
 ```cpp
 void ets_install_external_printf(
    void pre_printtf_callback(char **buffer, uint16_t *length, void **context),
    void _putc2(int c), 
-   void post_printf_callback(void **context))
+   void post_printf_callback(void **context));
 ```
 
 `void pre_printf_callback(char **buffer, uint16_t *length, void **context);`
@@ -349,27 +350,37 @@ print_buf = NULL:
 
 ```
 
-Notes:
+### Remarks
 * calls to `ets_install_external_printf` must be done with IRQ disabled!
 * `ets_install_external_printf(NULL, NULL, NULL);` will not completely remove the effects of a previous install. The `default_putc2` driver gets installed for putc2 with this attempt to uninstall. To complete the operation you should finish with `ets_install_putc2(NULL);`.
 * at completion, the _post-printf_ callback, must reset the buffer length to ensure no further use is made of the buffer pointer.
 * Not included in SDK header files.
 
 
-### `int ets_external_printf(...)`
+### ets_external_printf
 **Do Not Use!**
 
 A _printf_ function that only prints using the results from `ets_install_external_printf`; however, it ignores the installed _putc2_ driver and use the internal `default_putc2` driver. 
 It will call the registered pre and post printf callbacks.
-
-### `int default_putc2(int c)`
+### Syntax
+```cpp
+int ets_external_printf(...);
+```
+### default_putc2
 Default putc2 driver. Special driver captures output to a buffer until the buffer is full.
 Buffer pointer setup and length gets initialized by the `pre_printf_callback` function registered by a previous call to ets_install_external_printf`.
 
 This functions is weird and does not appear to be used by the SDK. I suspect it has been grossly misunderstood :)
+### Syntax
+```cpp
+int default_putc2(int c);
+```
 
 See also:
-`void est_reset_printf_buf_len`, `uint16_t est_get_printf_buf_remain_len`, `ets_install_putc2`, `ets_printf`
+`void est_reset_printf_buf_len`
+`est_get_printf_buf_remain_len`
+`ets_install_putc2`
+`ets_printf`
 
 Notes:
 * Boot ROM default putc2 driver function address `0x400024a8`.
@@ -382,24 +393,28 @@ Notes:
 * `post CB data  *((uint32_t *)0x3fffdd60) 3fffdd3c + 36`
 * no stack frame
 
-### `void est_reset_printf_buf_len(void)`
+### est_reset_printf_buf_len
 Reset available for write buffer length. No further writing will occur.
+```cpp
+void est_reset_printf_buf_len(void);
+```
 
-Notes:
+### Remarks
 * `*((uint16_t *)0x3fffdd58) = 0; // buffer_len @ 3fffdd3c + 28`
 * The misspelling with "est" vs "ets" is from the `.ld` file.
 * Not included in SDK header files.
 * no stack frame
 
-### `uint16_t est_get_printf_buf_remain_len(void)`
+## est_get_printf_buf_remain_len
 Get free space in buffer for putc2 to write.
-
-
-
-Returns:
+### Syntax
+```cpp
+uint16_t est_get_printf_buf_remain_len(void);
+```
+### Return
 * unsigned short, number of bytes free in buffer
 
-Notes:
+### Remarks
 * `return *((uint16_t *)0x3fffdd58); // buffer_len @ 3fffdd3c + 28`
 * The misspelling with "est" vs "ets" is from the `.ld` file.
 * Not included in SDK header files.
