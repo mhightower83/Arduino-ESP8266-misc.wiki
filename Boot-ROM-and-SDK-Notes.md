@@ -79,26 +79,27 @@ void pfn(char c);
 * none
 ### Example
 ```cpp
-struc _BUFFERED_PRINT {
+struc _SNPRINTF_BUF {
   unsigned short length;
   unsigned short space; 
-  char          *buffer;
   char          *next_char;
-} buffered_print = {0, 0, NULL, NULL};
+  char           buffer[0];
+} *snprintf_buf;
 
 size_t constexpr buffer_size = 128;
 ...
-buffered_print.next_char = buffered_print.buffer = (char *)malloc(buffer_size);
-if (buffered_print.buffer) {
-  buffered_print.length = buffered_print.space = buffer_size;
+snprintf_buf = (struc _SNPRINTF_BUF *)malloc(buffer_size + sizeof(struc _SNPRINTF_BUF));
+if (snprintf_buf) {
+  snprintf_buf->next_char = &snprintf_buf->buffer[0];
+  snprintf_buf->length = snprintf_buf->space = buffer_size;
   buffered_print.space -= 1;
 }
 
 void my_putc2(char c) {
-  if (buffered_print.space && buffered_print.next_char) {
-    *buffered_print.next_char = c;
-     buffered_print.next_char++;
-     buffered_print.space -= 1;
+  if (snprintf_buf->space && snprintf_buf->next_char) {
+    *snprintf_buf->next_char = c;
+     snprintf_buf->next_char++;
+     snprintf_buf->space -= 1;
   }
 }
 ...
