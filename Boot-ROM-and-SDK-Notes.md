@@ -277,7 +277,15 @@ Notes:
 * If the `character driver functions` return the character they were given then `ets_write_char` could be declared type `int` and the printed character would be returned.
 * Stack frame
 
-## TODO: ets_printf
+## ets_printf
+Logic flow:
+1. Check if a putc1 or putc2 print function is installed. If not return 0.
+2. Check if a pre_printf callback is registered. If so call it.
+3. Call `ets_vprintf` with `ets_write_char` to print results.
+   * `ets_write_char` will in turn call putc1 and putc2 if they are registered.
+4. Check if a post_printf callback is registered. If so call it.
+5. Return the return value given by `ets_vprintf`.
+
 Curious comment in `ESP8266_RTOS_SDK/components/esp8266/source/ets_printf.c`:
 > Re-write ets_printf in SDK side, since ets_printf in ROM will use a global
 variable which address is in heap region of SDK side. If use ets_printf in ROM,
