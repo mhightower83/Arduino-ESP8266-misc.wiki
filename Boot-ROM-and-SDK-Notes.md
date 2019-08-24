@@ -294,7 +294,7 @@ this variable may be re-write when heap alloc and modification.
 What I think this means: Many Boot ROM functions have a single thread perspective.
 There are often ROM functions that require a data area. These areas are statically
 defined and cannot maintain a thread-specific context. The `default_putc2` function
-is a good example. In the Boot ROM data area, it has a `buffer` pointer and a `length` value.
+is a good example. In the Boot ROM data area, it stores a `buffer` pointer and a `length` value. The actual `buffer` pointer and `length` are supplied by the pre_printf callback function. 
 It uses these when adding print data to the buffer. After each character is printed, the `buffer`
 pointer is advanced and the length is decremented. I see two things that can go wrong.
 1. A context switch while printing could corrupt the content of the buffer if a 2nd thread tried to print.
