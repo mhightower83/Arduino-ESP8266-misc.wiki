@@ -25,7 +25,7 @@ There are `os_printf`, `os_printf_plus`, `ets_install_putc1`, `system_set_os_pri
 
 `ets_vprintf`
 
-## ets_install_putc1
+## `ets_install_putc1`
 Installs a _character print driver_ function to print a character.
 This function is similar to `int putchar(int c)` found in Linux.
 To ensure that printing can be handled from an ISR, the driver must be in IRAM or ROM.
@@ -52,13 +52,13 @@ ets_install_putc1(nullPrint);
 * putc1 driver stored at `0x3fffdd48`, `0x3fffdd3c + 12`
 * called by `ets_install_uart_printf()`
 * Boot ROM default putc1 driver function is at `0x40001dcc`.
-* Proper handling of line ending characters `\n` and/or `\r` must be performed by the putc1 driver.
-  * eg. filter out `\r` occurances and print `\n` as `\r`,`\n`
+* Proper handling of line ending characters `'\n'` and/or `'\r'` must be performed by the putc1 driver.
+  * eg. filter out `'\r'` occurances and print `'\n'` as `'\r'`,`'\n'`
 * No stack frame
 ### See Also
 * [`ets_install_uart_printf`](#ets_install_uart_printf)
 
-## ets_install_putc2
+## `ets_install_putc2`
 Installs a _character print driver_ function to print a character.
 The purpose of this driver is not clear. 
 It looks like it is intended for non-standard device printing, maybe to a buffer. 
@@ -113,11 +113,11 @@ ets_install_putc2(my_putc2);
 * No stack frame
 
 
-## default_putc1
-Default putc1 driver. This uses 
+## `default_putc1`
+Default _character print driver_ function to print a character via UART.
 ### Syntax
 ```cpp
-int default_putc1(int c)`
+void default_putc1(char c)`
 ```
 
 ### Remarks
@@ -131,26 +131,31 @@ int default_putc1(int c)`
 * [`ets_install_uart_printf`](#ets_install_uart_printf)
 * [`ets_printf`](#ets_printf)
 
-## ets_install_uart_printf
-Installs the default putc1 driver function.
+## `ets_install_uart_printf`
+Installs a UART based _character print driver_ function, [`default_putc1`](#default_putc1). Print characters to UART0 or UART1.
 ### Syntax
 ```cpp
 void *ets_install_uart_printf(void)
 ```
-
-
 ### Remarks
 * Boot ROM function at `0x40002438`
 * Default putc1 driver `0x40001dcc`
 * Calls `ets_install_putc1()`
 * Not included in SDK header files.
-* Happens to return the address of the default putc1 driver.
+* Happens to return the address of the `default_putc1` driver.
 * Stack frame
+### See Also
+* [`default_putc1`](#default_putc1)
+* [`ets_install_putc1`](#ets_install_putc1)
+* [`uart_buff_switch`](#uart_buff_switch)
 
-## `UartDevice *GetUartDevice(void)`
+## `GetUartDevice`
 UartDevice structure is used by `default_putc1` driver and updated by `uart_buff_switch`.
-
-Return:
+### Syntax
+```cpp
+UartDevice *GetUartDevice(void);
+```
+### Returns
 Pointer to UartDevice structure.
 
 ```cpp
@@ -178,47 +183,63 @@ typedef struct {
     int32_t              buff_uart_no;  // +64 - indicate which uart use tx/rx buffer
 } UartDevice;
 ```
-See also:
-`ESP8266_NONOS_SDK/driver_lib/include/driver/uart.h`
-
-
-Notes:
+### Remarks
 * Boot ROM function address `0x40003f4c`
 * Returns UartDevice address `0x3fffde10`
 * Issue, The data presented may not be true. The hardware can be reconfigured without `UartDev` being updated. eg. baud rate, bits, etc. If one UART is configured differently from the other, then even a call to `uart_buff_switch` can result in a mismatch of parameters, aside from the one or two that it sets.
 * Not included in SDK header files.
 * no stack frame
+### See also
+* `ESP8266_NONOS_SDK/driver_lib/include/driver/uart.h`
+* [`default_putc1`](#default_putc1)
+* [`ets_install_putc1`](#ets_install_putc1)
+* [`ets_install_uart_printf`](#ets_install_uart_printf)
+* [`uart_buff_switch`](#uart_buff_switch)
 
-## `void ets_putc(char ch)`
+## `ets_putc`
 A wrapper for `uart_tx_one_char()`. Prints character ch on the selected UART. At boot, the selected UART defaults to UART0. This selection can be changed through calls to `uart_buff_switch`. 
-
-Notes:
+### Syntax
+```cpp
+void ets_putc(char ch);
+```
+### Remarks
 * Boot ROM function at `0x40002be8`
 * If the function is redefined to have prototype `int ets_putc(int ch)` the return value will be the character `ch` as an unsigned char upgraded to int.
 * defines a stack frame
 
-## `void uart_buff_switch(uint8_t uart_no)`
+## `uart_buff_switch`
 This API updates entries in UartDev, `(0x3fffde10)`, which in turn are referenced by the internal `default_putc1` driver and in turn `uart_tx_one_char`.
 
 Use to select from UART0 or UART1 for printing.
 * 0 - Selects UART0, and clears RX FIFO.
 * 1 - selects UART1
+### Syntax
+```cpp
+void uart_buff_switch(uint8_t uart_no);
+```
 
-Supports:
-{ ets_install_uart_printf`, `ets_uart_printf`, `default_putc1` }, `ets_putc`, `uart_tx_one_char`, `GetUartDevice`, `UartDev`
-
-Notes:
+### Remarks
 * Boot ROM function at `0x400038a4`
 * There is only one `UartDev` structure so its values represent the current UART selected; however, this API only changes two entries. Most of the entries are not changed and may be stale. putc1 only uses the `buff_uart_no` entry, which this API sets.
 * Sets `*((uint32_t *)(0x40003224 + 44)) = 0;` only _if (uart_no == 0)_
 * Sets `*((uint32_t *)(0x40003224 + 64)) = uart_no;`
 * Stack frame
+### See Also
+* [`ets_install_uart_printf`](#ets_install_uart_printf)
+* [`ets_uart_printf`](#ets_uart_printf)
+* [`default_putc1`](#default_putc1)
+* [`ets_putc`](#ets_putc)
+* [`uart_tx_one_char`](#uart_tx_one_char)
+* [`GetUartDevice`](#GetUartDevice)
 
-### `int ets_uart_printf(const char *fmt, ...)`
+### `ets_uart_printf`
 Uses Boot ROM default putc1 driver.
 Use `uart_buff_switch()` to select UART for printing.
-
-Notes:
+### Syntax
+```cpp
+int ets_uart_printf(const char *fmt, ...);
+```
+### Remarks
 * Boot ROM function at `0x40002438`
 * Default putc1 driver `0x40001dcc`
 * Uses `ets_vprintf()`
