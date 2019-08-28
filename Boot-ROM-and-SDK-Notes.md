@@ -150,7 +150,7 @@ void *ets_install_uart_printf(void)
 * [`uart_buff_switch`](#uart_buff_switch)
 
 ## `GetUartDevice`
-UartDevice structure is used by `default_putc1` driver and updated by `uart_buff_switch`.
+UartDevice structure is used by `default_putc1` driver and updated by [`uart_buff_switch`](#uart_buff_switch).
 ### Syntax
 ```cpp
 UartDevice *GetUartDevice(void);
@@ -186,7 +186,7 @@ typedef struct {
 ### Remarks
 * Boot ROM function address `0x40003f4c`
 * Returns UartDevice address `0x3fffde10`
-* Issue, The data presented may not be true. The hardware can be reconfigured without `UartDev` being updated. eg. baud rate, bits, etc. If one UART is configured differently from the other, then even a call to `uart_buff_switch` can result in a mismatch of parameters, aside from the one or two that it sets.
+* Issue, The data presented may not be true. The hardware can be reconfigured without `UartDev` being updated. eg. baud rate, bits, etc. If one UART is configured differently from the other, then even a call to [`uart_buff_switch`](#uart_buff_switch) can result in a mismatch of parameters, aside from the one or two that it sets.
 * Not included in SDK header files.
 * no stack frame
 ### See also
@@ -197,7 +197,7 @@ typedef struct {
 * [`uart_buff_switch`](#uart_buff_switch)
 
 ## `ets_putc`
-A wrapper for `uart_tx_one_char()`. Prints character ch on the selected UART. At boot, the selected UART defaults to UART0. This selection can be changed through calls to `uart_buff_switch`. 
+A wrapper for `uart_tx_one_char()`. Prints character ch on the selected UART. At boot, the selected UART defaults to UART0. This selection can be changed through calls to [`uart_buff_switch`](#uart_buff_switch). 
 ### Syntax
 ```cpp
 void ets_putc(char ch);
@@ -234,7 +234,7 @@ void uart_buff_switch(uint8_t uart_no);
 
 ### `ets_uart_printf`
 Uses Boot ROM default putc1 driver.
-Use `uart_buff_switch()` to select UART for printing.
+Use [`uart_buff_switch`](#uart_buff_switch) to select UART for printing.
 ### Syntax
 ```cpp
 int ets_uart_printf(const char *fmt, ...);
