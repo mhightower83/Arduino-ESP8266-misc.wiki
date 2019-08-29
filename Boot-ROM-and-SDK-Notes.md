@@ -40,7 +40,7 @@ Pointer to print driver function.
 void pfn(char c);
 ```
 ### Return Value
-* none
+Type: `void`
 ### Example
 ```cpp
 void nullPrint(char c) { (void)c; }
@@ -77,7 +77,7 @@ Pointer to print driver function.
 void pfn(char c);
 ```
 ### Return Value
-* none
+Type: `void`
 ### Example
 ```cpp
 struc _SNPRINTF_BUF {
@@ -157,7 +157,8 @@ UartDevice structure is used by `default_putc1` driver and updated by [`uart_buf
 ```cpp
 UartDevice *GetUartDevice(void);
 ```
-### Returns
+### Return Value
+Type: UartDevice *
 Pointer to UartDevice structure.
 
 ```cpp
@@ -298,8 +299,8 @@ void ets_write_char(int c);
 ### Parameter
 c - character to be printed
 
-### Returns
-void
+### Return Value
+Type: `void`
 
 See also:
 ets_install_putc1, ets_install_putc2, default_putc1, default_putc2
@@ -470,8 +471,10 @@ Get free space in buffer for putc2 to write.
 ```cpp
 uint16_t est_get_printf_buf_remain_len(void);
 ```
-### Return
-* unsigned short, number of bytes free in buffer
+### Return Value
+Type: `unsigned short`
+
+number of bytes free in buffer
 
 ### Remarks
 * `return *((uint16_t *)0x3fffdd58); // buffer_len @ 3fffdd3c + 28`
