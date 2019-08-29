@@ -261,20 +261,24 @@ void system_set_os_print(uint_t onoff);
 ```
 ### Remarks
 * SDK function
-* A 0 or 1 is stored at `0x3ffe8008`.
 * onoff is evaluaded as 0 or not 0.
 * may not have stack frame
-### `uint8_t system_get_os_print(void)`
+### `system_get_os_print`
 Returns a 1 when SDK debug printing is enabled otherwise it returns 0.
-
+### Syntax
+```cpp
+uint8_t system_get_os_print(void);
+```
 ### Remarks
 * SDK function
-* Returns byte value from `0x3ffe8008`.
 * No stack frame
-### `int os_printf_plus(const char *fmt, ...)`
+### `os_printf_plus`
 Debug printf function. Output can be muted or enabled by calls to `system_set_print()`.
 If `fmt` is in flash a check is made to see if there is enough heap space to handle copying from flash to DRAM. If not an attempt is made to copy `fmt` to a small buffer in the stack.
-
+### Syntax
+```cpp
+int os_printf_plus(const char *fmt, ...);
+```
 ### Remarks
 * SDK IRAM function
 * Supports `fmt` in flash, flash string **must be align(4)**.
