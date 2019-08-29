@@ -48,6 +48,7 @@ void nullPrint(char c) { (void)c; }
 ets_install_putc1(nullPrint);
 ```
 ### Remarks
+* In includes for NONOS SDK, `include/osapi.h`
 * Boot ROM function at `0x4000242c`
 * putc1 driver stored at `0x3fffdd48`, `0x3fffdd3c + 12`
 * called by `ets_install_uart_printf()`
@@ -106,6 +107,7 @@ void my_putc2(char c) {
 ets_install_putc2(my_putc2);
 ```
 ### Remarks
+* Not included in SDK header files.
 * Boot ROM function at `0x4000248c`
 * putc2 driver stored at `0x3fffdd4c`, `0x3fffdd3c + 16`
 * called by `ets_install_external_printf()`
@@ -138,10 +140,10 @@ Installs a UART based _character print driver_ function, [`default_putc1`](#defa
 void *ets_install_uart_printf(void)
 ```
 ### Remarks
+* Not included in SDK header files.
 * Boot ROM function at `0x40002438`
 * Default putc1 driver `0x40001dcc`
 * Calls `ets_install_putc1()`
-* Not included in SDK header files.
 * Happens to return the address of the `default_putc1` driver.
 * Stack frame
 ### See Also
@@ -184,6 +186,7 @@ typedef struct {
 } UartDevice;
 ```
 ### Remarks
+* Not included in SDK header files; however, structure UartDevice appears in `driver_lib/include/driver/uart.h` and `examples/esp_mqtt_proj/include/driver/uart.h`
 * Boot ROM function address `0x40003f4c`
 * Returns UartDevice address `0x3fffde10`
 * Issue, The data presented may not be true. The hardware can be reconfigured without `UartDev` being updated. eg. baud rate, bits, etc. If one UART is configured differently from the other, then even a call to [`uart_buff_switch`](#uart_buff_switch) can result in a mismatch of parameters, aside from the one or two that it sets.
@@ -203,6 +206,7 @@ A wrapper for `uart_tx_one_char()`. Prints character ch on the selected UART. At
 void ets_putc(char ch);
 ```
 ### Remarks
+* Not included in SDK header files
 * Boot ROM function at `0x40002be8`
 * If the function is redefined to have prototype `int ets_putc(int ch)` the return value will be the character `ch` as an unsigned char upgraded to int.
 * defines a stack frame
@@ -219,6 +223,7 @@ void uart_buff_switch(uint8_t uart_no);
 ```
 
 ### Remarks
+* Not included in SDK header files.
 * Boot ROM function at `0x400038a4`
 * There is only one `UartDev` structure so its values represent the current UART selected; however, this API only changes two entries. Most of the entries are not changed and may be stale. putc1 only uses the `buff_uart_no` entry, which this API sets.
 * Sets `*((uint32_t *)(0x40003224 + 44)) = 0;` only _if (uart_no == 0)_
@@ -240,17 +245,21 @@ Use [`uart_buff_switch`](#uart_buff_switch) to select UART for printing.
 int ets_uart_printf(const char *fmt, ...);
 ```
 ### Remarks
+* Not included in SDK header files.
 * Boot ROM function at `0x40002438`
 * Default putc1 driver `0x40001dcc`
 * Uses `ets_vprintf()`
 * Stack frame
 
-## `void system_set_os_print(uint_t onoff)`
+## `system_set_os_print`
 Debug logging control. When enabled the SDK will print cryptic strings through the installed UART drivers.
 1 - enables SDK debug logging
 0 - disable printing debug logging
-
-Notes:
+### Syntax
+```cpp
+void system_set_os_print(uint_t onoff);
+```
+### Remarks
 * SDK function
 * A 0 or 1 is stored at `0x3ffe8008`.
 * onoff is evaluaded as 0 or not 0.
@@ -258,7 +267,7 @@ Notes:
 ### `uint8_t system_get_os_print(void)`
 Returns a 1 when SDK debug printing is enabled otherwise it returns 0.
 
-Notes:
+### Remarks
 * SDK function
 * Returns byte value from `0x3ffe8008`.
 * No stack frame
@@ -266,7 +275,7 @@ Notes:
 Debug printf function. Output can be muted or enabled by calls to `system_set_print()`.
 If `fmt` is in flash a check is made to see if there is enough heap space to handle copying from flash to DRAM. If not an attempt is made to copy `fmt` to a small buffer in the stack.
 
-Notes:
+### Remarks
 * SDK IRAM function
 * Supports `fmt` in flash, flash string **must be align(4)**.
 * alias `os_printf`
@@ -276,13 +285,16 @@ Notes:
 * Not sure of behavior when heap space is below size required.
 * Stack frame.
 
-## `void ets_write_char(int c)`
+## `ets_write_char`
 A simple function that calls the registered print drive callback functions, _putc1_, then _putc2_. If their registry entry is NULL, they are skipped.
-
-Parameter:
+### Syntax
+```cpp
+void ets_write_char(int c);
+```
+### Parameter
 c - character to be printed
 
-Returns:
+### Returns
 void
 
 See also:
@@ -291,7 +303,7 @@ ets_install_putc1, ets_install_putc2, default_putc1, default_putc2
 Used by:
 `ets_printf`
 
-Notes:
+### Remarks
 * Boot ROM function at `0x40001da0`
 * Registered driver addresses for _putc1_ `0x3fffdd48` and _putc2_ `0x3fffdd4c` are checked for null and skipped.
 * Assumes `character driver functions` have void returns.
@@ -419,13 +431,13 @@ This functions is weird and does not appear to be used by the SDK. I suspect it 
 int default_putc2(int c);
 ```
 
-See also:
+### See Also
 `void est_reset_printf_buf_len`
 `est_get_printf_buf_remain_len`
 `ets_install_putc2`
 `ets_printf`
 
-Notes:
+### Remarks
 * Boot ROM default putc2 driver function address `0x400024a8`.
 * `putc1         *((void     *)0x3fffdd48) 3fffdd3c + 12` registered putc1 function
 * `putc2         *((void     *)0x3fffdd4c) 3fffdd3c + 16` registered putc2 function
