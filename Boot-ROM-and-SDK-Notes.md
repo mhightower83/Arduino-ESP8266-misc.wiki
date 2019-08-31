@@ -278,13 +278,14 @@ Debug printf function. Output can be muted or enabled by calls to `system_set_pr
 If `fmt` is in flash a check is made to see if there is enough heap space to handle copying from flash to DRAM. If not an attempt is made to copy `fmt` to a small buffer in the stack.
 ### Syntax
 ```cpp
-int os_printf_plus(const char *fmt, ...);
+void os_printf_plus(const char *fmt, ...);
 ```
 ### Remarks
 * SDK IRAM function
 * Supports `fmt` in flash, flash string **must be align(4)**.
 * alias `os_printf`
-* uses ~180 bytes of stack space
+* uses ~176 bytes of stack space
+* Does not appear to have a return value. Always returns 176 which happens to be the stack size.
 * May call: `ets_strlen`, `ets_write_char`, `ets_vprintf`, `ets_memcpy`, `pvPortMalloc`, `vPortFree`, `xPortWantedSizeAlign`, `system_get_free_heap_size`
 * Will call _malloc_ if `fmt` is in flash.
 * Not sure of behavior when heap space is below size required.
