@@ -288,6 +288,7 @@ int os_printf_plus(const char *fmt, ...);
 * May call: `ets_strlen`, `ets_write_char`, `ets_vprintf`, `ets_memcpy`, `pvPortMalloc`, `vPortFree`, `xPortWantedSizeAlign`, `system_get_free_heap_size`
 * Will call _malloc_ if `fmt` is in flash.
 * Not sure of behavior when heap space is below size required.
+* Only handles simple print formats: %d, %i, %p, %X, %u, %c, %s according to [this site](https://bbs.espressif.com/viewtopic.php?t=1829); however, I don't think "%i% is really there.
 * Stack frame.
 
 ## `ets_write_char`
