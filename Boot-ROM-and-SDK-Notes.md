@@ -238,7 +238,7 @@ void uart_buff_switch(uint8_t uart_no);
 * [`uart_tx_one_char`](#uart_tx_one_char)
 * [`GetUartDevice`](#GetUartDevice)
 
-### `ets_uart_printf`
+## `ets_uart_printf`
 Uses Boot ROM default putc1 driver.
 Use [`uart_buff_switch`](#uart_buff_switch) to select UART for printing.
 ### Syntax
@@ -264,7 +264,7 @@ void system_set_os_print(uint_t onoff);
 * SDK function
 * onoff is evaluaded as 0 or not 0.
 * may not have stack frame
-### `system_get_os_print`
+## `system_get_os_print`
 Returns a 1 when SDK debug printing is enabled otherwise it returns 0.
 ### Syntax
 ```cpp
@@ -273,22 +273,25 @@ uint8_t system_get_os_print(void);
 ### Remarks
 * SDK function
 * No stack frame
-### `os_printf_plus`
+## `os_printf_plus`
 Debug printf function. Output can be muted or enabled by calls to `system_set_print()`.
-If `fmt` is in flash a check is made to see if there is enough heap space to handle copying from flash to DRAM. If not an attempt is made to copy `fmt` to a small buffer in the stack.
+If `fmt` is in flash a check is made to see if there is enough heap space to handle copying from flash to DRAM. If not up to 64 bytes of `fmt` are copied to a stack buffer. 
 ### Syntax
 ```cpp
-void os_printf_plus(const char *fmt, ...);
+int os_printf_plus(const char *fmt, ...);
 ```
+### Returns
+Type: `int`
+> Bug - Always returns 176.
 ### Remarks
 * SDK IRAM function
+* SDK include file `osapi.h` 
 * Supports `fmt` in flash, flash string **must be align(4)**.
-* alias `os_printf`
-* uses ~176 bytes of stack space
+* Alias `os_printf`
+* uses 176 bytes of stack space
 * Does not appear to have a return value. Always returns 176 which happens to be the stack size.
 * May call: `ets_strlen`, `ets_write_char`, `ets_vprintf`, `ets_memcpy`, `pvPortMalloc`, `vPortFree`, `xPortWantedSizeAlign`, `system_get_free_heap_size`
-* Will call _malloc_ if `fmt` is in flash.
-* Not sure of behavior when heap space is below size required.
+* May call _malloc_ if `fmt` is in flash.
 * Only handles simple print formats: %d, %i, %p, %X, %u, %c, %s according to [this site](https://bbs.espressif.com/viewtopic.php?t=1829); however, I don't think "%i% is really there.
 * Stack frame.
 
