@@ -275,7 +275,7 @@ uint8_t system_get_os_print(void);
 * No stack frame
 ## `os_printf_plus`
 Debug printf function. Output can be muted or enabled by calls to `system_set_print()`. 
-Works best when `fmt` is 64 characters long or less.
+When `fmt` is in flash, os_printf_plus will work best with `fmt` at 64 characters or less.
 If `fmt` is in flash, a check is made to see if there is enough heap space to handle copying from flash to DRAM. If not, `fmt` is truncated to 64 characters and copied to a stack buffer. 
 ### Syntax
 ```cpp
