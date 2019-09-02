@@ -329,7 +329,7 @@ Logic flow:
 4. Check if a post_printf callback is registered. If so call it.
 5. Return the return value given by `ets_vprintf`.
 
-Curious comment in `ESP8266_RTOS_SDK/components/esp8266/source/ets_printf.c`:
+Curious comment in [`ESP8266_RTOS_SDK/components/esp8266/source/ets_printf.c`](https://github.com/espressif/ESP8266_RTOS_SDK/blob/287a2fcbd30f9ef460aa6cd56a7d24ab477bd7c9/components/esp8266/source/ets_printf.c#L283-L285):
 > Re-write ets_printf in SDK side, since ets_printf in ROM will use a global
 variable which address is in heap region of SDK side. If use ets_printf in ROM,
 this variable may be re-write when heap alloc and modification.
