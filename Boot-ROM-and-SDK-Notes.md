@@ -274,8 +274,9 @@ uint8_t system_get_os_print(void);
 * SDK function
 * No stack frame
 ## `os_printf_plus`
-Debug printf function. Output can be muted or enabled by calls to `system_set_print()`.
-If `fmt` is in flash a check is made to see if there is enough heap space to handle copying from flash to DRAM. If not up to 64 bytes of `fmt` are copied to a stack buffer. 
+Debug printf function. Output can be muted or enabled by calls to `system_set_print()`. 
+Works best when `fmt` is 64 characters long or less.
+If `fmt` is in flash, a check is made to see if there is enough heap space to handle copying from flash to DRAM. If not, `fmt` is truncated to 64 characters and copied to a stack buffer. 
 ### Syntax
 ```cpp
 int os_printf_plus(const char *fmt, ...);
@@ -299,10 +300,14 @@ Type: `int`
 A simple function that calls the registered print drive callback functions, _putc1_, then _putc2_. If their registry entry is NULL, they are skipped.
 ### Syntax
 ```cpp
-void ets_write_char(int c);
+void ets_write_char(char c);
 ```
 ### Parameter
-c - character to be printed
+c
+
+Type: `char`
+
+Character to be printed.
 
 ### Return Value
 Type: `void`
