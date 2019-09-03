@@ -293,7 +293,7 @@ Type: `int`
 * Does not appear to have a return value. Always returns 176 which happens to be the stack size.
 * May call: `ets_strlen`, `ets_write_char`, `ets_vprintf`, `ets_memcpy`, `pvPortMalloc`, `vPortFree`, `xPortWantedSizeAlign`, `system_get_free_heap_size`
 * May call _malloc_ if `fmt` is in flash.
-* Only handles simple print formats: %d, %i, %p, %X, %u, %c, %s according to [this site](https://bbs.espressif.com/viewtopic.php?t=1829); however, I don't think "%i" is really there.
+* Only handles simple print formats: %d, %D, %u, %U %c, %C, %s, %S, %x, %X, %p. No support for float, %f. And %S does not support PROGMEM.
 * Stack frame.
 
 ## `ets_write_char`
