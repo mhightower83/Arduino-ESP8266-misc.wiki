@@ -213,11 +213,12 @@ void ets_putc(char ch);
 * defines a stack frame
 
 ## `uart_buff_switch`
-This API updates entries in UartDev, `(0x3fffde10)`, which in turn are referenced by the internal `default_putc1` driver and in turn `uart_tx_one_char`.
-
-Use to select from UART0 or UART1 for printing.
+Use to select a port for printing: UART0 or UART1
 * 0 - Selects UART0, and clears RX FIFO.
 * 1 - selects UART1
+
+This API updates entries in UartDev, `(0x3fffde10)`, which in turn are referenced by the internal function [`uart_tx_one_char`](#uart_tx_one_char).
+
 ### Syntax
 ```cpp
 void uart_buff_switch(uint8_t uart_no);
@@ -237,6 +238,18 @@ void uart_buff_switch(uint8_t uart_no);
 * [`ets_putc`](#ets_putc)
 * [`uart_tx_one_char`](#uart_tx_one_char)
 * [`GetUartDevice`](#GetUartDevice)
+
+## uart_tx_one_char
+An internal Boot ROM function that handles printing to one of the two UARTs. `uart_tx_one_char` uses data stored at `UartDevice.buff_uart_no` to select the UART. `UartDevice.buff_uart_no` is set by a previous call to [`uart_buff_switch`](#uart_buff_switch). 
+
+This function is called by many higher level functions for printing.
+### Remarks
+* At boot UART0 is selected.
+### See Also
+* [`uart_buff_switch`](#uart_buff_switch)
+* [`GetUartDevice`](#GetUartDevice)
+* [`ets_putc`](#ets_putc)
+
 
 ## `ets_uart_printf`
 Uses Boot ROM default putc1 driver.
