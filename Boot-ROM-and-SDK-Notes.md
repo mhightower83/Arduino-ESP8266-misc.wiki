@@ -194,7 +194,7 @@ typedef struct {
 * Not included in SDK header files.
 * no stack frame
 ### See also
-* `ESP8266_NONOS_SDK/driver_lib/include/driver/uart.h`
+* [`ESP8266_NONOS_SDK/driver_lib/include/driver/uart.h`](https://github.com/espressif/ESP8266_NONOS_SDK/blob/master/driver_lib/include/driver/uart.h)
 * [`default_putc1`](#default_putc1)
 * [`ets_install_putc1`](#ets_install_putc1)
 * [`ets_install_uart_printf`](#ets_install_uart_printf)
@@ -232,12 +232,13 @@ void uart_buff_switch(uint8_t uart_no);
 * Sets `*((uint32_t *)(0x40003224 + 64)) = uart_no;`
 * Stack frame
 ### See Also
+* `ESP8266_NONOS_SDK/driver_lib/include/driver/uart.h`](https://github.com/espressif/ESP8266_NONOS_SDK/blob/master/driver_lib/include/driver/uart.h)
+* [`GetUartDevice`](#GetUartDevice)
+* [`ets_putc`](#ets_putc)
+* [`default_putc1`](#default_putc1)
+* [`uart_tx_one_char`](#uart_tx_one_char)
 * [`ets_install_uart_printf`](#ets_install_uart_printf)
 * [`ets_uart_printf`](#ets_uart_printf)
-* [`default_putc1`](#default_putc1)
-* [`ets_putc`](#ets_putc)
-* [`uart_tx_one_char`](#uart_tx_one_char)
-* [`GetUartDevice`](#GetUartDevice)
 
 ## uart_tx_one_char
 An internal Boot ROM function that handles printing to one of the two UARTs. `uart_tx_one_char` uses data stored at `UartDevice.buff_uart_no` to select the UART. `UartDevice.buff_uart_no` is set by a previous call to [`uart_buff_switch`](#uart_buff_switch). 
