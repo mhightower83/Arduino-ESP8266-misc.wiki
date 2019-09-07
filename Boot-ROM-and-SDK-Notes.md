@@ -13,17 +13,18 @@ There are `os_printf`, `os_printf_plus`, `ets_install_putc1`, `system_set_os_pri
 
 **Summary of printf functions:**
 
-`ets_install_uart_printf` - Registers internal `default_putc1` (a UART driver) driver for _putc1_
+[`ets_install_uart_printf`](#ets_install_uart_printf) - Registers internal [`default_putc1`](#default_putc1) (a UART driver) driver for _putc1_
 
-`ets_uart_printf` - Uses internal `default_putc1`, ignores registered _putc1_.
+[`ets_install_external_printf`](#ets_install_external_printf) - Registers pre and post printf callbacks as well as an optional _putc2_ driver, otherwise the internal [`default_putc2`](#default_putc2) (print to buffer) driver is installed. *dangerous*
 
-`ets_install_external_printf` - Registers pre and post printf callbacks as well as optional _putc2_ driver.
+[`ets_vprintf`](#ets_vprintf) - The foundation for all the Boot ROM printf functions.
 
-`ets_external_printf` - Uses internal `default_putc2`, ignores registered _putc2_. Also calls pre and post printf callbacks.
+[`ets_printf`](#ets_printf) - Uses [`ets_write_char`](ets_write_char) to write to the registered _putc1_ and/or _putc2_ drivers. Also uses the registered pre and post printf callbacks.
 
-`ets_printf` - Uses `ets_write_char` to write to the registered _putc1_ and/or _putc2_ drivers. Also uses the registered pre and post printf callbacks.
+[`ets_uart_printf`](#ets_uart_printf) - Uses internal [`default_putc1`](#default_putc1), ignores registered _putc1_.
 
-`ets_vprintf`
+[`ets_external_printf`](#ets_external_printf) - Uses internal [`default_putc2`](#default_putc2), ignores registered _putc2_. Also calls pre and post printf callbacks.
+
 
 ## `ets_install_putc1`
 Installs a _character print driver_ function to print a character.
@@ -48,10 +49,10 @@ void nullPrint(char c) { (void)c; }
 ets_install_putc1(nullPrint);
 ```
 ### Remarks
-* In includes for NONOS SDK, `include/osapi.h`
+* Prototype in NONOS SDK, [`include/osapi.h`](https://github.com/espressif/ESP8266_NONOS_SDK/blob/214129bf542c832006bd26ad0ff21a3da7465ce6/include/osapi.h#L34)
 * Boot ROM function at `0x4000242c`
 * putc1 driver stored at `0x3fffdd48`, `0x3fffdd3c + 12`
-* called by `ets_install_uart_printf()`
+* called by [`ets_install_uart_printf`](#ets_install_uart_printf)
 * Boot ROM default putc1 driver function is at `0x40001dcc`.
 * Proper handling of line ending characters `'\n'` and/or `'\r'` must be performed by the putc1 driver.
   * eg. filter out `'\r'` occurances and print `'\n'` as `'\r'`,`'\n'`
@@ -61,8 +62,8 @@ ets_install_putc1(nullPrint);
 
 ## `ets_install_putc2`
 Installs a _character print driver_ function to print a character.
-The purpose of this driver is not clear. 
-It looks like it is intended for non-standard device printing, maybe to a buffer. 
+The purpose of this driver is not clear.
+It looks like it is intended for non-standard device printing, maybe to a buffer.
 In fact, that is what the default_putc2 does.
 This function is similar to `int putchar(int c)` found in Linux.
 To ensure that printing can be handled from an ISR, the driver must be in IRAM or ROM.
@@ -82,7 +83,7 @@ Type: `void`
 ```cpp
 struc _SNPRINTF_BUF {
   unsigned short length;
-  unsigned short space; 
+  unsigned short space;
   char          *next_char;
   char           buffer[0];
 } *snprintf_buf;
@@ -110,13 +111,15 @@ ets_install_putc2(my_putc2);
 * Not included in SDK header files.
 * Boot ROM function at `0x4000248c`
 * putc2 driver stored at `0x3fffdd4c`, `0x3fffdd3c + 16`
-* called by `ets_install_external_printf()`
+* called by [`ets_install_external_printf`](#ets_install_external_printf)
 * Boot ROM `default_putc2` driver function address is `0x400024a8`.
 * No stack frame
 
 
 ## `default_putc1`
 Default _character print driver_ function to print a character via UART.
+Has special handling for `\n` and `\r`. When called with '\r` it is not printed;
+however, when called with '\n' a '\r' and '\n' are printed.
 ### Syntax
 ```cpp
 void default_putc1(char c)`
@@ -201,7 +204,7 @@ typedef struct {
 * [`uart_buff_switch`](#uart_buff_switch)
 
 ## `ets_putc`
-A wrapper for `uart_tx_one_char()`. Prints character ch on the selected UART. At boot, the selected UART defaults to UART0. This selection can be changed through calls to [`uart_buff_switch`](#uart_buff_switch). 
+A wrapper for `uart_tx_one_char()`. Prints character ch on the selected UART. At boot, the selected UART defaults to UART0. This selection can be changed through calls to [`uart_buff_switch`](#uart_buff_switch).
 ### Syntax
 ```cpp
 void ets_putc(char ch);
@@ -241,7 +244,7 @@ void uart_buff_switch(uint8_t uart_no);
 * [`ets_uart_printf`](#ets_uart_printf)
 
 ## uart_tx_one_char
-An internal Boot ROM function that handles printing to one of the two UARTs. `uart_tx_one_char` uses data stored at `UartDevice.buff_uart_no` to select the UART. `UartDevice.buff_uart_no` is set by a previous call to [`uart_buff_switch`](#uart_buff_switch). 
+An internal Boot ROM function that handles printing to one of the two UARTs. `uart_tx_one_char` uses data stored at `UartDevice.buff_uart_no` to select the UART. `UartDevice.buff_uart_no` is set by a previous call to [`uart_buff_switch`](#uart_buff_switch).
 
 This function is called by many higher level functions for printing.
 ### Remarks
@@ -288,9 +291,9 @@ uint8_t system_get_os_print(void);
 * SDK function
 * No stack frame
 ## `os_printf_plus`
-Debug printf function. Output can be muted or enabled by calls to `system_set_print()`. 
+Debug printf function. Output can be muted or enabled by calls to `system_set_print()`.
 When `fmt` is in flash, os_printf_plus will work best with `fmt` at 64 characters or less.
-If `fmt` is in flash, a check is made to see if there is enough heap space to handle copying from flash to DRAM. If not, `fmt` is truncated to 64 characters and copied to a stack buffer. 
+If `fmt` is in flash, a check is made to see if there is enough heap space to handle copying from flash to DRAM. If not, `fmt` is truncated to 64 characters and copied to a stack buffer.
 ### Syntax
 ```cpp
 int os_printf_plus(const char *fmt, ...);
@@ -300,7 +303,7 @@ Type: `int`
 > Bug - Always returns 176.
 ### Remarks
 * SDK IRAM function
-* SDK include file `osapi.h` 
+* SDK include file `osapi.h`
 * Supports `fmt` in flash, flash string **must be align(4)**.
 * Alias `os_printf`
 * uses 176 bytes of stack space
@@ -356,11 +359,11 @@ this variable may be re-write when heap alloc and modification.
 What I think this means: Many Boot ROM functions have a single thread perspective.
 There are often ROM functions that require a data area. These areas are statically
 defined and cannot maintain a thread-specific context. The `default_putc2` function
-is a good example. In the Boot ROM data area, it stores a `buffer` pointer and a `length` value. The actual `buffer` pointer and `length` are supplied by the pre_printf callback function. 
+is a good example. In the Boot ROM data area, it stores a `buffer` pointer and a `length` value. The actual `buffer` pointer and `length` are supplied by the pre_printf callback function.
 It uses these when adding print data to the buffer. After each character is printed, the `buffer`
 pointer is advanced and the length is decremented. I see two things that can go wrong.
 1. A context switch while printing could corrupt the content of the buffer if a 2nd thread tried to print.
-2. Once finished the owning thread frees the memory; however, does not zero the `length` 
+2. Once finished the owning thread frees the memory; however, does not zero the `length`
 then any later printing will be writing to the `buffer` which is on the heap or allocated to a new thread.
 
 I think similar issues exist for the single-threaded case where printing happens from an ISR, which in effect turns it into a two-thread case.
@@ -377,7 +380,7 @@ int ets_printf(const char *fmt, ...);
 ```cpp
 void ets_install_external_printf(
    void pre_printtf_callback(char **buffer, uint16_t *length, void **context),
-   void _putc2(int c), 
+   void _putc2(int c),
    void post_printf_callback(void **context));
 ```
 
@@ -425,8 +428,8 @@ ets_install_external_printf(pre_printf_cb, NULL, post_printf_cb);
 ets_printf("this is fun? :/\n");
 ets_install_external_printf(NULL, NULL, NULL); // clear external prinf
 
-... // Do something with print_buf, 
-    // eg. copy to RTC_memory so you have the last error message 
+... // Do something with print_buf,
+    // eg. copy to RTC_memory so you have the last error message
     // generated before a crash.
 
 free(print_buf);
@@ -444,7 +447,7 @@ print_buf = NULL:
 ## ets_external_printf
 **Do Not Use!**
 
-A _printf_ function that only prints using the results from `ets_install_external_printf`; however, it ignores the installed _putc2_ driver and use the internal `default_putc2` driver. 
+A _printf_ function that only prints using the results from `ets_install_external_printf`; however, it ignores the installed _putc2_ driver and use the internal `default_putc2` driver.
 It will call the registered pre and post printf callbacks.
 ### Syntax
 ```cpp
