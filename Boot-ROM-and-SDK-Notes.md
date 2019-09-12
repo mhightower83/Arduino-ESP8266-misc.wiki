@@ -207,7 +207,7 @@ typedef struct {
 A wrapper for [`uart_tx_one_char`](#uart_tx_one_char). Prints character ch on the selected UART. At boot, the selected UART defaults to UART0. This selection can be changed through calls to [`uart_buff_switch`](#uart_buff_switch).
 ### Syntax
 ```cpp
-void ets_putc(char ch);
+int ets_putc(char ch);
 ```
 ### Return Value
 Type: `int` Always 0
