@@ -238,7 +238,7 @@ void uart_buff_switch(uint8_t uart_no);
 * Sets `*((uint32_t *)(0x40003224 + 64)) = uart_no;`
 * Stack frame
 ### See Also
-* `ESP8266_NONOS_SDK/driver_lib/include/driver/uart.h`](https://github.com/espressif/ESP8266_NONOS_SDK/blob/master/driver_lib/include/driver/uart.h)
+* [`ESP8266_NONOS_SDK/driver_lib/include/driver/uart.h`](https://github.com/espressif/ESP8266_NONOS_SDK/blob/master/driver_lib/include/driver/uart.h)
 * [`GetUartDevice`](#GetUartDevice)
 * [`ets_putc`](#ets_putc)
 * [`default_putc1`](#default_putc1)
