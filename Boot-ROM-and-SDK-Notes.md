@@ -204,15 +204,18 @@ typedef struct {
 * [`uart_buff_switch`](#uart_buff_switch)
 
 ## `ets_putc`
-A wrapper for `uart_tx_one_char()`. Prints character ch on the selected UART. At boot, the selected UART defaults to UART0. This selection can be changed through calls to [`uart_buff_switch`](#uart_buff_switch).
+A wrapper for [`uart_tx_one_char`](#uart_tx_one_char). Prints character ch on the selected UART. At boot, the selected UART defaults to UART0. This selection can be changed through calls to [`uart_buff_switch`](#uart_buff_switch).
 ### Syntax
 ```cpp
 void ets_putc(char ch);
 ```
+### Return Value
+Type: `int` Always 0
 ### Remarks
 * Not included in SDK header files
 * Boot ROM function at `0x40002be8`
 * If the function is redefined to have prototype `int ets_putc(int ch)` the return value will be the character `ch` as an unsigned char upgraded to int.
+* Return value was that returned by [`uart_tx_one_char`](#uart_tx_one_char)
 * defines a stack frame
 
 ## `uart_buff_switch`
@@ -247,6 +250,9 @@ void uart_buff_switch(uint8_t uart_no);
 An internal Boot ROM function that handles printing to one of the two UARTs. `uart_tx_one_char` uses data stored at `UartDevice.buff_uart_no` to select the UART. `UartDevice.buff_uart_no` is set by a previous call to [`uart_buff_switch`](#uart_buff_switch).
 
 This function is called by many higher level functions for printing.
+
+### Return value
+Type: `int`, Always 0
 ### Remarks
 * At boot UART0 is selected.
 ### See Also
