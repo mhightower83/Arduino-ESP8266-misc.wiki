@@ -10,10 +10,10 @@ bool before_setup = true;
 extern struct rst_info resetInfo;
 
 extern "C" void pinMode(uint8_t pin, uint8_t mode) {
-  if ( before_setup                             && 
-       (RELAY_PIN == pin || LED_BUILTIN == pin) &&
-       REASON_DEFAULT_RST != resetInfo.reason   && 
-       REASON_EXT_SYS_RST != resetInfo.reason )
+  if ( before_setup                                 && 
+       (BUILTIN_RELAY == pin || BUILTIN_LED == pin) &&
+       REASON_DEFAULT_RST != resetInfo.reason       &&  // Power On start
+       REANSON_DEEP_SLEEP_AWAKE > resetInfo.reason )    // and reset via chip EXT_RST or CHIP_EN Pin
     return;
 
   __pinMode(pin, mode);
