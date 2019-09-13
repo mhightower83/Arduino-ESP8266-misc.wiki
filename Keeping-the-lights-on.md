@@ -10,10 +10,10 @@ bool before_setup = true;
 extern struct rst_info resetInfo;
 
 extern "C" void pinMode(uint8_t pin, uint8_t mode) {
-  if ( before_setup && 
-       resetInfo.reason != REASON_DEFAULT_RST && 
-       resetInfo.reason != REASON_EXT_SYS_RST &&
-       (pin == 15 || pin == LED_BUILTIN) )
+  if ( before_setup                             && 
+       (pin == RELAY_PIN || pin == LED_BUILTIN) &&
+       resetInfo.reason != REASON_DEFAULT_RST   && 
+       resetInfo.reason != REASON_EXT_SYS_RST )
     return;
 
   __pinMode(pin, mode);
