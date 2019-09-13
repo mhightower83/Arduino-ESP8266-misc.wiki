@@ -12,8 +12,8 @@ extern struct rst_info resetInfo;
 extern "C" void pinMode(uint8_t pin, uint8_t mode) {
   if ( before_setup                             && 
        (RELAY_PIN == pin || LED_BUILTIN == pin) &&
-       resetInfo.reason != REASON_DEFAULT_RST   && 
-       resetInfo.reason != REASON_EXT_SYS_RST )
+       REASON_DEFAULT_RST != resetInfo.reason   && 
+       REASON_EXT_SYS_RST != resetInfo.reason )
     return;
 
   __pinMode(pin, mode);
