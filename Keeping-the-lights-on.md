@@ -25,3 +25,5 @@ void setup() {
 }
 ```
 
+My expectation is that any boot reason that allows RTC memory to be valid, will allow the output state of most GPIO pins to persist. 
+
