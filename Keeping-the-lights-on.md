@@ -24,6 +24,20 @@ void setup() {
   ...
 }
 ```
-
 My expectation is that any boot reason that allows RTC memory to be valid, will allow the output state of most GPIO pins to persist. 
 
+### Related Post
+>Hey all, I'm wondering if there's any documentation on what the GPIO pins do during startup and following a hardware/software reset? ...
+
+GPIOs 4 and 5 are the only ones that are always high impedance. All others do have internal pull-ups or are even driven low/high during boot.
+
+GPIOs 3, 12, 13 and 14 pulled HIGH during boot. Their actual state does not influence the boot process.
+
+GPIOs 0, 1, 2 and 15 are pulled HIGH during boot and also driven LOW for short periods.
+The device will not boot if 0, 1 or 2 is driven LOW during start-up.
+
+GPIO 16 is driven HIGH during boot, don't short to GND.
+
+[ref](https://www.esp8266.com/viewtopic.php?f=32&t=16141#p70685)
+### More Pin Options
+[here](https://github.com/esp8266/esp8266-wiki/wiki/gpio-registers)
