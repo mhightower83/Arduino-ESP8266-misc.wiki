@@ -1,6 +1,17 @@
 # ESP8266 Board Summary
 [here](https://tttapa.github.io/ESP8266/Chap04%20-%20Microcontroller.html) TODO: Need to verify internal pull-up and pull-down options against Expressive documentation.
 
+# Flash Access Issue
+You cannot reliably access data in flash from an ISR.
+The problem is not that interrupts are needed to handle cache-miss; it is that the SPI bus may be busy.
+You could have interrupted a foreground SPI bus operation that is not finished. 
+And, that can happen from an ISR, not in IRAM or a call to a non-IRAM function that is not cached.
+Cache-miss creates demand for a busy SPI bus, thus crash.
+
+No additional interrupts needed for processing a cache-miss, just SPI bus access.
+Thus we are okay when we start an INTLEVEL 15 from the foreground, there is no SPI bus activity and none can start outside of our execution path. From this context, we can safely access flash.
+
+
 # Atomic Operators on ESP8266
 I tried to use an `std::atomic_exchange(&lock, 1)` function. The sketch compiles; however, it cannot link because of an "undefined reference to __atomic_exchange_4". Apparently, there are no [test-and-set instructions](https://github.com/esp8266/Arduino/pull/6039#issuecomment-490935483) on the ESP8266. So far it looks like, for memory exchanges that need to be atomic, you will need to disable and restore interrupts around the sensitive area.
 * For multi-architecture Arduino platforms, [this repo looks good](https://github.com/wizard97/SimplyAtomic). He creates an ATOMIC() macro similar to the ATOMIC_BLOCK() that is available for Arduino AVRs.
