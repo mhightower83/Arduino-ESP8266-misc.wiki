@@ -5,7 +5,7 @@
 You cannot reliably access data in flash from an ISR.
 The problem is not that interrupts are needed to handle cache-miss; it is that the SPI bus may be busy.
 You could have interrupted a foreground SPI bus operation that is not finished. 
-And, that can happen from an ISR, not in IRAM or a call to a non-IRAM function that is not cached.
+And, that can happen with an ISR, not in IRAM or an ISR making a call to a non-IRAM function that is not cached.
 Cache-miss creates demand for a busy SPI bus, thus crash.
 
 No additional interrupts needed for processing a cache-miss, just SPI bus access.
