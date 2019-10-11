@@ -13,7 +13,7 @@ extern "C" void pinMode(uint8_t pin, uint8_t mode) {
   if ( before_setup                                 && 
        (BUILTIN_RELAY == pin || BUILTIN_LED == pin) &&
        REASON_DEFAULT_RST != resetInfo.reason       &&  // Power On start
-       REANSON_DEEP_SLEEP_AWAKE > resetInfo.reason )    // and reset via chip EXT_RST or CHIP_EN Pin
+       REASON_DEEP_SLEEP_AWAKE > resetInfo.reason )     // and reset via chip EXT_RST or CHIP_EN Pin
     return;
 
   __pinMode(pin, mode);
