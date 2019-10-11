@@ -4,21 +4,24 @@ We can keep a relay or LED on or off by not letting `initPins()` set their pin o
 
 Example:
 ```cpp
-extern "C" void __pinMode(uint8_t pin, uint8_t mode);
+extern "C" void __pinMode( uint8_t pin, uint8_t mode );
 
 bool before_setup = true;
+uint8_t exempt_pin_list[] = { 0, 3, 4, 5, 12, 13, 14, 15 };
 extern struct rst_info resetInfo;
 
-extern "C" void pinMode(uint8_t pin, uint8_t mode) {
-  if ( before_setup                                 && 
-       (BUILTIN_RELAY == pin || BUILTIN_LED == pin) &&
-       REASON_DEFAULT_RST != resetInfo.reason       &&  // Power On start
-       REASON_DEEP_SLEEP_AWAKE > resetInfo.reason )     // and reset via chip EXT_RST or CHIP_EN Pin
-    return;
+extern "C" void pinMode( uint8_t pin, uint8_t mode ) {
+  if ( before_setup                                 &&
+       REASON_DEFAULT_RST     != resetInfo.reason   &&  // Power On start
+       REASON_DEEP_SLEEP_AWAKE > resetInfo.reason )  {  // and reset via chip EXT_RST or CHIP_EN Pin
 
-  __pinMode(pin, mode);
+    for ( uint8_t p : exempt_pin_list )
+      if ( p == pin )
+        return;
+  }
+
+  __pinMode( pin, mode );
 }
-
 void setup() {
   before_setup = false;
   ...
