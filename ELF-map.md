@@ -1,4 +1,13 @@
+# Generate .MAP File
+Add this line to [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/map/platform.local.txt) to have a map file created in the build directory, when you run *Verify/Compile*:
+```
+compiler.c.elf.extra_flags=-Wl,-Map,{build.path}/{build.project_name}.map
+
+```
+
 # .ELF File Summary
+**This is obsolete with ESP8266 Core 2.6. It has a nice python script included that generates a summary.**
+
 To get a summary report of some interesting sections of the .elf file, such as `.text` (iram), `.irom0.text`, `.data`, `.bss`, and `.rodata`. You need to add a few lines to the file `platform.local.txt` in the Arduino IDE hardware platform folder. To find this folder see 
 [Finding Platform Folder](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/Finding-Platform-Folder)
 
@@ -24,10 +33,3 @@ For this do the following:
 * Run *Verify*, (*Sketch->Verify/Compile*).
 * The summary will appear near the end of the *Verify/Compile* output, in the *message area*.
 
-
-# Generate .MAP File
-Add this line to [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/map/platform.local.txt) to have a map file created in the build directory, when you run *Verify/Compile*:
-```
-compiler.c.elf.extra_flags=-Wl,-Map,{build.path}/{build.project_name}.map
-
-```
