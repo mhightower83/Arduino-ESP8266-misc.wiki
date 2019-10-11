@@ -1,4 +1,5 @@
 # Sketch Specific Build Properties
+**Something changed in either the Arduino IDE or Arduino ESP8266 core, build dependency's no longer work for the Global defines. You will need to restart the IDE for edits to take effect.**
 
 # Note, This an advanced user topic
 Editorial Note: While I think the setup and use of this, is easy and straightforward.
