@@ -1,6 +1,6 @@
 # WIP - Keep the lights on
 It turns out that at boot, Arduino Core in `user_init()`->`init()`->`initPins()` sets all GPIO pins to INPUT.
-We can keep a relay or LED on or off by not letting `initPins()` set their pin on reboot or crash; however, we want to allow the set for _Hard Reset_ and _Power On_. Most of GPIO pins, that do not play a part in the boot process, retain the output state between boots. It is just the Output Enable bit that gets turned off. The GPIO pins I think that this will work for are 3?, 4, 5, 12, 13 and 14.
+We can keep a relay or LED on or off by not letting `initPins()` set their pin on reboot or crash; however, we want to allow the set for _Hard Reset_ and _Power On_. Most of the GPIO pins, that do not play a part in the reboot process, retain their respective output states between boots. It is just the Output Enable bit that gets turned off by Arduino Core at `initPins()`.(TODO recheck this and give a complete example of use). The GPIO pins I think that this will work with are 0, ~1, 2~, 3, 4, 5, 12, 13 14, 15, and ~16~.
 
 Example:
 ```cpp
