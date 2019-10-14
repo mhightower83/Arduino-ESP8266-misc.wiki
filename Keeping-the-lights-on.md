@@ -4,9 +4,9 @@
 At boot, Arduino ESP8266 Core sets all GPIO pins to INPUT via `user_init()`->`init()`->`initPins()`.
 For some _reset reasons_ and GPIO pins the pin's configuration/state/status does not change and does not need to be reprogrammed. For these cases, we could skip them in `initPins()`. And have an intelligent sketch that does likewise for pins driving relays and/or LEDs w/o PWM.
 
-The _reset reasons_ this will work for are REASON_EXCEPTION_RST, REASON_SOFT_WDT_RST, REASON_SOFT_RESTART, and maybe REASON_DEEP_SLEEP_AWAKE. The GPIO pins I think that this will work with are 0, 2?, 3, 4, 5, 12, 13 14, and 15.
+The _reset reasons_ that this works for are REASON_EXCEPTION_RST, REASON_SOFT_WDT_RST, REASON_SOFT_RESTART, and maybe REASON_DEEP_SLEEP_AWAKE. The GPIO pins I think that this will work with are 0, 2?, 3, 4, 5, 12, 13 14, and 15.
 
-A Solution, when `user_init()` is called and the _reset reason_ is one that preserved the GPIO pin's state, block calls to `pinMode()` from reinitializing the GPIO pins of interest. We can easily do this because `pinMode()` is a weak link to `__pinMode()` And, `initPins()` is the first to call `pinMode()` allowing us to set up a run once like scenario. 
+The solution, when `user_init()` is called and the _reset reason_ is one that preserved the GPIO pin's state, block calls to `pinMode()` from reinitializing the GPIO pins of interest. We can easily do this because `pinMode()` is a weak link to `__pinMode()` And, `initPins()` is the first to call `pinMode()` allowing us to set up a run once like scenario. 
 
 Example:
 ```cpp
