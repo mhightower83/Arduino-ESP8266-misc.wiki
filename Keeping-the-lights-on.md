@@ -1,22 +1,30 @@
 # WIP - Keep the lights on
 ## GPIO Pin, output state persistence across soft reboots
 
-It turns out that at boot, Arduino Core in `user_init()`->`init()`->`initPins()` sets all GPIO pins to INPUT.
-We can keep a relay or LED on or off by not letting `initPins()` set their pin on reboot or crash; however, we want to allow the set for _Hard Reset_ and _Power On_. Most of the GPIO pins, that do not play a part in the reboot process, retain their respective output states between boots. It is just the Output Enable bit that gets turned off by Arduino Core at `initPins()`.(TODO recheck this and give a complete example of use). The GPIO pins I think that this will work with are 0, ~1, 2~, 3, 4, 5, 12, 13 14, 15, and ~16~.
+It turns out that at boot, Arduino Core from `user_init()`->`init()`->`initPins()` sets all GPIO pins to INPUT.
+For some _reset reasons_ and GPIO pins the pin's configuration/state/status does not change and does not need to be reprogrammed. For these cases, we could skip them in `initPins()`. And have an intelligent sketch that does likewise for pins driving relays and/or LEDs w/o PWM.
+
+The _reset reasons_ this will work for are REASON_EXCEPTION_RST, REASON_SOFT_WDT_RST, REASON_SOFT_RESTART, and maybe REASON_DEEP_SLEEP_AWAKE. The GPIO pins I think that this will work with are 0, 2?, 3, 4, 5, 12, 13 14, and 15.
+
+A Solution, when `user_init()` is called and the _reset reason_ is one that preserved the GPIO pin's state, block calls to `pinMode()` from reinitializing the GPIO pins of interest. We can easily do this because `pinMode()` is a weak link to `__pinMode()` And, `initPins()` is the first to call `pinMode()` allowing us to set up a run once like scenario. 
 
 Example:
 ```cpp
+extern struct rst_info resetInfo;
 extern "C" void __pinMode( uint8_t pin, uint8_t mode );
 
-bool before_setup = true;
-uint8_t exempt_pin_list[] = { 0, 3, 4, 5, 12, 13, 14, 15 };
-extern struct rst_info resetInfo;
+// uint8_t const exempt_pin_list[] = { 0, 2, 3, 4, 5, 12, 13, 14, 15 };
+uint8_t exempt_pin_list[] = { LED_BUILTIN, RELAY_PIN };
 
 extern "C" void pinMode( uint8_t pin, uint8_t mode ) {
-  if ( before_setup                                 &&
-       REASON_DEFAULT_RST     != resetInfo.reason   &&  // Power On start
-       REASON_DEEP_SLEEP_AWAKE > resetInfo.reason )  {  // and reset via chip EXT_RST or CHIP_EN Pin
+  static bool is_initPins = true;
+  if ( is_initPins &&
+       REASON_EXCEPTION_RST <= resetInfo.reason &&
+       REASON_SOFT_RESTART  >= resetInfo.reason  ) {
 
+    if ( 16 == pin )
+      is_initPins = false;
+      
     for ( uint8_t p : exempt_pin_list )
       if ( p == pin )
         return;
@@ -24,8 +32,15 @@ extern "C" void pinMode( uint8_t pin, uint8_t mode ) {
 
   __pinMode( pin, mode );
 }
+
 void setup() {
-  before_setup = false;
+  // Filter on reset reasons that require GPIO pins
+  // to be reprogrammed.
+  if ( REASON_EXCEPTION_RST > resetInfo.reason ||
+       REASON_SOFT_RESTART  < resetInfo.reason  ) {
+    pinMode( LED_BUILTIN, OUTPUT );
+    pinMode( RELAY_PIN, OUTPUT );
+  }
   ...
 }
 ```
