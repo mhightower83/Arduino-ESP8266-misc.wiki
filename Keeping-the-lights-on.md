@@ -1,7 +1,7 @@
 # WIP - Keep the lights on
 ## GPIO Pin, output state persistence across soft reboots
 
-It turns out that at boot, Arduino Core from `user_init()`->`init()`->`initPins()` sets all GPIO pins to INPUT.
+At boot, Arduino ESP8266 Core sets all GPIO pins to INPUT via `user_init()`->`init()`->`initPins()`.
 For some _reset reasons_ and GPIO pins the pin's configuration/state/status does not change and does not need to be reprogrammed. For these cases, we could skip them in `initPins()`. And have an intelligent sketch that does likewise for pins driving relays and/or LEDs w/o PWM.
 
 The _reset reasons_ this will work for are REASON_EXCEPTION_RST, REASON_SOFT_WDT_RST, REASON_SOFT_RESTART, and maybe REASON_DEEP_SLEEP_AWAKE. The GPIO pins I think that this will work with are 0, 2?, 3, 4, 5, 12, 13 14, and 15.
