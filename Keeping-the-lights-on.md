@@ -3,9 +3,9 @@
 
 No code is perfect sooner or later, perhaps due to some unforeseen event, our program will crash. 
 We may not be able to prevent a crash; however, we can improve on how we deal with a crash.
-In this area, I focus on the situation often found in IoT switches, where the relay turns off and back on as the device reboots. In this case, after the crash the ESP8266 Core returns the system to a fresh boot state, before running `setup()`. This is where the relay gets turned off. Then via `setup()`, the IoT code decides the relay should be on.
+In this area, I focus on the situation often found in IoT switches, where the relay turns off and back on as the device reboots. In this case, after the crash, the ESP8266 Core returns the system to a fresh boot state, before running `setup()`. This is where the relay gets turned off. Then via `setup()`, the IoT code decides the relay should be on.
 
-Looking deeper at the Arduino ESP8266 Core startup. At boot, it sets all GPIO pins to INPUT via `user_init()`->`init()`->`initPins()`. For some _reset reasons_ and some of the GPIO pins, the pin's configuration/state/status does not change and does not need to be reprogrammed. For these cases, we could skip them in `initPins()`. And have an intelligent sketch that does likewise for pins driving relays and/or LEDs w/o PWM.
+Looking deeper at the Arduino ESP8266 Core startup. At boot, it sets all GPIO pins to INPUT via `user_init()`->`init()`->`initPins()`. For some _reset reasons_ and some of the GPIO pins, the pin's configuration/state/status does not change and does not need to be reprogrammed. For these cases, we could skip them in `initPins()`. And have an intelligent sketch that does likewise for the same pins.
 
 The _reset reasons_ that this works for are REASON_EXCEPTION_RST, REASON_SOFT_WDT_RST, REASON_SOFT_RESTART, and maybe REASON_DEEP_SLEEP_AWAKE. The GPIO pins I think that this will work with are 0, 2?, 3, 4, 5, 12, 13 14, and 15.
 
@@ -48,7 +48,7 @@ void setup() {
   ...
 }
 ```
-My expectation is that any boot reason that allows RTC memory to be valid, will allow the output state of most GPIO pins to persist. 
+TODO: More research on which pins are left alone during various boots. Need a table of which will wiggle due to the boot process. Currently, I think pins 4, 5, 12, 13, 14 are safe from this.
 
 ### Related Post
 >Hey all, I'm wondering if there's any documentation on what the GPIO pins do during startup and following a hardware/software reset? ...
