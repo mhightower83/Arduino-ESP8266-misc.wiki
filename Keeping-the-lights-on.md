@@ -26,7 +26,7 @@ inline bool is_gpio_persistent(void) {
 
 extern "C" void pinMode( uint8_t pin, uint8_t mode ) {
   static bool is_initPins = true;
-  if ( in_initPins && is_gpio_persistent ) {
+  if ( in_initPins && is_gpio_persistent() ) {
     if ( 16 == pin )
       is_initPins = false;
       
@@ -41,7 +41,7 @@ extern "C" void pinMode( uint8_t pin, uint8_t mode ) {
 void setup() {
   // Filter on reset reasons that require GPIO pins
   // to be reprogrammed.
-  if ( !is_gpio_persistent ) {
+  if ( !is_gpio_persistent() ) {
     pinMode( LED_BUILTIN, OUTPUT );
     pinMode( RELAY_PIN, OUTPUT );
   }
