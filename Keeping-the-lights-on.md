@@ -19,12 +19,14 @@ extern "C" void __pinMode( uint8_t pin, uint8_t mode );
 // uint8_t const exempt_pin_list[] = { 0, 2, 3, 4, 5, 12, 13, 14, 15 };
 uint8_t exempt_pin_list[] = { LED_BUILTIN, RELAY_PIN };
 
+inline bool is_gpio_persistent(void) {
+  return REASON_EXCEPTION_RST <= resetInfo.reason &&
+         REASON_SOFT_RESTART  >= resetInfo.reason;
+}
+
 extern "C" void pinMode( uint8_t pin, uint8_t mode ) {
   static bool is_initPins = true;
-  if ( is_initPins &&
-       REASON_EXCEPTION_RST <= resetInfo.reason &&
-       REASON_SOFT_RESTART  >= resetInfo.reason  ) {
-
+  if ( in_initPins && is_gpio_persistent ) {
     if ( 16 == pin )
       is_initPins = false;
       
@@ -39,8 +41,7 @@ extern "C" void pinMode( uint8_t pin, uint8_t mode ) {
 void setup() {
   // Filter on reset reasons that require GPIO pins
   // to be reprogrammed.
-  if ( REASON_EXCEPTION_RST > resetInfo.reason ||
-       REASON_SOFT_RESTART  < resetInfo.reason  ) {
+  if ( !is_gpio_persistent ) {
     pinMode( LED_BUILTIN, OUTPUT );
     pinMode( RELAY_PIN, OUTPUT );
   }
