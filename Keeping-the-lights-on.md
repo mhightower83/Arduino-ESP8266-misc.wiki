@@ -57,7 +57,7 @@ If this hypothesis is correct I should be able to connect an Oscilloscope to tho
 
 If this hypothesis is correct it would explain the anecdotal evidence often reported as described below.
 
-An additional thought, having reset change Pins to Function5 may serve as a way to release the reset signal coming from GPIO16 as part of waking up from DeepSleep. For this GPIO16 would have been connected to EXT_RST. Test this by setting GPIO16 low and watch if GPIO16 is driven high at reset before returning to input state.
+An additional thought, having reset change Pins to Function5 may serve as a way to release the reset signal coming from GPIO16 as part of waking up from DeepSleep. For this GPIO16 would have been connected to EXT_RST. Test this by having GPIO16 not connected and setting it low and watch if it is driven high at reset before returning to input state.
 
 ### Related Post
 >Hey all, I'm wondering if there's any documentation on what the GPIO pins do during startup and following a hardware/software reset? ...
