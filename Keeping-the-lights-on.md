@@ -55,11 +55,11 @@ It has already been reported that GPIO0 has a clock signal at boot time. The Esp
 
 If this hypothesis is correct I should be able to connect an Oscilloscope to those pins and capture the burst at reset and verify frequencies. Other pins would be set as inputs and outputs, these too could be verified by placing lightweight pullups and watching for change at reset.
 
-If this hypothesis is correct it would explain the anecdotal evidence often reported as described below.
+If this hypothesis is correct it would explain the anecdotal evidence often reported as described below in Related Post.
 
 An additional thought, having reset change Pins to Function5 may serve as a way to release the reset signal coming from GPIO16 as part of waking up from DeepSleep. For this GPIO16 would have been connected to EXT_RST. Test this by having GPIO16 not connected and setting it low and watch if it is driven high at reset before returning to input state.
-
-### Related Post
+## [A good summary of pin information](https://www.esp8266.com/wiki/doku.php?id=esp8266_gpio_pin_allocations)
+## Related Post
 >Hey all, I'm wondering if there's any documentation on what the GPIO pins do during startup and following a hardware/software reset? ...
 
 GPIOs 4 and 5 are the only ones that are always high impedance. All others do have internal pull-ups or are even driven low/high during boot.
@@ -72,5 +72,5 @@ The device will not boot if 0, 1 or 2 is driven LOW during start-up.
 GPIO 16 is driven HIGH during boot, don't short to GND.
 
 [ref](https://www.esp8266.com/viewtopic.php?f=32&t=16141#p70685)
-### More Pin Options
+## More Pin Options
 [here](https://github.com/esp8266/esp8266-wiki/wiki/gpio-registers)
