@@ -1,4 +1,4 @@
-# Keeping the lights on
+# WIP: Keeping the lights on
 ## GPIO Pin, output state persistence across soft reboots
 
 No code is perfect sooner or later, perhaps due to some unforeseen event, our program will crash. 
@@ -25,10 +25,10 @@ inline bool is_gpio_persistent(void) {
 }
 
 extern "C" void pinMode( uint8_t pin, uint8_t mode ) {
-  static bool is_initPins = true;
+  static bool in_initPins = true;
   if ( in_initPins && is_gpio_persistent() ) {
     if ( 16 == pin )
-      is_initPins = false;
+      in_initPins = false;
       
     for ( uint8_t p : exempt_pin_list )
       if ( p == pin )
