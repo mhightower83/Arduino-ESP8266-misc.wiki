@@ -1,4 +1,4 @@
-# Hints for Writing Optimized Code
+# Hints for Better Optimized Code
 Derived from [Earle F. Philhower, III's](https://github.com/esp8266/Arduino/pull/6326) PR
 ## Use `int` variables instead of byte variables.
 Make most variables ints, not char, uint8_t, etc or other byte-oriented types.
