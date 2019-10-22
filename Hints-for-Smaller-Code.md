@@ -3,7 +3,7 @@ Inspired by [Earle F. Philhower, III's](https://github.com/esp8266/Arduino/pull/
 ## Use `int` variables instead of byte variables.
 Use `int` instead of `char`, `uint8_t`, etc for byte-oriented types.
 Where it doesn't make a functional difference, make global variables
-ints and not unit8_t. Bytewide updates and extracts require multiple
+ints and not uint8_t. Bytewide updates and extracts require multiple
 instructions and hence increase code size as well as runtime.
 
 ## Make local flag vars `int`
