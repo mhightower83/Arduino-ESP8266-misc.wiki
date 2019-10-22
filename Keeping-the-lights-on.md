@@ -16,8 +16,14 @@ Example:
 extern struct rst_info resetInfo;
 extern "C" void __pinMode( uint8_t pin, uint8_t mode );
 
-// uint8_t const exempt_pin_list[] = { 0, 2, 3, 4, 5, 12, 13, 14, 15 };
-uint8_t exempt_pin_list[] = { LED_BUILTIN, RELAY_PIN };
+// exempt pins are pins that hold their state/status across soft reboots.
+//uint32_t const exempt_pin_mask = BIT(0) | BIT(2) | BIT(3) | BIT(4) | BIT(5) |
+//                                 BIT(12) | BIT(13) | BIT(14) | BIT(15);
+uint32_t const exempt_pin_mask = BIT(LED_BUILTIN) | BIT(RELAY_PIN);
+
+inline bool is_gpio_pin_exempt(int pin) {
+  return (exempt_pin_mask & BIT(pin)) ? true : false;
+}
 
 inline bool is_gpio_persistent(void) {
   return REASON_EXCEPTION_RST <= resetInfo.reason &&
@@ -30,9 +36,8 @@ extern "C" void pinMode( uint8_t pin, uint8_t mode ) {
     if ( 16 == pin )
       in_initPins = false;
       
-    for ( uint8_t p : exempt_pin_list )
-      if ( p == pin )
-        return;
+    if ( is_gpio_pin_exempt(pin) )
+      return;
   }
 
   __pinMode( pin, mode );
