@@ -1,4 +1,4 @@
-# Hints for Better Optimized Code
+# Hints for Smaller Code
 Inspired by [Earle F. Philhower, III's](https://github.com/esp8266/Arduino/pull/6326) PR
 ## Use `int` variables instead of byte variables.
 Use `int` instead of `char`, `uint8_t`, etc for byte-oriented types.
