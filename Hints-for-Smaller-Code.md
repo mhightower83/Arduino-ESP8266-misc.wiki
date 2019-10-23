@@ -6,6 +6,7 @@ Where it doesn't make a functional difference, make global variables
 ints and not uint8_t. Bytewide updates and extracts require multiple
 instructions and hence increase code size as well as runtime.
 
+Or `unsigned` for `uint8_t` and `char` (`char` on ESP8266 is unsigned) instead of `int` if the sitiation calls for it.
 ## Make local flag vars `int`
 
 ## Make short functions inline
