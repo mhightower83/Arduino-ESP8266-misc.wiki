@@ -76,3 +76,11 @@ Each time these are done, the Espressif SDK writes these settings to flash memor
 Suggestion to use SPIFFS which has wear leveling built in. [[ref]](https://github.com/esp8266/Arduino/issues/1054#issuecomment-158611718)
 
 * Polymorphism -What is it? It would appear that C++ overloaded function calls would qualify as a simple form; however, there is much more to it than that. Needs more googling. [Hmm, this description of Polymorphism sounds good.](https://stackoverflow.com/a/40314797)The point to note, it cannot be used from an [ISR](https://github.com/markszabo/IRremoteESP8266/issues/634#issuecomment-472015378), when *vtables* are in flash.
+
+## Scheduled Functions
+There are two classes of Scheduled Functions: ([Extraced from d-a-v's comment](https://github.com/esp8266/Arduino/issues/6650#issuecomment-545681498))
+1. One time
+    * _Scheduled_ functions are not called from `yield()`, because they are allowed to call `yield()`.
+    * They are only called at next `loop()`.
+2. Reoccurring
+    * _Reoccurring_ scheduled functions, shall not call `yield()`, because they are called from `yield()`.
