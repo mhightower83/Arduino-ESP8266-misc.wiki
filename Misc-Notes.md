@@ -83,4 +83,4 @@ There are two classes of Scheduled Functions: ([Extraced from d-a-v's comment](h
     * _Scheduled_ functions are not called from `yield()`, because they are allowed to call `yield()`.
     * They are only called at next `loop()`.
 2. Reoccurring
-    * _Reoccurring_ scheduled functions, shall not call `yield()`, because they are called from `yield()`.
+    * _Reoccurring_ scheduled functions, must not call `yield()`, because they are called from `yield()`.
