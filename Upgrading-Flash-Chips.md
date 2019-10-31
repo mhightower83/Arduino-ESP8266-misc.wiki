@@ -31,3 +31,9 @@ After flash status:   0x0200
 Hard resetting via RTS pin...
 ```
 However, after a reset, it reverts back. Something has changed since I originally did this. :(
+
+In contrast, the setting of the Driver Strength bits does work!
+```
+esptool.py --chip esp8266 write_flash_status  0x600200 --bytes 3 --non-volatile
+```
+ 
