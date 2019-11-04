@@ -1,13 +1,13 @@
 # WIP: Keeping the lights on
 ## GPIO Pin, output state persistence across soft reboots
 
-No code is perfect sooner or later, perhaps due to some unforeseen event, our program will crash. 
+No code is perfect, sooner or later perhaps due to some unforeseen event, our program will crash. 
 We may not be able to prevent a crash; however, we can improve on how we deal with a crash.
-In this area, I focus on the situation often found in IoT switches, where the relay turns off and back on as the device reboots. In this case, after the crash, the ESP8266 Core returns the system to a fresh boot state, before running `setup()`. This is where the relay gets turned off. Then via `setup()`, the IoT code decides the relay should be on.
+In this area, I focus on the situation often found in IoT switches, where the relay turns off and back on as the device reboots. In this case, after the crash, the ESP8266 Core returns the system to a fresh boot state, before running `setup()`. This is where the relay gets turned off. Then via `setup()`, the IoT code would decide the relay should be on.
 
-Looking deeper at the Arduino ESP8266 Core startup. At boot, it sets all GPIO pins to INPUT via `user_init()`->`init()`->`initPins()`. For some _reset reasons_ and some of the GPIO pins, the pin's configuration/state/status does not change and does not need to be reprogrammed. For these cases, we could skip them in `initPins()`. And have an intelligent sketch that does likewise for the same pins.
+Looking deeper at the Arduino ESP8266 Core startup. At boot, it sets all GPIO pins to INPUT via `user_init()`->`init()`->`initPins()`. For some set of _reset reasons_ and some set of the GPIO pins, the pin's configuration/state/status does not change and does not need to be reprogrammed. For these cases, we could skip them in `initPins()`. And have an intelligent sketch that does likewise.
 
-The _reset reasons_ that this works for are REASON_EXCEPTION_RST, REASON_SOFT_WDT_RST, REASON_SOFT_RESTART, and maybe REASON_DEEP_SLEEP_AWAKE. The GPIO pins I think that this will work with are 0, 2?, 3, 4, 5, 12, 13 14, and 15.
+The set of _reset reasons_ that this works for are REASON_EXCEPTION_RST, REASON_SOFT_WDT_RST, and REASON_SOFT_RESTART ~, and maybe REASON_DEEP_SLEEP_AWAKE.~ The set of GPIO pins I think this will work with are 0, 2?, 3, 4, 5, 12, 13 14, and 15. While pin 2 might work on soft reset it would not be a wise choice to drive a relay since at _Power On_ boot ROM/SDK writes to that port.
 
 The solution, during `user_init()` if the _reset reason_ is one that preserved the GPIO pin's state, block calls to `pinMode()` from reinitializing the GPIO pins of interest. We can easily do this because `pinMode()` is a weak link to `__pinMode()` And, `initPins()` is the first to call `pinMode()` allowing us to set up a run once like scenario. 
 
