@@ -8,13 +8,13 @@ Outline
     * This appears to be true for a lot of the SMD parts today.
   * High input voltage excess heat - failure
   * Looks like there are lots of knock-offs.
+    * reference Reddit article on knockoff 4A2D parts
   * Too many 4A2D parts in the wild
     * The D indicates the lot number
     * For this part 4A2x most of the parts we see pictures of on the internet are from lot D
-    * reference Reddit article on knockoff 4A2d parts
+  * Some schematics will indicate 500ma parts for the LDO 3.3V regulator. When you look at the part on the board, you discover that a similar, but 300ma part, has been substituted.
   * Fast response to *Transient Load* changes.
     * 60ma to ~300ma
-  * Some schematics will indicate 500ma parts for the LDO 3.3V regulator. When you look at the part on the board, you discover that a similar, but 300ma part, has been substituted.
 * Cell phone chargers used as 5V power supplies
   * Designed for steady current flow for charging batteries
     * Voltage regulation is less than optimal.
