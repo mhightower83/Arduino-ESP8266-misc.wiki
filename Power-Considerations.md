@@ -28,6 +28,10 @@ Outline
   * A Switch mode PS takes a few cycles to catch up to a transient load change resulting in voltage droop.
     * This leaves the +5V rail unsuitable for most other devices except relays and LEDs.
     * Some IoT devices try to use the +5V rail for power monitoring Chips. From what I have seen, they tend to have occasional erratic readings.
+* USB cables
+  * We use them for development to flash the module
+  * We use them to provide power later.
+  * The gauge of the wire and length may have an impact on our project's stability.
 * USB connector quality issues, resistive connector
   * power loss represented by voltage drop
   * power loss  => excess heat
