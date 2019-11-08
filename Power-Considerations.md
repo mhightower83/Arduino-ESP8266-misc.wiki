@@ -23,6 +23,9 @@ Outline
       * No isolation from Mains
       * poor construction
       * No Safety Agency approvals, eg. UL, ETL, CE, etc.
+  * A Switch mode PS takes a few cycles to catch up to a transient load change resulting in voltage droop.
+    * This leaves the +5V rail unsuitable for most other devices except relays and LEDs.
+    * Some IoT devices try to use the +5V rail for power monitoring Chips. From what I have seen, they tend to have occasional erratic readings.
 * USB connector quality issues, resistive connector
   * power loss represented by voltage drop
   * excess heat
