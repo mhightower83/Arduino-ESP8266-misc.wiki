@@ -1,0 +1,33 @@
+# WIP
+# Power Considerations for an ESP8266 Project
+
+Outline
+* LDO Regulator operating parameters
+  * Small size vs power dissipation
+  * PCB is part of the heat management system.
+    * This appears to be true for a lot of the SMD parts today.
+  * High input voltage excess heat - failure
+  * Looks like there are lots of knock-offs.
+  * Too many 4A2D parts in the wild
+    * The D indicates the lot number
+    * For this part 4A2x most of the parts we see pictures of on the internet are from lot D
+  * Fast response to *Transient Load* changes.
+    * 60ma to ~300ma
+* Cell phone chargers used as 5V power supplies
+  * Designed for steady current flow for charging batteries
+    * Voltage regulation is less than optimal.
+    * Output voltage levels vary
+  * Poor *Transient Load* response
+  * Inexpensive and many to chose from
+    * Some really cheap adapters are fire and safety hazards
+      * No isolation from Mains
+      * poor construction
+      * No Safety Agency approvals, eg. UL, ETL, CE, etc.
+* USB connector quality issues, resistive connector
+  * power loss represented by voltage drop
+  * excess heat
+  * failure
+  * meltdown
+  * fire
+  * Amazon reviews of melted connectors and destroyed phone jacks.
+  * poor wire to plug connection cold solder, bad crimp, failed crimp from stress, etc.
