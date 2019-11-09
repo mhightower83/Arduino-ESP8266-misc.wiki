@@ -28,6 +28,16 @@ Outline
   * A Switch mode PS takes a few cycles to catch up to a transient load change resulting in voltage droop.
     * This leaves the +5V rail unsuitable for most other devices except relays and LEDs.
     * Some IoT devices try to use the +5V rail for power monitoring Chips. From what I have seen, they tend to have occasional erratic readings.
+  * Capacitor on the +5V to help with transient load
+    * Not much success 
+    * IoT devices tend to have a 500-680uF cap on the +5V rail. Dev boards tend to have 1uF to 10uF.
+      * Dev Boards might perform better on 5V chargers with an additional 500uF CAP.
+      * Also, verify the Dev Board already has a .1 to 1uf ceramic CAP.
+* Computer Powered USB port
+  * Should have a good *Transient Load* response
+    * 60ma - 300ma would be a much smaller percentage of the overall load the PC Power supply would be dealing with.
+* Powered USB Hub.
+  * *Transient Load* response - Unknown, it might depend on the total load already being handled. The more the better.
 * USB cables
   * We use them for development to flash the module
   * We use them to provide power later.
