@@ -9,7 +9,15 @@ Outline
   * High input voltage excess heat - failure
   * Looks like there are lots of knock-offs.
     * reference Reddit article on knockoff 4A2D parts
-  * Too many 4A2D parts in the wild
+  * Too many 4A2D (150ma) parts in the wild and they should be 4<u>A</u>2D (300ma)
+    * It is easy to miss the A vs <u>A</u> in the datasheet's table for the current specification.
+    * It seems possible that 150ma may be okay when you consider average power consumption.
+      * When you consider the time spent transmitting and consuming ~200ma compared to the rest of the time at 60-70ma.
+      * For this to work the silicon must be the same as that which supports 300/500ma so that the peak consumption can be handled. Then, the resulting average power around a surge would need to be appropriate for the SOC-23 package.
+        * I don't think the datasheet parameters cover this use case.
+        * Because of power dissipation issues the input voltage cannot be too high.
+        * And it cannot go too low else lose the ability to maintain a constant output at full load.
+        * It may be a good idea to avoid using the Dev Board's 3.3V supply for anything off-board you want to connect.
     * The D indicates the lot number
     * For this part 4A2x most of the parts we see pictures of on the internet are from lot D
   * Some schematics will indicate 500ma parts for the LDO 3.3V regulator. When you look at the part on the board, you discover that a similar, but 300ma part, has been substituted.
