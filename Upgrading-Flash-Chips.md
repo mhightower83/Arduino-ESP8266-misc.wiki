@@ -5,16 +5,15 @@ Make sure _QIO_ is enabled
 * Winbond W25Q128FVSG - This is what I bought 10 of does not have QE set
 * Winbond W25Q128JVSIQ - This can replace the above and has status flag QE preset
 
-use `esptool.py` to set _non-volatile_ status register bits
+From my read of the datasheets, you should be able to modify the non-volatile flash QE status bit. I would expect the `esptool.py` to able to set _non-volatile_ status register bits; however, for the QE bit, it does not appear to survive past a reset or power cycle.
 
-This was in my original notes and is not accepted today.
-```
-esptool.py --chip esp8266 ... ... write_status_flag 0x0200 --non-volatile
-```
+> I guess I am having a wetware memory error. My recollection is that this previously worked; however, as I reexamine the devices I thought I had set, they are not. I feel very confused.
 
-This was accepted:
+This should work:
 ```
 esptool.py --chip esp8266 write_flash_status  0x0200 --non-volatile
+```
+```
 esptool.py v2.6
 Found 1 serial ports
 Serial port /dev/ttyUSB0
@@ -30,10 +29,10 @@ Setting flash status: 0x0200
 After flash status:   0x0200
 Hard resetting via RTS pin...
 ```
-However, after a reset, it reverts back. Something has changed since I originally did this. :(
+However, after a reset, it reverts back. Has something changed since I originally did this? I guess its a wetware memory error. :frowning_face: 
 
-In contrast, the setting of the Driver Strength bits does work!
+Just to prove the `--non-volatile` option can work. With this line the setting of the Driver Strength bits does work!
 ```
 esptool.py --chip esp8266 write_flash_status  0x600200 --bytes 3 --non-volatile
 ```
- 
+And persist after a power cycle as you would expect.
