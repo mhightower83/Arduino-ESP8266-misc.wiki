@@ -2,6 +2,13 @@
 # Power Considerations for an ESP8266 Project
 
 Outline
+* ESP8266 power demands
+  * Interesting post at https://www.ondrovo.com/a/20170205-esp-self-destruct/
+    * Walkaways, 
+      * too large a CAP on the 3.3V rail can slow the rise time at power-up causing catastrophic failure in the ESP8266. 
+      * I believe the ESP8266 datasheet has required rise time specifications for PD/RST/Power.
+      * I think a lot of the voltage droop he shows will go away with proper board layout and the ESP8266 being closely nestled with a nice 3.3V LDO regulator.
+  * His next post https://www.ondrovo.com/a/20170207-esp-consumption/ provides useful readings for determining LDO Regulator parameters needed.
 * LDO Regulator operating parameters
   * Small size vs power dissipation
   * PCB is part of the heat management system.
