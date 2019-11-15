@@ -54,17 +54,13 @@ void setup() {
 }
 ```
 TODO: More research on which pins are left alone during various boots. Need a table of which will wiggle due to the boot process. Currently, I think pins 4, 5, 12, 13, 14 are safe from this.
-<!--
-## ~The Hypothesis~
-~Pin activity during various boot causes is not clearly documented. There are bits here and there. My current hypothesis is that at power on, ext_int, and en_pd all ESP8266 pins start with Function5 as specified in~ [Espressif's ESP8266 Pin List Spreadsheet](https://www.espressif.com/sites/default/files/documentation/ESP8266_Pin_List_0.xls). ~This is FUNCTION_4 if you are programming and using the _Arduino ESP8266 Core_. Function5 maps U0TXD, GPIO1, to CLK_RTC and maps U0RXD, GPIO3, to CLK_XTAL and maps GPIO0 to CLK_OUT. As the ROM boot code runs the GPIO pins are initialized to a more neutral idle state. Then when `user_init()` is called in _Arduino ESP8266 Core_ the pins are reinitialized again.~
-~It has already been reported that GPIO0 has a clock signal at boot time. The Espressif's documentation indicates a resistor is needed on the TX Data bin to reduce some signal leaking at boot time.~ 
 
-~If this hypothesis is correct I should be able to connect an Oscilloscope to those pins and capture the burst at reset and verify frequencies. Other pins would be set as inputs and outputs, these too could be verified by placing lightweight pullups and watching for change at reset.~
+## Internal Pullup Resistors
+Internal pull-up resistors are between 30K and 100K ohms. ([ref](https://bbs.espressif.com/viewtopic.php?t=1079))
 
-~If this hypothesis is correct it would explain the anecdotal evidence often reported as described below in Related Post.~
+Descriptions of GPIO Pins identifying pull-up and pull-down options [here](https://bbs.espressif.com/download/file.php?id=893&mode=view).
 
-~An additional thought, having reset change Pins to Function5 may serve as a way to release the reset signal coming from GPIO16 as part of waking up from DeepSleep. For this GPIO16 would have been connected to EXT_RST. Test this by having GPIO16 not connected and setting it low and watch if it is driven high at reset before returning to input state.~
--->
+
 ## [A good summary of pin information](https://www.esp8266.com/wiki/doku.php?id=esp8266_gpio_pin_allocations)
 ## Related Post
 >Hey all, I'm wondering if there's any documentation on what the GPIO pins do during startup and following a hardware/software reset? ...
