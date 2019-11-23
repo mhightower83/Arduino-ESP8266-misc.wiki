@@ -5,8 +5,8 @@ At this time there appear to be two versions of "Phy Init Bin Parameters" versio
 
 | Location in<br>phy init data | Parameter<br>Name | Default<br>Value | Description |
 |:---:|----|:---:|---|
-| 114 | RF_calibration | 3 | 0: No RF calibration, use data from flash.
-|||| 1: Only Perform TX power calibration
+| 114 | RF_calibration | 3 | 0: No RF calibration, use RF_CAL data in flash.
+|||| 1: Only Perform TX power control calibration, for all others use RF_CAL data in flash.
 |||| 3: Perform full RF calibration 
 
 Curiously, the values found in the RTOS and NONOS SDKs are all "1" yet the manual says "3" is the default. Is full calibration done one time when the `RF_CAL` sector is loaded with `blank.bin`?
