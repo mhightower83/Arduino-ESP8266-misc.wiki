@@ -9,7 +9,7 @@ At this time there appear to be two versions of "Phy Init Bin Parameters" versio
 |||| 1: Only Perform TX power calibration
 |||| 3: Perform full RF calibration 
 
-Curiously, the values found in the RTOS and NONOS SDKs are all "1" no "3's" to be found. Is full calibration done one time when the `RF_CAL` sector is loaded with `blank.bin`?
+Curiously, the values found in the RTOS and NONOS SDKs are all "1" yet the manual says "3" is the default. Is full calibration done one time when the `RF_CAL` sector is loaded with `blank.bin`?
 * [`esp_init_data_default_v05.bin`](https://github.com/espressif/ESP8266_NONOS_SDK/tree/master/bin)
 * `esp_init_data_default_v08.bin`
 * [`phy_init_data` in RTOS SDK](https://github.com/espressif/ESP8266_RTOS_SDK/blob/7ab9602e72262c26f997150178819be57ef92d1b/components/esp8266/include/internal/phy_init_data.h#L29) (Note, this is `V05`.)
