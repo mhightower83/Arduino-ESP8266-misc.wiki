@@ -1,13 +1,28 @@
+# WIP
+
 ## Phy Init Bin Parameters
 At this time there appear to be two versions of "Phy Init Bin Parameters" version V05 and V08. I cannot find any information about what changed. The current documentation is for V08.
 * [ESP8266 Phy Init Bin Parameter Configuration Guide](https://www.espressif.com/sites/default/files/documentation/esp8266_phy_init_bin_parameter_configuration_guide_en.pdf)
-  * [8. RF Calibration](https://www.espressif.com/sites/default/files/documentation/esp8266_phy_init_bin_parameter_configuration_guide_en.pdf#page=12)
+### RF Calibration
+From [ESP8266 Phy Init Bin Parameter Configuration Guide - 8. RF Calibration](https://www.espressif.com/sites/default/files/documentation/esp8266_phy_init_bin_parameter_configuration_guide_en.pdf#page=12)
 
 | Location in<br>phy init data | Parameter<br>Name | Default<br>Value | Description |
 |:---:|----|:---:|---|
-| 114 | RF_calibration | 3 | 0: No RF calibration, use RF_CAL data in flash.
-|||| 1: Only Perform TX power control calibration, for all others use RF_CAL data in flash.
-|||| 3: Perform full RF calibration 
+| 114 | RF_calibration | 3 | 0, 2: No RF calibration, use RF_CAL data in flash.
+|||| 1: Only Perform TX power control calibration, for all others, use RF_CAL data in flash.
+|||| 3: Perform full RF calibration
+
+More info in:
+* [ESP8266 SDK Getting Started Guide - 6.3.2. Configuration of RF InitConfig Parameters](https://www.espressif.com/sites/default/files/documentation/2a-esp8266-sdk_getting_started_guide_en.pdf#page=31)
+* [ESP8266 Non-OS SDK API Reference - 3.3.12. system_phy_set_powerup_option](https://www.espressif.com/sites/default/files/documentation/2c-esp8266_non_os_sdk_api_reference_en.pdf#page31)
+* [Espressif FAQ - 7.1. How can I modify the default method of RF calibration?](https://www.espressif.com/sites/default/files/documentation/Espressif_FAQ_EN.pdf#page=39)
+  * For Arduino ESP8266 Core use something like:
+```cpp
+extern "C" void __run_user_rf_pre_init(void)
+{
+    system_phy_set_powerup_option(3);
+}
+```
 
 Curiously, the values found in the RTOS and NONOS SDKs are all "1" yet the manual says "3" is the default. Is full calibration done one time when the `RF_CAL` sector is loaded with `blank.bin`?
 * [`esp_init_data_default_v05.bin`](https://github.com/espressif/ESP8266_NONOS_SDK/tree/master/bin)
