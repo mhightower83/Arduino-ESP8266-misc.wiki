@@ -8,11 +8,12 @@ From [ESP8266 Phy Init Bin Parameter Configuration Guide - 8. RF Calibration](ht
 
 | Location in<br>phy init data | Parameter<br>Name | Default<br>Value | Description |
 |:---:|----|:---:|---|
-| 114 | RF_calibration | 3 | 0, 2: No RF calibration, use RF_CAL data in flash.
-|||| 1: Only Perform TX power control calibration, for all others, use RF_CAL data in flash.
-|||| 3: Perform full RF calibration
+| 114 | RF_calibration | 1 | 0, 2: Only a VDD33 calibration is performed during the RF initialization. It takes about 2 ms and the least initial current. No RF calibration, uses RF_CAL data in flash.
+|||| 1: Only perform VDD33 and TX power calibrations during the RF initialization. It takes about 18 ms and small initial current. Use RF_CAL data in flash for other parameters.
+|||| 3. All calibrations are performed during the RF initialization. It takes about 200 ms and a large initial current.
 
 More info in:
+* [4.2 OTA Firmware 4.2.1. Flash Map](https://www.espressif.com/sites/default/files/documentation/2a-esp8266-sdk_getting_started_guide_en.pdf#page=20)
 * [ESP8266 SDK Getting Started Guide - 6.3.2. Configuration of RF InitConfig Parameters](https://www.espressif.com/sites/default/files/documentation/2a-esp8266-sdk_getting_started_guide_en.pdf#page=31)
 * [ESP8266 Non-OS SDK API Reference - 3.3.12. system_phy_set_powerup_option](https://www.espressif.com/sites/default/files/documentation/2c-esp8266_non_os_sdk_api_reference_en.pdf#page31)
 * [Espressif FAQ - 7.1. How can I modify the default method of RF calibration?](https://www.espressif.com/sites/default/files/documentation/Espressif_FAQ_EN.pdf#page=39)
