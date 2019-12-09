@@ -25,7 +25,7 @@ extern "C" void __run_user_rf_pre_init(void)
 }
 ```
 
-Curiously, the values found in the RTOS and NONOS SDKs are all "1" yet the manual says "3" is the default. Is full calibration done one time when the `RF_CAL` sector is loaded with `blank.bin`?
+Curiously, the values found in the RTOS and NONOS SDKs are all "1" yet the manual says "3" is the default. [Table 6-5 in ESP8266 SDK Getting Started Guide - 6.3.2. Configuration of RF InitConfig Parameters](https://www.espressif.com/sites/default/files/documentation/2a-esp8266-sdk_getting_started_guide_en.pdf#page=31) says the default is 1. Is full calibration done one time when the `RF_CAL` sector is loaded with `blank.bin`?
 * [`esp_init_data_default_v05.bin`](https://github.com/espressif/ESP8266_NONOS_SDK/tree/master/bin)
 * `esp_init_data_default_v08.bin`
 * [`phy_init_data` in RTOS SDK](https://github.com/espressif/ESP8266_RTOS_SDK/blob/7ab9602e72262c26f997150178819be57ef92d1b/components/esp8266/include/internal/phy_init_data.h#L29) (Note, this is `V05`.)
