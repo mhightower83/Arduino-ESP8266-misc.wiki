@@ -31,7 +31,7 @@ Curiously, the values found in the RTOS and NONOS SDKs are all "1" yet the manua
 * [`phy_init_data` in RTOS SDK](https://github.com/espressif/ESP8266_RTOS_SDK/blob/7ab9602e72262c26f997150178819be57ef92d1b/components/esp8266/include/internal/phy_init_data.h#L29) (Note, this is `V05`.)
 
 ## WiFi Channel Regulatory Issues
-This document alerts, for the need to block the operator from using some WiFi Channels. Each locale will have different regulatory requirements. eg. In the US the FCC only allows Channels 1 - 11. This is just the tip of the iceberg for this subject.
+This document alerts, for the need to block the operator from using some WiFi Channels. Each locale will have different regulatory requirements. eg. In the US the FCC only allows Channels 1 - 11.
 * [ESP8266 Wi-Fi Channel Selection Guidelines](https://www.espressif.com/sites/default/files/documentation/esp8266_wi-fi_channel_selection_guidelines_en.pdf)
 * ESP8266 Phy Init Bin Parameter Configuration Guide
   * [7.2. Parameters for the TX Power Limits 7.2, Pages 10 & 11](https://www.espressif.com/sites/default/files/documentation/esp8266_phy_init_bin_parameter_configuration_guide_en.pdf#page=10)
