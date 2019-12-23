@@ -1,4 +1,17 @@
 # WIP - some information has not been verified.
+## Booting
+* Boot ROM              Espressif/Xtensa code
+* `main();` `eboot.bin`           Arduino ESP8266 Boot loader
+* `app_entry();`        in Arduino ESP8266 Core, handle preliminary setup before calling the SDK Start entry point.
+  * `app_entry_custom;`
+  * `app_entry_redefinable();` Used to create option to reclaim 4K of Heap/RAM
+* `call_user_start()`   NONOS SDK entry point
+* _Somehow the "C" library init code that zeros things gets called._
+* `user_init();`        Arduino ESP8266 Core, this is the start of the Primary Arduino ESP8266 Core initialization.
+  * By this time the Boot ROM `flashchip` structure has been updated by the SDK with the boot image header flash size. 
+     * If boot image is configured for greater than 4MByte, calls to Boot ROM functions that write/erase flash addresses above 4MByte will fail, without this update.
+  * More initialization
+  * Additional calls finish the "C"/"C++" Initialization.
 ## Printing
 There are two UARTs: 0 and 1. They are not equal. UART0 has both a TX and RX pin available. UART1 only has the TX pin available. UART1's RX pin was reassigned so that an external FLASH chip could be supported. Device programming happens with UART0. UART0 is also the default serial device when the ESP8266 boots. It always reports boot status messages at startup. UART1 is considered an optional debug output/printer port.
 
