@@ -11,7 +11,7 @@ So far it appears a memory fence will result in the compiler not referencing reg
 
 **Compiler Memory Barriers:**
 * function calls are natural barriers provided they are not: _inline_, _pure_ or _const_ 
-* `asm volatile(:::"memory")`
+* `asm volatile("":::"memory")`
 
 Initial References:
 https://people.cs.pitt.edu/~xianeizhang/notes/cpp11_mem.html
