@@ -529,24 +529,27 @@ number of bytes free in buffer
 * no stack frame
 
 ## rtc_get_reset_reason
-Returns the reason for the reset. Get the value from RTC memory. Note, the reason values are different from those reported by the NONOS SDK.
+Returns the reason for the reset as reported by ROM code. Note, the reason values are different from those reported by the NONOS SDK. Also, the reset reason will not change after a software WDT reset or software reset. For example, if the first reset was caused by a power-on boot, the reset reason is 1. After a software reset, the reset reason will still be 1.
 ### Syntax
 ```cpp
-uint32_t rtc_get_reset_reason(void);
+extern "C" uint32_t rtc_get_reset_reason(void);
 ```
 ### Return Value
 Type: `uint32_t`
 ```cpp
 typedef enum {
-    NO_MEAN                =  0,
-    POWERON_RESET          =  1,    /**<1, Vbat power on reset*/
-    EXT_RESET              =  2,    /**<2, external system reset*/
-    SW_RESET               =  3,    /**<3, Software reset digital core*/
-    OWDT_RESET             =  4,    /**<4, Legacy watch dog reset digital core*/
-    DEEPSLEEP_RESET        =  5,    /**<5, Deep Sleep reset digital core*/
-    SDIO_RESET             =  6,    /**<6, Reset by SLC module, reset digital core*/
+    NO_MEAN                =  0,    /* Undefined */
+    POWERON_RESET          =  1,    /* Power on boot */ /*<1, Vbat power on reset*/
+    EXT_RESET              =  2,    /* External reset or wake-up from Deep-sleep */ /**<2, external system reset*/
+    SW_RESET               =  3,    /**/ /**<3, Software reset digital core*/
+    OWDT_RESET             =  4,    /* Hardware WDT reset *//**<4, Legacy watch dog reset digital core*/
+    DEEPSLEEP_RESET        =  5,    /**//**<5, Deep Sleep reset digital core*/
+    SDIO_RESET             =  6,    /**//**<6, Reset by SLC module, reset digital core*/
 } RTC_RESET_REASON;
 ```
+### See Also
+* "ESP8266 Reset Causes and Common Fatal Exception Causes" - __1.1. Identifying Reset Cause in ROM Code__
 ### Remarks
 * Boot ROM function.
 * Prototype from ESP8266_RTOS_SDK
+* Gets the value from RTC memory. *(0x60000714) & 0x0F
