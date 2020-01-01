@@ -527,3 +527,26 @@ number of bytes free in buffer
 * The misspelling with "est" vs "ets" is from the `.ld` file.
 * Not included in SDK header files.
 * no stack frame
+
+## rtc_get_reset_reason
+Returns the reason for the reset. Get the value from RTC memory. Note, the reason values are different from those reported by the NONOS SDK.
+### Syntax
+```cpp
+uint32_t rtc_get_reset_reason(void);
+```
+### Return Value
+Type: `uint32_t`
+```cpp
+typedef enum {
+    NO_MEAN                =  0,
+    POWERON_RESET          =  1,    /**<1, Vbat power on reset*/
+    EXT_RESET              =  2,    /**<2, external system reset*/
+    SW_RESET               =  3,    /**<3, Software reset digital core*/
+    OWDT_RESET             =  4,    /**<4, Legacy watch dog reset digital core*/
+    DEEPSLEEP_RESET        =  5,    /**<5, Deep Sleep reset digital core*/
+    SDIO_RESET             =  6,    /**<6, Reset by SLC module, reset digital core*/
+} RTC_RESET_REASON;
+```
+### Remarks
+* Boot ROM function.
+* Prototype from ESP8266_RTOS_SDK
