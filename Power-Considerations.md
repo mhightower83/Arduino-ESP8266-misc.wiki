@@ -4,6 +4,7 @@
 Outline
 * ESP8266 power demands
   * Interesting post at https://www.ondrovo.com/a/20170205-esp-self-destruct/
+    * TODO: reread [ResetInfo->reason is 6 (REASON_EXT_SYS_RST) even on power up](https://github.com/esp8266/Arduino/issues/3266#issuecomment-358881485). I've seen this with WeMos Pro. Add this here because of the power-related issue.
     * Walkaways, 
       * too large a CAP on the 3.3V rail can slow the rise time at power-up causing catastrophic failure in the ESP8266. 
       * I believe the ESP8266 datasheet has required rise time specifications for PD/RST/Power.
