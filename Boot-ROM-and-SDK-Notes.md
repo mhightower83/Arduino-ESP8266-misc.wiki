@@ -528,7 +528,7 @@ number of bytes free in buffer
 * Not included in SDK header files.
 * no stack frame
 
-## rtc_get_reset_reason
+## `rtc_get_reset_reason`
 Returns the reason for the reset as reported by ROM code. Note, the reason values are different from those reported by the NONOS SDK. Also, the reset reason will not change after a software WDT reset or software reset. For example, if the first reset was caused by a power-on boot, the reset reason is 1. After a software reset, the reset reason will still be 1.
 ### Syntax
 ```cpp
