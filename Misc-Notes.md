@@ -1,6 +1,18 @@
 # ESP8266 Board Summary
 [here](https://tttapa.github.io/ESP8266/Chap04%20-%20Microcontroller.html) TODO: Need to verify internal pull-up and pull-down options against Expressive documentation.
 
+# CPU Speed Changes
+[Post by Don Kinzer](https://bbs.espressif.com/viewtopic.php?t=889)
+> I agree that the defines in the include file are misleading. I've done some additional testing and this is what I've found:
+> * It appears not to be necessary to use REG_SET_BIT() or REG_CLR_BIT() to change the speed. Simply calling system_update_cpu_freq() with a parameter of 80 or 160 effects the desired speed. Alternatively, one can set/clear the register bit instead of calling system_update_cpu_freq(). In other words, using either alone appears to have the same effect and using both together does not appear to have any additional effect.
+> * Specifying a CPU speed of 160 does, in fact, change the execution speed to 160MHz. I confirmed this using an app that toggled an output several times and observed with a logic analyzer that the period was about one-half of that measured when operating at 80MHz.
+> * The UART baud rate is not affected by the CPU speed setting. A given divisor produces the same baud rate with both speed settings.
+> * The timers of the RTC are not affected by the CPU speed setting. A given timer divisor produces the same rate of change of the RTC timer's COUNT register with both speed settings.<BR>
+>
+> Don Kinzer<BR>
+> Beaverton, OR, USA
+
+I suspect the reason the UART speed is not affected is that the NONOS SDK has captured the ROM API for setting speed and is adjusting it on the fly.
 # Flash Access Issue
 You cannot reliably access data in flash from an ISR.
 The problem is not that interrupts are needed to handle cache-miss; it is that the SPI bus may be busy.
