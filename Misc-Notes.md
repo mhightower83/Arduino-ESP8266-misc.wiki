@@ -12,7 +12,6 @@
 > Don Kinzer<BR>
 > Beaverton, OR, USA
 
-I suspect the reason the UART speed is not affected is that the NONOS SDK has captured the ROM API for setting speed and is adjusting it on the fly.
 # Flash Access Issue
 You cannot reliably access data in flash from an ISR.
 The problem is not that interrupts are needed to handle cache-miss; it is that the SPI bus may be busy.
