@@ -1,0 +1,40 @@
+# WIP
+
+## `Cache_Read_Enable`
+
+[Another site](https://sming.readthedocs.io/en/latest/_inc/Sming/Components/rboot/Cache_Read_Enable.html) with https://richard.burtons.org/2015/06/12/esp8266-cache_read_enable/ description with an additional reference to the bootloader_support.c that I found.
+
+At Espressif's github ESP8266_RTOS_SDK [bootloader_suppot.c](https://github.com/espressif/ESP8266_RTOS_SDK/blob/da76910690f3dca100a230e60ba874b86edd2b7d/components/bootloader_support/src/bootloader_utility.c#L498-L502) has a define for `SOC_CACHE_SIZE`. And gets from called [here](https://github.com/espressif/ESP8266_RTOS_SDK/blob/da76910690f3dca100a230e60ba874b86edd2b7d/components/bootloader_support/src/bootloader_utility.c#L866)
+
+Also has call to `Cache_Read_Enable()` [bootloader_flash.c](https://github.com/espressif/ESP8266_RTOS_SDK/blob/da76910690f3dca100a230e60ba874b86edd2b7d/components/bootloader_support/src/bootloader_flash.c#L299)
+
+These functions get a lot of use, switching back and forth during Flash reads.
+```cpp
+#define CACHE_FLASH_CTRL_REG           0x3ff0000C
+#define CACHE_READ_EN_BIT              BIT8
+
+#define PERIPHS_SPI_FLASH_CTRL         SPI_CTRL(SPI)
+#define SPI 0
+#define SPI_CTRL(i)                    (REG_SPI_BASE(i)  + 0x8)
+#define REG_SPI_BASE(i)                (0x60000200-i*0x100)
+
+#define SPI_ENABLE_AHB                 BIT17
+#define SPI_EXT2(i)                    (REG_SPI_BASE(i)  + 0xF8)
+#define SET_PERI_REG_MASK(reg, mask)   WRITE_PERI_REG((reg), (READ_PERI_REG(reg) |   (mask)))
+#define CLEAR_PERI_REG_MASK(reg, mask) WRITE_PERI_REG((reg), (READ_PERI_REG(reg) & (~(mask))))
+
+void Cache_Read_Disable_2(void)
+{
+    CLEAR_PERI_REG_MASK(CACHE_FLASH_CTRL_REG,CACHE_READ_EN_BIT);
+    while(REG_READ(SPI_EXT2(0)) != 0) { }
+    CLEAR_PERI_REG_MASK(PERIPHS_SPI_FLASH_CTRL,SPI_ENABLE_AHB);
+}
+
+void Cache_Read_Enable_2()
+{
+    SET_PERI_REG_MASK(PERIPHS_SPI_FLASH_CTRL,SPI_ENABLE_AHB);
+    SET_PERI_REG_MASK(CACHE_FLASH_CTRL_REG,CACHE_READ_EN_BIT);
+}
+void Cache_Read_Enable_New(void) __attribute__((alias("Cache_Read_Enable_2")));
+```
+Defined in [spi_flash_raw.c](https://github.com/espressif/ESP8266_RTOS_SDK/blob/da76910690f3dca100a230e60ba874b86edd2b7d/components/spi_flash/src/spi_flash_raw.c#L24-L36)
