@@ -1,7 +1,7 @@
 # WIP
 
 ## `Cache_Read_Enable`
-This function enables executing code in flash by using a block of IRAM to create an ICACHE for flash execution. You can select a cache size of 16K or 32K. This will reduce the available IRAM by the same amount. When using the 16K option, the IRAM address space will be fragmented. IRAM will be at 0x40108000 length 0x8000 and 0x4010C000 length 0x4000.
+This function enables executing code in flash by using a block of IRAM to create an ICACHE for flash execution. You can select a cache size of 16K or 32K. This will reduce the available IRAM by the same amount. When using the 16K option, IRAM will be at 0x40100000 length 0x8000 and 0x40108000 length 0x4000.
 
 Once enabled, direct calls to Boot ROM API's for reading/writing/... flash will not work. You must surround your calls with `Cache_Read_Disable_2` and `Cache_Read_Enable_2`. The code that performs this access must be in IRAM since the cache is being disabled to gain access to the SPI interface to directly access the flash.
 
@@ -15,6 +15,31 @@ extern "C" void Cache_Read_Enable(uint8_t map, uint8_t p, uint8_t v);
 #define SOC_CACHE_SIZE 1 // 32KB
 #else
 #define SOC_CACHE_SIZE 0 // 16KB
+#endif
+```
+
+This appear to work with NONOS SDK 2.x
+```cpp
+#ifdef SELECT_CACHE_SIZE_16K
+extern "C" void Cache_Read_Enable(uint32_t map, uint32_t p, uint32_t v);
+
+#define ICACHE_SIZE_16K 0
+#define ICACHE_SIZE_32K 1
+
+#ifndef ROM_Cache_Read_Enable
+#define ROM_Cache_Read_Enable         0x40004678
+#endif
+
+typedef void (*fp_Cache_Read_Enable_t)(uint32_t map, uint32_t p, uint32_t v);
+constexpr fp_Cache_Read_Enable_t real_Cache_Read_Enable = (fp_Cache_Read_Enable_t)ROM_Cache_Read_Enable;
+
+extern "C" void IRAM_ATTR Cache_Read_Enable(uint32_t map, uint32_t p, uint32_t v) {
+  (void)v;
+  real_Cache_Read_Enable(map, p, ICACHE_SIZE_16K);
+}
+
+constexpr uint32_t *new_ram = (uint32_t *)0x40108000;
+constexpr size_t new_ram_sz = 16*1024;
 #endif
 ```
 
