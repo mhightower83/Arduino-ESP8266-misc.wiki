@@ -1,5 +1,5 @@
 ## Boot ROM Loader Multiple segments
-I could not find any detailed documentation on what the Boot ROM Bootloader expects. So I resorted to the empirical method. This is based on that. Maybe this is common knowledge, I just could not find it.
+While <u>ESP8266 Application Note - Firmware Download Protocol</u>, provides some information on bootloader headers and checksumming it is incomplete. I could not find any detailed documentation on what the Boot ROM Bootloader expects. So I resorted to the empirical method. This is based on that. Maybe this is common knowledge, I just could not find it.
 
  1. The Boot ROM loader expects a checksum at the end of the 16-byte alignment that immediately following the last segment's payload.
  1. When there are multiple segments each segment has a CS. While it is documented that the first checksum calculation is started with `0xEF`, it is not documented that for each additional segment and CS it is calculated starting with zero.
