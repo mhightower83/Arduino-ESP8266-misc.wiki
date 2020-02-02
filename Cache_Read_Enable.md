@@ -1,7 +1,13 @@
 # WIP
 
 ## `Cache_Read_Enable`
+This function enables executing code in flash by using a block of IRAM to create an ICACHE for flash execution. You can select a cache size of 16K or 32K. This will reduce the available IRAM by the same amount. When using the 16K option, the IRAM address space will be fragmented. IRAM will be at 0x40108000 length 0x8000 and 0x4010C000 length 0x4000.
 
+Once enabled, direct calls to Boot ROM API's for reading/writing/... flash will not work. You must surround your calls with `Cache_Read_Disable_2` and `Cache_Read_Enable_2`. The code that performs this access must be in IRAM since the cache is being disabled to gain access to the SPI interface to directly access the flash.
+
+These requirements are handled by the NONOS SDK wrappers of these APIs and maybe callable before SDK is initialized, assuming they have no init requirements.
+
+I suspect that changing the cache size may require a power cycle or EXT_RST to work properly.
 ```cpp
 extern "C" void Cache_Read_Enable(uint8_t map, uint8_t p, uint8_t v);
 
@@ -11,8 +17,8 @@ extern "C" void Cache_Read_Enable(uint8_t map, uint8_t p, uint8_t v);
 #define SOC_CACHE_SIZE 0 // 16KB
 #endif
 ```
-There does not appear to be a way to reduce the cache size after this function is called.
-It may be best to start with 16KB and leave it to the SDK to use larger. 
+
+
 ## `Cache_Read_Disable`
 
 ```cpp
