@@ -40,7 +40,7 @@ extern "C" void Cache_Read_Enable(uint8_t map, uint8_t p, uint8_t v);
 #endif
 ```
 
-This appear to work with NONOS SDK 2.x
+This can be used to reduce the cache size to 16K. It works with NONOS SDK 2.x
 ```cpp
 #ifdef SELECT_CACHE_SIZE_16K
 extern "C" void Cache_Read_Enable(uint32_t map, uint32_t p, uint32_t v);
