@@ -29,7 +29,7 @@ If you need to go it alone. You can surround your Boot ROM API calls with `Cache
 
 These requirements are handled by the NONOS SDK wrappers of these APIs and might be callable before the SDK is initialized, assuming they have no init requirements.
 
-I suspect that changing the cache size may require a power cycle or EXT_RST to work properly.
+~I suspect that changing the cache size may require a power cycle or EXT_RST to work properly.~ It looks like the IRAM Bank register is write only for these bits. Thus, no need to clear before a write.
 ```cpp
 extern "C" void Cache_Read_Enable(uint8_t map, uint8_t p, uint8_t v);
 
@@ -74,6 +74,72 @@ extern "C" void Cache_Read_Disable(void);
 
 
 ##  research pointers
+TODO: Find URL to this:
+esp8266web/info/libs/bios/SpiFlash.c
+```cpp
+PROVIDE	( dport_        = 0x3ff00000);
+PROVIDE ( spi0_		= 0x60000200);
+
+extern volatile uint32 dport_[64];		// 0x3ff00000
+extern volatile uint32 spi0_[64];		// 0x60000200
+
+#define IDX_SPI_CTRL		2
+#define DPORT_BASE		dport_		// 0x3ff00000
+#define SPI0_CTRL		spi0_[IDX_SPI_CTRL]
+
+// ROM:400047F0
+void Cache_Read_Disable(void)
+{
+	while(DPORT_BASE[3] & (1<<8)) { // 0x3FF0000C
+		 DPORT_BASE[3] &= 0xEFF;
+	}
+	SPI0_CTRL &= ~SPI_ENABLE_AHB;
+	DPORT_BASE[3] &= 0x7E;
+	DPORT_BASE[3] |= 1;
+	while((DPORT_BASE[3] & 1) == 0);
+	DPORT_BASE[3] &= 0x7E;
+}
+
+// ROM:40004678
+void Cache_Read_Enable(uint32 a2, uint32 a3, uint32 a4)
+{
+	while(DPORT_BASE[3] & (1<<8)) { // 0x3FF0000C CACHE_FLASH_CTRL_REG
+		 DPORT_BASE[3] &= 0xEFF;
+	}
+	SPI0_CTRL &= ~SPI_ENABLE_AHB; // отключить аппарат "кеширования" flash // disable flash caching device
+	DPORT_BASE[3] |= 1; // CACHE_FLUSH_START_BIT
+	while((DPORT_BASE[3] & 1) == 0);
+	DPORT_BASE[3] &= 0x7E;
+	SPI0_CTRL |= SPI_ENABLE_AHB; // включить аппарат "кеширования" flash // enable flash caching device
+	uint32 a6 = DPORT_BASE[3];
+	if(a2 == 0) {
+		DPORT_BASE[3] &= 0xFCFFFFFF;
+	}
+	else if(a2 == 1) {
+		DPORT_BASE[3] &= 0xFEFFFFFF;
+		DPORT_BASE[3] |= 0x02000000;
+	}
+	else {
+		DPORT_BASE[3] &= 0xFDFFFFFF;
+		DPORT_BASE[3] |= 0x01000000;
+	}
+	DPORT_BASE[3] &= 0xFBF8FFFF;
+	DPORT_BASE[3] |= (a4 << 26) | (a3 << 16);
+
+	if(a4 == 0) {
+                // enable 16k IRAM block in SPI Flash cache
+                DPORT_BASE[9] |= 8; // 0x3FF00024 включить блок 16k IRAM в кэш SPI Flash 
+	} else {
+                DPORT_BASE[9] |= 0x18; // 0x3FF00024 включить блок в 32k IRAM в кэш SPI Flash
+        }
+	if((a6 & 0x100) == 0) do {
+		DPORT_BASE[3] |= 0x100;    // CACHE_READ_EN_BIT
+	} while((DPORT_BASE[3] & 0x100) == 0);
+}
+```
+
+
+
 [Another site](https://sming.readthedocs.io/en/latest/_inc/Sming/Components/rboot/Cache_Read_Enable.html) with https://richard.burtons.org/2015/06/12/esp8266-cache_read_enable/ description with an additional reference to the bootloader_support.c that I found.
 
 At Espressif's github ESP8266_RTOS_SDK [bootloader_suppot.c](https://github.com/espressif/ESP8266_RTOS_SDK/blob/da76910690f3dca100a230e60ba874b86edd2b7d/components/bootloader_support/src/bootloader_utility.c#L498-L502) has a define for `SOC_CACHE_SIZE`. And gets from called [here](https://github.com/espressif/ESP8266_RTOS_SDK/blob/da76910690f3dca100a230e60ba874b86edd2b7d/components/bootloader_support/src/bootloader_utility.c#L866)
