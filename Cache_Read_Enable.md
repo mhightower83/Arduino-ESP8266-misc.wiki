@@ -29,7 +29,7 @@ If you need to go it alone. You can surround your Boot ROM API calls with `Cache
 
 These requirements are handled by the NONOS SDK wrappers of these APIs and might be callable before the SDK is initialized, assuming they have no init requirements.
 
-~I suspect that changing the cache size may require a power cycle or EXT_RST to work properly.~ It looks like the IRAM Bank register is write only for these bits. Thus, no need to clear before a write.
+I suspect that changing the cache size may require a power cycle or EXT_RST to work properly.
 ```cpp
 extern "C" void Cache_Read_Enable(uint8_t map, uint8_t p, uint8_t v);
 
