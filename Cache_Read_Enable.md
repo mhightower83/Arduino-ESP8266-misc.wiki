@@ -16,11 +16,22 @@ For the ESP8266 we have a virtual 1 megabyte of execution address space starting
 
 `Cache_Read_enable` is the name of the Boot ROM API call that enables this virtual memory execution of code in flash. The NONOS SDK uses both blocks of 16K IRAM to give us 32K of ICACHE. The parameters it passes to `Cache_Read_enable` assigns both 16K IRAM blocks to support ICACHE. This gives your application a total cache size of 32K.
 
-With a little code wrapping trick, we can reduce the cache size to 16K, allowing us to keep 16K of the flexible IRAM (`0x40208000`), giving us a total of 48K of IRAM. The trade-off of reducing the cache to 16K will be less executable code in the cache. Thus, more cache misses and more SPI bus transfers, slowing execution.
+With a little code wrapping trick, we can reduce the cache size to 16K, allowing us to keep 16K of the f1lexible IRAM (`0x40208000`), giving us a total of 48K of IRAM. The trade-off of reducing the cache to 16K will be less executable code in the cache. Thus, more cache misses and more SPI bus transfers, slowing execution.
 
 Whether the 16K cache size is a problem will depend on the application and other trade-offs, it is up to you to decide what works best for your application.
 
 ## `Cache_Read_Enable`
+`Cache_Read_Enable` as in Instruction Read Cache enable, ICACHE.
+This function is underdocumented. It has been used by `rboot`, `zboot`, and the RTOS SDK has calls to it in the bootloader.
+
+When you select a 16K vs a 32K ICACHE size you hold on to 16K more of your 64K IRAM, giving you 48K to work with. The NONOS SDK has no option to select 16K vs 32K. 
+
+The first two arguments appear to specify which 1MB block of the flash to access with the ICACHE.
+* The first argument, map, is partly understood it has three values 0, 1, 2 <=. The value 0 selects the even 1MB block and 1 selects the odd 1MB block, in other words, bit flash address bit20. No guesses on value 2 or greater.
+* The second argument, p, appears to at bit 21. Speculating, it may be bits 23, 22, 21 of the flash address. A three-bit field is cleared in the register for argument two.
+* The third argument, v, hold our center of attention. A value of 0 selects 16K and a value 1 selects 32K ICACHE.
+
+
 This function enables executing code in flash by using a block of IRAM to create an ICACHE for flash execution. You can select a cache size of 16K or 32K. This will reduce the available IRAM by the same amount. When using the 16K option, IRAM will be at `0x40100000` length `0x8000` and `0x40108000` length `0x4000`.
 
 Because the SPI bus is assigned to supporting the virtual memory feature, direct calls to Boot ROM API's for reading/writing/... to flash will not work. The virtual memory operation has to be suspended when direct access to flash is required, as in SPIFF file access. The flash functions supplied by the NONOS SDK will take care of this activity. 
@@ -75,7 +86,7 @@ extern "C" void Cache_Read_Disable(void);
 
 
 ##  research pointers
-TODO: Find URL to this:
+TODO: Find URL to this: Note, there are some errors in here.
 esp8266web/info/libs/bios/SpiFlash.c
 ```cpp
 PROVIDE	( dport_        = 0x3ff00000);
