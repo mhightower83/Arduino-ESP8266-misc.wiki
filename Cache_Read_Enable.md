@@ -30,7 +30,7 @@ If you need to go it alone. You can surround your Boot ROM API calls with `Cache
 These requirements are handled by the NONOS SDK wrappers of these APIs and might be callable before the SDK is initialized, assuming they have no init requirements.
 
 ~I suspect that changing the cache size may require a power cycle or EXT_RST to work properly.~
-Since IRAM is back at address 0x40108000 and 0x4010C000 at reboot, I assume there is no problem with changing cache size at boot; however, during a boot cycle, there is an issue. When register `0x3FF00024` is updated, the Boot ROM code ORs in the new bits without clearing out the old. I think there should only be one call to this function until the next reboot.
+Since IRAM is back at address 0x40108000 and 0x4010C000 at reboot, I assume there is no problem with changing cache size at boot; however, during a boot cycle, there is an issue. When register `0x3FF00024` is updated, the Boot ROM code ORs in the new bits without clearing out the old. I think for a given boot cycle, all calls to this function need to use the same value for ARG3 until the next reboot.
 ```cpp
 extern "C" void Cache_Read_Enable(uint8_t map, uint8_t p, uint8_t v);
 
