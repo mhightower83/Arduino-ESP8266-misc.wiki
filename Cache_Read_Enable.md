@@ -1,5 +1,19 @@
 # WIP
+## New info to integrate in
+The NONOS SDK 3.0 support more IRAM but I failed to find anything on my searches, except for an RTOS reference. It is in the [NONOS SDK API Reference](https://www.espressif.com/sites/default/files/documentation/2c-esp8266_non_os_sdk_api_reference_en.pdf#page=20).
 
+> Since ESP8266_NonOS_SDK_v3.0, we have added a new feature to enable using iRAM
+as memory, which can provide about 17 KB extra memory (but the cache size will
+decrease to be only 16 KB)
+
+They also indicate adding the new iRAM to the heap, which I find curious.
+
+> After setting as above, iRAM is enabled as the first chosen memory by default.
+os_malloc, os_zalloc and os_calloc will allocate from iRAM first, and dRAM
+will be the next available memory when iRAM is used up.
+
+I am now wondering if part of the reason they implemented the exception handler to support unaligned access for flash strings was so they could use the logic to support strings in iRAM as well. I think this could also affect the performance of early heap allocations coming from the iRAM.
+##
 ## ESP8266 ICACHE vs IRAM
 
 > The documentation description of these is thin.
