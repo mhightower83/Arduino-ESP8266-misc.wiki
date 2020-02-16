@@ -12,7 +12,7 @@ They also indicate adding the new iRAM to the heap, which I find curious.
 os_malloc, os_zalloc and os_calloc will allocate from iRAM first, and dRAM
 will be the next available memory when iRAM is used up.
 
-I am now wondering if part of the reason they implemented the exception handler to support unaligned access for flash strings was so they could use the logic to support strings in iRAM as well. I think this could also affect the performance of early heap allocations coming from the iRAM.
+I am now wondering if part of the reason they implemented the exception handler to support ~unaligned access~ non-32-bit access (load/store exception) for flash strings was so they could use the logic to support ~strings~ byte and short variables in iRAM as well. I think this could also affect the performance of early heap allocations coming from the iRAM. IMO iRAM should not be at the beginning of the heap. Maybe at the end to handle OOM. I think this added RAM should be assigned to task that will mostly access it as 32-bit values and avoid the overhead of handling exceptions.
 ##
 ## ESP8266 ICACHE vs IRAM
 
@@ -21,7 +21,7 @@ This is my interpretation of what they mean and their relationship to `Cache_Rea
 
 What is it?
 
-The ESP8266 has a total of 64K of instruction memory, IRAM. This 64K of IRAM is composed of one dedicated 32K block of IRAM and two 16K blocks of IRAM. The two 16K blocks of IRAM are flexible. They can either be used for IRAM or an instruction cache for executing code out of flash, ICACHE.
+The ESP8266 has a total of 64K of instruction memory, IRAM. This 64K of IRAM is composed of one dedicated 32K block of IRAM and two 16K blocks of IRAM. The last two 16K blocks of IRAM are flexible and can be used as a transparent cache for external flash memory. They can either be used for IRAM or an instruction cache for executing code out of flash, ICACHE.
 
 The ICACHE implementation specifics are unknown. The general concept is similar to a lot of other virtual memory systems. You have a virtual address space, an I/O storage device, and a small block of memory (a cache). The CPU executes the code out of the cache. When a function call is made to a function that is in the cache, it is called a hit. When the function is not in the cache, that is called a miss. When a miss occurs, the application execution stops, while an I/O operation brings in the missing code to the cache. Then, execution resumes.
 I'll leave a deeper description up to you and an Internet search engine.
