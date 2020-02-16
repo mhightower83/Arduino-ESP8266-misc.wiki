@@ -1,4 +1,4 @@
-## Boot ROM Loader Using Multiple segments
+## Boot ROM Loader - Using Multiple segments
 While <u>ESP8266 Application Note - Firmware Download Protocol</u>, provides some information on bootloader headers and checksumming it is incomplete. I could not find any detailed documentation on what the Boot ROM Bootloader expects. So I resorted to the empirical method. This is based on that. Maybe this is common knowledge, I just could not find it.
 
  1. The Boot ROM loader expects a checksum at the end of the 16-byte alignment that immediately following the last segment's payload.
