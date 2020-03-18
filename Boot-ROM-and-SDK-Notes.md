@@ -555,7 +555,7 @@ typedef enum {
 * Gets the value from RTC memory. *(0x60000714) & 0x0F
 
 ## `ets_delay_us`
-Delay in microseconds. The maximum value is about 26 seconds for a 160MHz CPU clock rate. The delay is based on the ESP8266's `CCOUNT` register. The delay value is converted to CPU cycles. This function spins in a tight loop, waiting on the elapsed register's value to equal or exceed.
+Delay in microseconds. The maximum value is about 26,843,545, 26 seconds, for a 160MHz CPU clock rate. The delay is based on the ESP8266's `CCOUNT` register. The delay value is converted to CPU cycles. This function spins in a tight loop, waiting on the elapsed register's value to equal or exceed.
 
 ### Syntax
 ```cpp
