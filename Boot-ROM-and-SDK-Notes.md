@@ -1,5 +1,6 @@
+#
 # WIP - some information has not been verified.
-## Booting
+# Booting
 * Boot ROM              Espressif/Xtensa code
 * `main();` `eboot.bin`           Arduino ESP8266 Boot loader
 * `app_entry();`        in Arduino ESP8266 Core, handle preliminary setup before calling the SDK Start entry point.
@@ -12,7 +13,8 @@
      * If boot image is configured for greater than 4MByte, calls to Boot ROM functions that write/erase flash addresses above 4MByte will fail, without this update.
   * More initialization
   * Additional calls finish the "C"/"C++" Initialization.
-## Printing
+#
+# Printing
 There are two UARTs: 0 and 1. They are not equal. UART0 has both a TX and RX pin available. UART1 only has the TX pin available. UART1's RX pin was reassigned so that an external FLASH chip could be supported. Device programming happens with UART0. UART0 is also the default serial device when the ESP8266 boots. It always reports boot status messages at startup. UART1 is considered an optional debug output/printer port.
 
 `putc1` and `putc2` are character print drivers, they are called to print a character, which may result in writing a character to the UART TX register or some other defined destination, like a memory buffer. The ESP8266 has internal/builtin drivers, They have no symbol names so I refer to them as default_putc1 and default_putc2. There is an allowance for external drivers being installed/registered, using `ets_install_putc1` or `ets_install_putc2`. Now things get confusing. Some _printf_ functions use the builtin _putc_ drivers only, some use the registered drivers only. And in some, not all cases, the builtin driver will be used if one is not registered.
@@ -528,8 +530,10 @@ number of bytes free in buffer
 * Not included in SDK header files.
 * no stack frame
 
+#
+# Misc
 ## `rtc_get_reset_reason`
-Returns the reason for the reset as reported by ROM code. Note, the reason values are different from those reported by the NONOS SDK. Also, the reset reason will not change after a software WDT reset or software reset. For example, if the first reset was caused by a power-on boot, the reset reason is 1. After a software reset, the reset reason will still be 1.
+Returns, the reason for the reset as reported by ROM code. Note, the reason values are different from those returned by the NONOS SDK. Also, the reset reason will not change after a software WDT reset or software reset. For example, if the first reset was caused by a power-on boot, the reset reason is 1. After a software reset, the reset reason will still be 1.
 ### Syntax
 ```cpp
 extern "C" uint32_t rtc_get_reset_reason(void);
@@ -555,7 +559,7 @@ typedef enum {
 * Gets the value from RTC memory. *(0x60000714) & 0x0F
 
 ## `ets_delay_us`
-The delay value is in microseconds. The maximum supported value is about 26,843,545 us, 26 seconds, for a 160MHz CPU clock rate. This delay function relies on the ESP8266's `CCOUNT` register. The supplied argument in microseconds is converted to CPU cycles. Then the function spins in a tight loop, waiting on the `CCOUNT` register's value to equal or exceed.
+This function delays for a specified period in microseconds. For a 160MHz CPU clock rate, the maximum delay value is 26,843,545, around 26 seconds. The delay value is converted to CPU cycles. Then the function spins in a tight loop, referencing the ESP8266's `CCOUNT` register, waiting for it to equal or exceed the difference.
 
 ### Syntax
 ```cpp
