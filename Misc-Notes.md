@@ -95,3 +95,12 @@ There are two classes of Scheduled Functions: ([Extraced from d-a-v's comment](h
     * They are only called at next `loop()`.
 2. Reoccurring
     * _Reoccurring_ scheduled functions, must not call `yield()`, because they are called from `yield()`.
+
+## WiFi Debug Logging - Connect Semantics Issue 
+I think there is a semantics issue created by looking at the SDK debug logging. It looks to me that the SDK concept of "connected" is based on 802.11 of being connected to an AP. The Core.'s concept of "connected" is based on being able to use the Network, eg. connected to AP, and having an IP address.
+
+* SDK `wifi evt: 0` (`EVENT_STAMODE_CONNECTED`) - which I take to mean finished 802.11 negotiations with the AP were successful. 
+* SDK `wifi evt: 3` (`EVENT_STAMODE_GOT_IP`) indicates got an IP address, either DHCP has succeeded or used a static IP address.
+* The Arduino ESP8266 core returns connected, `WiFi.status() == WL_CONNECTED`, when the SDK API `wifi_station_get_connect_status()` returns `STATION_GOT_IP`. Note, SDK status and events have a different set of enums.
+
+So the SDK can be connected to an AP w/o an IP Address, and the _Arduino ESP8266 Core_ will continue to report `!= WL_CONNECTED` because the connection is not complete from a user's perspective.
