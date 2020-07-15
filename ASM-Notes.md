@@ -7,3 +7,23 @@ The compiler only knows what you tell it about your inline assembly. What it kno
   * eg `ASM VOLATILE ("callx0 %0\n\t" :: "r"(Cache_Read_Disable): "memory");`
 
 The end of an assembly instruction can be terminated with a `;`, `\n`, or `\n\t`; however, when viewing the `.s` file created, it is easier to read if you use `\n\t`. The result is each line of assembly will be on a new line and tabbed over. With `;` it all appears on one line.
+
+# Register Usage
+The ESP8266 uses Call0 ABI. This does not make use of register windows, relying instead on a fixed set of 16 registers without window rotation.
+The Call0 ABI is more conventional and uses registers as follows:
+* `a0      -` return address
+* `a1      -` stack pointer (alias sp)
+* `a2      -` first argument and result of call (in simple cases)
+* `a3-a7   -` second through sixth arguments of call (in simple cases).
+> Note that complex or large arguments are passed on the stack. Details are in the Xtensa Tools manuals.
+* `a8-a11  -` scratch.
+* `a12-a15 -` callee-save (a function must preserve these for its caller).
+
+I am having trouble parsing this:
+> On a FreeRTOS API call, callee-save registers are saved only when a task context switch occurs, and other registers are not saved at all (the caller does not expect them to be preserved). On an interrupt, callee-saved registers might only be saved and restored when a task context-switch occurs, but all other registers are always saved and restored. This is mostly taken from some [FreeTOS documentation found here](https://code.aliyun.com/alios-things/AliOS-Things/blob/6100a4068fcd6e05b80db95ed81253e44b70fd4d/platform/arch/xtensa/lx106/readme_xtensa.txt#L451-L466).
+
+I find I am not believing what I think they are saying. From what I have seen with the gnu compiler output, I think this is the situation:
+
+ 1. ISR must save/restore all registers they use.
+ 1. Functions calling other functions or NON-OS APIs have the expectation that the callee-saved registers will be preserved.
+ 1. In a function call, registers `a2-a11` are not preserved. If registers `a0` and/or `a1` are altered they must be restored before return.
