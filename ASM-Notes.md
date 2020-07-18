@@ -38,9 +38,7 @@ Summary of some of the ESP8266 features:
 
 A DoubleException can occur when already in an exception and a new one is generated. For example `syscall`. Ref [4.4.1.2 Exception Causes under the Exception Option](https://0x04.net/~mwk/doc/xtensa.pdf#page=109)
 
-I am a little confused about `EXCM` and `INTLEVEL`. The description presented at [4.4.5.4 Checking for Interrupts](https://0x04.net/~mwk/doc/xtensa.pdf#page=133), indicates that `EXCM` will get set and `INTLEVEL` will rise to match the current interrupt event, thus blocking any future interrupts from that level while processing the current event. What is not clear to me is if we can receive another higher level interrupt while EXCM is still set.
-
-Some of the source code out there shows setting `PS` to `0x33` and later doing an `xril 0` w/o clearing `EXCM`. This seems pointless if `EXCM` blocks all future interrupt while set. And, if it doesn't then we would have a _Double Exception_ if an `NMI`, etc. occurred.
+My interpretation of what I read is that `EXCM` when set, will block all interrupts until cleared. When `EXCM` is 0, events above `INTLEVEL` can generate interrupts/exceptions. The description presented at [4.4.5.4 Checking for Interrupts](https://0x04.net/~mwk/doc/xtensa.pdf#page=133), indicates that `EXCM` will get set and `INTLEVEL` will rise to match the current interrupt event, thus blocking any future interrupts from that level while processing the current event.
 
 References:
  * _Xtensa® Instruction Set Architecture (ISA) Reference Manual_
