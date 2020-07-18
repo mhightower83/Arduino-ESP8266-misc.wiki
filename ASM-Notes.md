@@ -27,3 +27,18 @@ I find I am not believing what I think they are saying. From what I have seen wi
  1. ISR must save/restore all registers they use.
  1. Functions calling other functions or NON-OS APIs have the expectation that the callee-saved registers will be preserved.
  1. In a function call, registers `a2-a11` are not preserved. If registers `a0` and/or `a1` are altered they must be restored before return.
+
+# ESP8266 Exceptions and Interrupts
+
+Summary of some of the ESP8266 features:
+ * `XEA2`, not `XEA1`.
+ * Debug exception at level 2, in other words, some breakpoint support.
+ * NMI support at level 3
+ * Follow `__XTENSA_CALL0_ABI__` defines. There is no support for register windows.
+
+I am a little confused about `EXCM` and `INTLEVEL`. The description presented at [4.4.5.4 Checking for Interrupts](https://0x04.net/~mwk/doc/xtensa.pdf#page=133), indicates that `EXCM` will get set and `INTLEVEL` will rise to match the current interrupt event, thus blocking any future interrupts from that level while processing the current event. What is not clear to me is if we can receive another higher level interrupt while EXCM is still set.
+
+Some of the source code out there shows setting `PS` to `0x33` and later doing an `xril 0` w/o clearing `EXCM`. This seems pointless if `EXCM` blocks all future interrupt while set. And, if it doesn't then we would have a _Double Exception_ if an `NMI`, etc. occurred.
+
+References:
+ * _Xtensa® Instruction Set Architecture (ISA) Reference Manual_
