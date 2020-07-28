@@ -54,6 +54,20 @@ Excellent and long writeup [here](https://github.com/esp8266/Arduino/pull/6107#i
 [hint](https://github.com/esp8266/Arduino/pull/4622)
 
 [reference to cont_t](https://github.com/esp8266/Arduino/pull/5133)
+### `cont_t`
+Defines a structure to hold resources for a sketch to run in. It defines three major elements:
+* A 4KB Stack 
+* The context, `pc_ret` and `sp_ret`, we were in before the stack/task switch. These are set by `cont_run()`.
+* The context, `pc_yield and sp_yield`, we were at when our task did a yield. These are set by `cont_yield()`.
+### `cont_yield`
+Swaps control to allow the SYS, NONOS SDK an opportunity to run.
+
+### Overview
+The NONOS SDK runs tasks. Toward the end of `user_init()` a task, loop_task, is created. `loop_task()` is scheduled and run by the NONOS SDK. From this function, a call is made to `cont_run()` which handles saving the calling context and switching to the `cont`, sketch's, stack, and running `loop_wrapper()`.
+
+If while running `loop_wrapper()`, a call is made to `cont_yield()` the current PC and SP are saved (`pc_yield and sp_yield`) and control is passed back to `pc_ret` and `sp_ret` that were saved a `cont_run()` entry. . And thus `cont_run()` returns and the task exits.
+
+The next time the task is run, execution resumes after the `cont_yield()` call via the saved `pc_yield and sp_yield`.
 
 ## No question Not Multithreaded
 [A Comment](https://github.com/esp8266/Arduino/issues/1870#issuecomment-334351103)
