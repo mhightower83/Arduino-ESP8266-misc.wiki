@@ -6,4 +6,4 @@ While [ESP8266 Application Note - Firmware Download Protocol](http://wiki.ai-thi
  2. Except for the last segment, each segment payload length is modified to include the 16-byte alignment with CS at the end. This allows the loader to, add segment length to the beginning of the payload, to find the next segment header.
  3. Because of the size increase to include CS, adjacent segments can overlap. This makes the ordering of those segments in the `.bin` more critical. When the 1st of an adjacent segment is loaded, the padding and checksum are also loaded. Then the adjacent segment begins by overwriting the padding, etc. If they are reversed, some of the previous segment would be overwritten by padding and CS of the 2nd.
 
-As an experiment using these adjustments and updates to `elft2bin.py`, I was able to add a strings segment to eboot.
+As an experiment using these adjustments and updates to `elf2bin.py`, I was able to add a strings segment to eboot.
