@@ -11,7 +11,7 @@ Generate MAP or MAP Summary information of your build. In particular get the siz
 # Links to Some Useful Information
 [Arduino Build](https://github.com/arduino/arduino/wiki/build-process) - describes the Arduino build process
 
-[Arduino IDE 1.5 3rd party Hardware specification](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification) - descibes how to extend the Arduino build process. Defines the elements you can use in `board.local.txt` and `platform.local.txt`.
+[Platform specification](https://arduino.github.io/arduino-cli/platform-specification/) ~[Arduino IDE 1.5 3rd party Hardware specification](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification)~ - descibes how to extend the Arduino build process. Defines the elements you can use in `board.local.txt` and `platform.local.txt`.
 
 Information on optimization found [here](http://www.instructables.com/id/Arduino-IDE-16x-compiler-optimisations-faster-code/)
 
