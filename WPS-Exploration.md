@@ -1,3 +1,4 @@
+## After running `WiFi.beginWPSConfig();`
 ```
 wps begin
 wps cb status: 0
