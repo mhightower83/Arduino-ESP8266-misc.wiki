@@ -23,4 +23,5 @@ Arduino ESP8266 [core documentation](https://arduino-esp8266.readthedocs.io/en/l
 
 Look here for info on creating/managing libraries as well as other useful details for the Arduino-IDE: [Arduino Wiki](https://github.com/arduino/Arduino/wiki)
 
+[Nice collection of Pinouts](https://randomnerdtutorials.com/esp8266-pinout-reference-gpios/)
 
