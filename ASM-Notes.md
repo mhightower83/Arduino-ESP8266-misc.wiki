@@ -3,8 +3,41 @@
 The compiler only knows what you tell it about your inline assembly. What it knows is conveyed after the `:` markers.
 * Tell it about the registers you use.
   * eg. `ASM VOLATILE ("movi a2, 0\n\tmovi a3, 0\n\t" ::: "a2", "a3");`
-* Tell it if you call a function that might modify the scratch registers a2-a11. (TODO: confirm range)
+    * This is an arbitrary example in general it is best to avoid the use clobber register list.
+
+  * This method has no clobber list and lets the compiler pick the scratch register
+    * define a temporary variable and assign it as an output.
+    * if you also have input variables, depending when you use the temporary you may need to add the & qualifier exp. `"=&r"(tmp)`
+```cpp
+  uint32_t tmp;  // Let the compiler select the optimum scratch register
+  asm volatile(
+    "movi.n           %0,   0\n\t"
+    "wsr.dbreakc0     %0\n\t"
+    "wsr.ibreakenable %0\n\t"
+    "wsr.icount       %0\n\t"
+    :"=r"(tmp) ::);
+```
+* Tell it if you call a function that might modify the scratch registers a2-a11.
   * eg `ASM VOLATILE ("callx0 %0\n\t" :: "r"(Cache_Read_Disable): "memory");`
+
+* Things get confusing when using pointers to memory addresses:
+  * This saves the address location of data to the memory location of save_here
+  * Note, no output registers used. The output is written to memory and the address of that memory is held in an input register.
+```cpp
+void *save_here = NULL;
+uint32_t data = 0xaa55;
+
+__attribute__((noinline)) 
+void save_to_pointer(void) {
+  void *p_save_here = &save_here;
+  void *p_data = &data;
+  // This get you two input registers loaded with &save_here and 
+  // &data from the literal space.
+  ASM VOLATILE (
+      "s32i.n %1, %0, 0\n\t" :: "a"(p_save_here), "a"(p_data) :);
+}
+```
+
 
 The end of an assembly instruction can be terminated with a `;`, `\n`, or `\n\t`; however, when viewing the `.s` file created, it is easier to read if you use `\n\t`. The result is each line of assembly will be on a new line and tabbed over. With `;` it all appears on one line.
 
