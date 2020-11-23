@@ -7,7 +7,7 @@ The compiler only knows what you tell it about your inline assembly. What it kno
 
   * This method has no clobber list and lets the compiler pick the scratch register
     * define a temporary variable and assign it as an output.
-    * if you also have input variables, depending when you use the temporary you may need to add the & qualifier exp. `"=&r"(tmp)`
+    * if you also have input variables, depending when you use the temporary you may need to add the & qualifier exp. `"=&r"(tmp)` This indicates that input registers are not available for reuse when the this output register is used.
 ```cpp
   uint32_t tmp;  // Let the compiler select the optimum scratch register
   asm volatile(
