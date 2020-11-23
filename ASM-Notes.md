@@ -21,6 +21,10 @@ The compiler only knows what you tell it about your inline assembly. What it kno
   * eg `ASM VOLATILE ("callx0 %0\n\t" :: "r"(Cache_Read_Disable): "memory");`
 
 * Things get confusing when using pointers to memory addresses:
+  * When you need to save to a global variable you are saving to a memory location.
+  * You cannot use the output registers to save to a global variable.
+    * You must pass the global variable address via an input register
+    * then use that register as an index register with an `s32i.n` instruction to save/output.
   * This saves the address location of data to the memory location of save_here
   * Note, no output registers used. The output is written to memory and the address of that memory is held in an input register.
 ```cpp
