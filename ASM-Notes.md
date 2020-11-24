@@ -81,3 +81,4 @@ My interpretation of what I read is that `EXCM` when set, will block all interru
 References:
  * _Xtensa® Instruction Set Architecture (ISA) Reference Manual_
  * [constraints for Xtensa - config/xtensa/constraints.md](https://chromium.googlesource.com/chromiumos/third_party/gcc/+/refs/heads/stabilize-R33-4982.B/gcc/config/xtensa/constraints.md)
+ * [How to Use Inline Assembly Language in C Code](https://dmalcolm.fedorapeople.org/gcc/2015-08-31/rst-experiment/how-to-use-inline-assembly-language-in-c-code.html)
