@@ -36,14 +36,21 @@ __attribute__((noinline))
 void save_to_pointer(void) {
   // This results in two input registers loaded with 
   // &save_here and &data from the literals table.
-  ASM VOLATILE (
-      "s32i.n %1, %0, 0\n\t"
+  //
+  // "I", 12 bit signed int for movi
+  // "I", For l32i or s32i it is an unsigned 10 bit value.
+  // Always in multiples of 4. The instruction encoding will
+  // convert it to an 8 bits.
+  constexpr int off = 0; // range 0 - 1020
+  asm volatile (
+      "s32i %0, %1, %2\n\t"
       : // No output register constraints appear to work
-      : "a"(&save_here), "a"(&data)
+      : "a"(&data), "a"(&save_here), "I"(off)
       :);
   // 4020121c:    fffe21     l32r    a2, 40201214
   // 4020121f:    fffe31     l32r    a3, 40201218
-  // 40201222:    0239       s32i.n  a3, a2, 0
+  // 40201222:    0239       s32i.n  a2, a3, 0
+
 }
 ```
 
