@@ -27,19 +27,23 @@ The compiler only knows what you tell it about your inline assembly. What it kno
     * then use that register as an index register with an `s32i.n` instruction to save/output.
   * This saves the address location of data to the memory location of save_here
   * Note, no output registers used. The output is written to memory and the address of that memory is held in an input register.
-  * `"=p"` I have seen this work as an output register on a single line ASM; however, it quickly fails with more instructions. Somebody likes to insert `s32i.n a2, a2, 0` which is not very useful and could be very hard to debug! Stay with memory store addresses presented in the register input list for now.
+  * `"=p"` I have seen this work as an output register on a single line ASM; however, it quickly fails with more instructions. Somebody likes to insert `s32i.n a2, a2, 0` which is not very useful and could be very hard to debug! Stay with memory store addresses in the registers via the input list for now.
 ```cpp
 void *save_here = NULL;
 uint32_t data = 0xaa55;
 
 __attribute__((noinline)) 
 void save_to_pointer(void) {
-  void *p_save_here = &save_here;
-  void *p_data = &data;
-  // This get you two input registers loaded with &save_here and 
-  // &data from the literal space.
+  // This results in two input registers loaded with 
+  // &save_here and &data from the literals table.
   ASM VOLATILE (
-      "s32i.n %1, %0, 0\n\t" :: "a"(p_save_here), "a"(p_data) :);
+      "s32i.n %1, %0, 0\n\t"
+      : // No output register constraints appear to work
+      : "a"(&save_here), "a"(&data)
+      :);
+  // 4020121c:    fffe21     l32r    a2, 40201214
+  // 4020121f:    fffe31     l32r    a3, 40201218
+  // 40201222:    0239       s32i.n  a3, a2, 0
 }
 ```
 
