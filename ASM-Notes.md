@@ -1,4 +1,4 @@
-# Fumbling through ASM on the ESP8166
+# Fumbling through ASM on the ESP8266
 
 ## Overview
 The ESP8266 uses a subset of the Xtensa instruction set.
