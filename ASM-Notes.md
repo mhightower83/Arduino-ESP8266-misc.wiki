@@ -1,4 +1,15 @@
-# ASM Notes
+# Fumbling through ASM on the ESP8166
+
+## Overview
+The ESP8266 uses a subset of the Xtensa instruction set.
+It has 16 32-bit registers, `a0` through `a15`. Registers `a0` and `a1` serve a special purpose.
+
+For `a0`, when the `call0` or `callx0` instruction is used `a0` is set to the next instruction after the call by the hardware.
+On entry, the call function will often save `a0` on the stack. A really short function that does not call other functions might not. The `ret` instruction will load `a0` into the program counter for return. Within a function, `a0` can be used like any other register after it is saved on the stack.
+
+By convention on the ESP8266 `a1` is used as a stack pointer. On other Xtensa processors a register spill feature is available to automatically save the registers on the stack. For those configurations, register `a1` has a strong hardware connection with stack handling. Many times a small function will at a minimum create a 16-byte stack frame (not always). The stack grows from a high to a low address. So you often see a small function start with `ADDI.N a1, 16`.
+
+## ASM Notes
 
 The compiler only knows what you tell it about your inline assembly. What it knows is conveyed after the `:` markers.
 * Tell it about the registers you use.
