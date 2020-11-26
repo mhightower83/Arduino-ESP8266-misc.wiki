@@ -77,6 +77,22 @@ I find I am not believing what I think they are saying. From what I have seen wi
  1. Functions calling other functions or NON-OS APIs have the expectation that the callee-saved registers will be preserved.
  1. In a function call, registers `a2-a11` are not preserved. If registers `a0` and/or `a1` are altered they must be restored before return.
 
+# Constraints from `Xtensa—config/xtensa/constraints.md`
+* `a` General-purpose 32-bit register
+* `b` One-bit boolean register
+* `A` MAC16 40-bit accumulator register
+  * Not available on a ESP8266
+* `I` Signed 12-bit integer constant, for use in MOVI instructions
+  * -2048..2047
+* `I` Signed 12-bit integer constant, accepted by L32I and S32I instructions for byte offset field
+  * 0..1020
+* `J` Signed 8-bit integer constant, for use in ADDI instructions
+  * -128..127
+  * -1, 1..15 for ADDI.N
+* `K` Integer constant valid for BccI instructions
+  * i.e. -1, 1..8, 10, 12, 16, 32, 64, 128, 256
+* `L` Unsigned constant valid for BccUI instructions
+  * i.e. 32768, 65536, 2..8, 10, 12, 16, 32, 64, 128, 256
 # ESP8266 Exceptions and Interrupts
 
 Summary of some of the ESP8266 features:
