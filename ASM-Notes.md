@@ -64,7 +64,35 @@ void save_to_pointer(void) {
 
 }
 ```
+A richer example of extended asm:
+```cpp
+struct DBREAK_S {
+  const void *a = NULL;
+  uint32_t c = 0;
+};
 
+inline 
+struct DBREAK_S setDataBreakpoint(struct DBREAK_S dbreak) {
+  uint32_t tmp;
+  constexpr size_t intlevel = 15u;
+  asm volatile(
+    "memw\n\t"    // My thinking - ensure that pipeline data that breaks has been processed.
+    "rsil           %[old_ps],     %[new_intlevel]\n\t"
+    "xsr.dbreaka0   %[addr]\n\t"        // 144 == DBREAKA  // dsync
+    "xsr.dbreakc0   %[RW_Mask]\n\t"     // 160 == DBREAKC  // dsync
+    "wsr.ps         %[old_ps]\n\t"
+    "rsync\n\t"
+    : // outputs
+      [addr]"+ar"(dbreak.a),
+      [RW_Mask]"+ar"(dbreak.c),
+      [old_ps]"=&ar"(tmp)        // constraint `&` is not needed in this example
+    : // inputs
+      [new_intlevel]"i"(intlevel)
+    :
+  );
+  return dbreak;
+}
+```
 
 The end of an assembly instruction can be terminated with a `;`, `\n`, or `\n\t`; however, when viewing the `.s` file created, it is easier to read if you use `\n\t`. The result is each line of assembly will be on a new line and tabbed over. With `;` it all appears on one line.
 
