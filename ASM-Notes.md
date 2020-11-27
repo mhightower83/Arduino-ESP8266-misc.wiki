@@ -16,9 +16,9 @@ The compiler only knows what you tell it about your inline assembly. What it kno
   * eg. `ASM VOLATILE ("movi a2, 0\n\tmovi a3, 0\n\t" ::: "a2", "a3");`
     * This is an arbitrary example in general it is best to avoid the use clobber register list.
 
-  * This method has no clobber list and lets the compiler pick the scratch register
-    * define a temporary variable and assign it as an output.
-    * if you also have input variables, depending when you use the temporary you may need to add the & qualifier exp. `"=&r"(tmp)` This indicates that input registers are not available for reuse when the this output register is used.
+  * This method has no _clobber list_ and lets the compiler pick the scratch register
+    * Define a temporary variable and assign it as an output.
+    * If you also have input variables, depending when you use the temporary you may need to add the `&` qualifier exp. `"=&r"(tmp)` This indicates that input registers are not available for reuse when the this output register is used.
 ```cpp
   uint32_t tmp;  // Let the compiler select the optimum scratch register
   asm volatile(
@@ -28,7 +28,7 @@ The compiler only knows what you tell it about your inline assembly. What it kno
     "wsr.icount       %0\n\t"
     :"=r"(tmp) ::);
 ```
-* Tell it if you call a function that might modify the scratch registers a2-a11.
+* Tell it if you call a function that might modify the scratch registers `a0`,`a2`-`a11`.
   * eg `ASM VOLATILE ("callx0 %0\n\t" :: "r"(Cache_Read_Disable): "memory");`
 
 * Things get confusing when using pointers to memory addresses:
@@ -91,19 +91,29 @@ I find I am not believing what I think they are saying. From what I have seen wi
 # Constraints from `Xtensa—config/xtensa/constraints.md`
 * `a` General-purpose 32-bit register
 * `b` One-bit boolean register
-* ~`A` MAC16 40-bit accumulator register~
-  * ~Not available on a ESP8266~
-* `I` Signed 12-bit integer constant, for use in MOVI instructions
-  * -2048..2047
-* `I` Signed 12-bit integer constant, accepted by L32I and S32I instructions for byte offset field
-  * 0..1020
-* `J` Signed 8-bit integer constant, for use in ADDI instructions
-  * -128..127
-  * -1, 1..15 for ADDI.N
+* `A` ~MAC16 40-bit accumulator register~
+  * Not available on a ESP8266
+* `I` Signed 12-bit integer constant, for use in `MOVI` instructions
+  * Range -2048..2047
+* `I` Signed 12-bit integer constant, accepted by `L32I` and `S32I` instructions for byte offset field
+  * Constraints `i` and `n` also work for this 
+  * Range 0..1020
+* `J` A signed 8-bit integer constant, for use in `ADDI` instructions.
+  * Range -128..127
+  * Range -1, 1..15 for `ADDI.N`
 * `K` Integer constant valid for BccI instructions
   * i.e. -1, 1..8, 10, 12, 16, 32, 64, 128, 256
 * `L` Unsigned constant valid for BccUI instructions
   * i.e. 32768, 65536, 2..8, 10, 12, 16, 32, 64, 128, 256
+* `M` An integer constant for use with `MOVI.N` instructions.
+  * Range -32..95
+* `N` An unsigned 8-bit integer constant shifted left by 8 bits for use with `ADDMI` instructions.
+* `O` An integer constant that can be used in `ADDI.N` instructions.
+  * Range -1, 1..15
+* `P` An integer constant that can be used as a mask value in an EXTUI instruction.
+* `Y` ~A constant that can be used in relaxed `MOVI` instructions.~
+  * I assume they refer to MOVIs that are changed to `L32R`s and add to the literal area. Doesn't seem to work or I don't know what I am doing.
+    * For the case of `MOVI`s that are changed to `L32R`s, constraints `i` or `n` appear to work fine.
 # ESP8266 Exceptions and Interrupts
 
 Summary of some of the ESP8266 features:
