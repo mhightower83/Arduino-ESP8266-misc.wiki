@@ -118,9 +118,11 @@ I find I am not believing what I think they are saying. From what I have seen wi
 
 # Constraints from `Xtensa—config/xtensa/constraints.md`
 * `a` General-purpose 32-bit register
+  * Range `a0`, `a2`..`a15`
+  * `a1` is the stack pointer and is excluded.
 * `b` One-bit boolean register
 * `A` ~MAC16 40-bit accumulator register~
-  * Not available on a ESP8266
+  * Not available on the ESP8266
 * `I` Signed 12-bit integer constant, for use in `MOVI` instructions
   * Range -2048..2047
 * `I` Signed 12-bit integer constant, accepted by `L32I` and `S32I` instructions for byte offset field
