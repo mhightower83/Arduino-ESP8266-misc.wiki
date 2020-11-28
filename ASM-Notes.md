@@ -142,7 +142,7 @@ I find I am not believing what I think they are saying. From what I have seen wi
   * Range -1, 1..15
 * `P` An integer constant that can be used as a mask value in an EXTUI instruction.
 * `Y` ~A constant that can be used in relaxed `MOVI` instructions.~
-  * I assume they refer to `MOVI`s that are changed to `L32R`s and add to the literal area. Doesn't seem to work or I don't know what I am doing.
+  * I assume they refer to `MOVI`s that are changed to `L32R`s and add the constant to the literal area. Doesn't seem to work or I don't know what I am doing.
     * For the case of `MOVI`s that are changed to `L32R`s, constraints `i` or `n` appear to work fine.
 # ESP8266 Exceptions and Interrupts
 
