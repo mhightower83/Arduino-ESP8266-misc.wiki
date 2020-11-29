@@ -144,7 +144,7 @@ I find I am not believing what I think they are saying. From what I have seen wi
 * `Y` ~A constant that can be used in relaxed `MOVI` instructions.~
   * The cryptic level is high with this one.
   * I assume they refer to `MOVI`s that are changed to `L32R`s and add the constant to the literal area. Doesn't seem to work or I don't know what they are talking about. Most likely the latter.
-   * For the case of `MOVI`s with too large immediate values, that are changed to `L32R`s, constraints `i` or `n` appear to work fine.
+   * Constraints `i` or `n` work fine, for the case of `MOVI`s with immediate values that are too large. The assembler will change the instruction to an `L32R`s, and add the constant to the literal area.
 # ESP8266 Exceptions and Interrupts
 
 Summary of some of the ESP8266 features:
