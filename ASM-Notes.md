@@ -142,8 +142,9 @@ I find I am not believing what I think they are saying. From what I have seen wi
   * Range -1, 1..15
 * `P` An integer constant that can be used as a mask value in an EXTUI instruction.
 * `Y` ~A constant that can be used in relaxed `MOVI` instructions.~
-  * I assume they refer to `MOVI`s that are changed to `L32R`s and add the constant to the literal area. Doesn't seem to work or I don't know what I am doing.
-    * For the case of `MOVI`s that are changed to `L32R`s, constraints `i` or `n` appear to work fine.
+  * The cryptic level is high with this one.
+  * I assume they refer to `MOVI`s that are changed to `L32R`s and add the constant to the literal area. Doesn't seem to work or I don't know what they are talking about. Most likely the latter.
+   * For the case of `MOVI`s with too large immediate values, that are changed to `L32R`s, constraints `i` or `n` appear to work fine.
 # ESP8266 Exceptions and Interrupts
 
 Summary of some of the ESP8266 features:
