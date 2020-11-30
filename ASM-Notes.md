@@ -93,8 +93,10 @@ struct DBREAK_S setDataBreakpoint(struct DBREAK_S dbreak) {
   return dbreak;
 }
 ```
+* Input register reuse is the default. To prevent reuse use the `&` constraint. This stack exchange explains it a bit: [Review and understand `&`](https://stackoverflow.com/a/45896651)
+ If your understanding is still not clear just use the `&` constraint for now and re-read the discussion later or look for other discussions. It is an important constraint to understand. Register reuse can also occur with just a single line of assembly, which may not always be what you want. It is preferable to not _just always_ use the `&` output constraint, doing so may reduce register usage efficiency.
 
-The end of an assembly instruction can be terminated with a `;`, `\n`, or `\n\t`; however, when viewing the `.s` file created, it is easier to read if you use `\n\t`. The result is each line of assembly will be on a new line and tabbed over. With `;` it all appears on one line.
+The end of an assembly instruction can be terminated with a `;`, `\n`, or `\n\t`; however, when viewing the `.s` file created, it is easier to read if you use `\n\t`. The result is each line of the assembly will be on a new line and tabbed over. With `;` it all appears on one line.
 
 # Register Usage
 The ESP8266 uses Call0 ABI. This does not make use of register windows, relying instead on a fixed set of 16 registers without window rotation.
