@@ -9,7 +9,7 @@ On entry, the called function will often save `a0` on the stack. A really short 
 
 By convention on the ESP8266 `a1` is used as a stack pointer. Some Xtensa processors are configured with a register spill feature that automatically saves the registers on the stack. For those configurations, register `a1` has a strong hardware connection with stack handling. Many times a small function will at a minimum create a 16-byte stack frame (not always). The stack grows from a high to a low address. So you often see a small function start with `ADDI.N a1, -16`.
 
-## ASM Notes
+## Extended ASM Notes
 
 The compiler only knows what you tell it about your inline assembly. What it knows is conveyed after the `:` markers.
 * Tell it about the registers you use.
