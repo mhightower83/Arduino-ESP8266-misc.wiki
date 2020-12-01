@@ -119,12 +119,14 @@ I find I am not believing what I think they are saying. From what I have seen wi
  1. In a function call, registers `a2-a11` are not preserved. If registers `a0` and/or `a1` are altered they must be restored before return.
 
 # Constraints from `Xtensa—config/xtensa/constraints.md`
+## Register constraints
 * `a` General-purpose 32-bit register
   * Range `a0`, `a2`..`a15`
   * `a1` is the stack pointer and is excluded.
 * `b` One-bit boolean register
 * `A` ~MAC16 40-bit accumulator register~
   * Not available on the ESP8266
+## Integer constant constraints
 * `I` Signed 12-bit integer constant, for use in `MOVI` instructions
   * Range -2048..2047
 * `I` Signed 12-bit integer constant, accepted by `L32I` and `S32I` instructions for byte offset field
@@ -147,6 +149,13 @@ I find I am not believing what I think they are saying. From what I have seen wi
   * The cryptic level is high with this one.
   * I assume they refer to `MOVI`s that are changed to `L32R`s and add the constant to the literal area. Doesn't seem to work or I don't know what they are talking about. Most likely the latter.
    * Constraints `i` or `n` work fine, for the case of `MOVI`s with immediate values that are too large. The assembler will change the instruction to an `L32R`s, and add the constant to the literal area.
+## Memory constraints
+No idea how to get these to work and there is this comment that I don't follow:
+> Do not use define_memory_constraint here.  Doing so causes reload to force some constants into the constant pool, but since the Xtensa constant pool can only be accessed with `L32R` instructions, it is always better to just copy a constant into a register.  Instead, use regular constraints but add a check to allow pseudos during reload.
+
+* `R` Memory that can be accessed with a 4-bit unsigned offset from a register.
+* `T` Memory in a literal pool (addressable with an `L32R` instruction)
+* `U` Memory that is not in a literal pool.
 # ESP8266 Exceptions and Interrupts
 
 Summary of some of the ESP8266 features:
