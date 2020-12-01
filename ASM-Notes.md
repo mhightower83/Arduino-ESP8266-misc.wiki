@@ -97,36 +97,15 @@ struct DBREAK_S setDataBreakpoint(struct DBREAK_S dbreak) {
  If your understanding is still not clear just use the `&` constraint for now and re-read the discussion later or look for other discussions. It is an important constraint to understand. Register reuse can also occur with just a single line of assembly, which may not always be what you want. It is preferable to not _just always_ use the `&` output constraint, doing so may reduce register usage efficiency.
 
 The end of an assembly instruction can be terminated with a `;`, `\n`, or `\n\t`; however, when viewing the `.s` file created, it is easier to read if you use `\n\t`. The result is each line of the assembly will be on a new line and tabbed over. With `;` it all appears on one line.
-
-# Register Usage
-The ESP8266 uses Call0 ABI. This does not make use of register windows, relying instead on a fixed set of 16 registers without window rotation.
-The Call0 ABI is more conventional and uses registers as follows:
-* `a0      -` return address
-* `a1      -` stack pointer (alias sp)
-* `a2      -` first argument and result of call (in simple cases)
-* `a3-a7   -` second through sixth arguments of call (in simple cases).
-> Note that complex or large arguments are passed on the stack. Details are in the Xtensa Tools manuals.
-* `a8-a11  -` scratch.
-* `a12-a15 -` callee-save (a function must preserve these for its caller).
-
-I am having trouble parsing this:
-> On a FreeRTOS API call, callee-save registers are saved only when a task context switch occurs, and other registers are not saved at all (the caller does not expect them to be preserved). On an interrupt, callee-saved registers might only be saved and restored when a task context-switch occurs, but all other registers are always saved and restored. This is mostly taken from some [FreeTOS documentation found here](https://code.aliyun.com/alios-things/AliOS-Things/blob/6100a4068fcd6e05b80db95ed81253e44b70fd4d/platform/arch/xtensa/lx106/readme_xtensa.txt#L451-L466).
-
-I find I am not believing what I think they are saying. From what I have seen with the gnu compiler output, I think this is the situation:
-
- 1. ISR must save/restore all registers they use.
- 1. Functions calling other functions or NON-OS APIs have the expectation that the callee-saved registers will be preserved.
- 1. In a function call, registers `a2-a11` are not preserved. If registers `a0` and/or `a1` are altered they must be restored before return.
-
-# Constraints from `Xtensa—config/xtensa/constraints.md`
-## Register constraints
+## Constraints from `Xtensa—config/xtensa/constraints.md`
+### Register constraints
 * `a` General-purpose 32-bit register
   * Range `a0`, `a2`..`a15`
   * `a1` is the stack pointer and is excluded.
 * `b` One-bit boolean register
 * `A` ~MAC16 40-bit accumulator register~
   * Not available on the ESP8266
-## Integer constant constraints
+### Integer constant constraints
 * `I` Signed 12-bit integer constant, for use in `MOVI` instructions
   * Range -2048..2047
 * `I` Signed 12-bit integer constant, accepted by `L32I` and `S32I` instructions for byte offset field
@@ -149,13 +128,36 @@ I find I am not believing what I think they are saying. From what I have seen wi
   * The cryptic level is high with this one.
   * I assume they refer to `MOVI`s that are changed to `L32R`s and add the constant to the literal area. Doesn't seem to work or I don't know what they are talking about. Most likely the latter.
    * Constraints `i` or `n` work fine, for the case of `MOVI`s with immediate values that are too large. The assembler will change the instruction to an `L32R`s, and add the constant to the literal area.
-## Memory constraints
+### Memory constraints
 No idea how to get these to work and there is this comment that I don't follow:
 > Do not use define_memory_constraint here.  Doing so causes reload to force some constants into the constant pool, but since the Xtensa constant pool can only be accessed with `L32R` instructions, it is always better to just copy a constant into a register.  Instead, use regular constraints but add a check to allow pseudos during reload.
 
 * `R` Memory that can be accessed with a 4-bit unsigned offset from a register.
 * `T` Memory in a literal pool (addressable with an `L32R` instruction)
 * `U` Memory that is not in a literal pool.
+
+
+
+# Register Usage
+The ESP8266 uses Call0 ABI. This does not make use of register windows, relying instead on a fixed set of 16 registers without window rotation.
+The Call0 ABI is more conventional and uses registers as follows:
+* `a0      -` return address
+* `a1      -` stack pointer (alias sp)
+* `a2      -` first argument and result of call (in simple cases)
+* `a3-a7   -` second through sixth arguments of call (in simple cases).
+> Note that complex or large arguments are passed on the stack. Details are in the Xtensa Tools manuals.
+* `a8-a11  -` scratch.
+* `a12-a15 -` callee-save (a function must preserve these for its caller).
+
+I am having trouble parsing this:
+> On a FreeRTOS API call, callee-save registers are saved only when a task context switch occurs, and other registers are not saved at all (the caller does not expect them to be preserved). On an interrupt, callee-saved registers might only be saved and restored when a task context-switch occurs, but all other registers are always saved and restored. This is mostly taken from some [FreeTOS documentation found here](https://code.aliyun.com/alios-things/AliOS-Things/blob/6100a4068fcd6e05b80db95ed81253e44b70fd4d/platform/arch/xtensa/lx106/readme_xtensa.txt#L451-L466).
+
+I find I am not believing what I think they are saying. From what I have seen with the gnu compiler output, I think this is the situation:
+
+ 1. ISR must save/restore all registers they use.
+ 1. Functions calling other functions or NON-OS APIs have the expectation that the callee-saved registers will be preserved.
+ 1. In a function call, registers `a2-a11` are not preserved. If registers `a0` and/or `a1` are altered they must be restored before return.
+
 # ESP8266 Exceptions and Interrupts
 
 Summary of some of the ESP8266 features:
