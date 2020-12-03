@@ -9,6 +9,49 @@ On entry, the called function will often save `a0` on the stack. A really short 
 
 By convention on the ESP8266 `a1` is used as a stack pointer. Some Xtensa processors are configured with a register spill feature that automatically saves the registers on the stack. For those configurations, register `a1` has a strong hardware connection with stack handling. Many times a small function will at a minimum create a 16-byte stack frame (not always). The stack grows from a high to a low address. So you often see a small function start with `ADDI.N a1, -16`.
 
+## Basic ASM Example
+Simple ASM function to get the size of a 4-byte aligned block that contains the string. The size includes the space before and after the string needed to have both the start and finish aligned.
+```cpp
+extern "C" size_t example_fn(void *src);
+asm(
+    ".section     .text.example_fn,\"ax\",@progbits\n\t"
+    ".literal_position\n\t"
+    ".literal     .ets_strlen, ets_strlen\n\t"
+    ".align       4\n\t"
+    ".global      example_fn\n\t"
+    ".type        example_fn, @function\n\t"
+    "\n"
+"example_fn:\n\t"
+    "addi         a1,     a1,     -16\n\t"        // Create Stack Frame
+    // Registers a0, a2 through a11 may be clobbered by a call to another function.
+    // Callee must restore a1 at return.
+    "s32l         a0,     a1,     0\n\t"         
+    "s32l         a2,     a1,     4\n\t"
+
+    // For too large immediate values, the assembler will change 
+    // MOVI to L32R and add the constant to literal space.
+    "movi         a11,    0x4000dc4bu\n\t"
+
+    "l32r         a0,     .ets_strlen\n\t"
+    "callx0       a0\n\t"
+
+    "movi         a10,    3\n\t
+    "movi         a11,    -3\n\t
+    "add          a2,     a2,     a10\n\t"
+    "and          a2,     a2,     a11\n\t"
+    "l32i         a3,     a1,     4\n\t"
+    "extui        a3,     a3,     0,     3\n\t"
+    "add          a3,     a3,     a10\n\t"
+    "and          a3,     a3,     a11\n\t"
+    "add          a2,     a2,     a3\n\t"
+
+    "l32i         a0,     a1,     0\n\t
+    "addi         a1,     a1,     16\n\t"
+    "ret\n\t"
+    ".size example_fn, .-example_fn\n\t"
+);
+```
+TODO: Test this function
 ## Extended ASM Notes
 
 The compiler only knows what you tell it about your inline assembly. What it knows is conveyed after the `:` markers.
