@@ -74,14 +74,14 @@ The compiler only knows what you tell it about your inline assembly. What it kno
 * Tell it if you call a function that might modify the scratch registers `a0`,`a2`-`a11`.
   * eg `ASM VOLATILE ("callx0 %0\n\t" :: "r"(Cache_Read_Disable): "memory");`
 
-* Things get confusing when using pointers to memory addresses:
+* Things get confusing when saving to a global variable or other memory block address:
   * When you need to save to a global variable you are saving to a memory location.
-  * You cannot use the output registers to save to a global variable.
-    * You must pass the global variable address via an input register
-    * then use that register as a base register to an `s32i.n` instruction to save/output.
-  * This saves the address location of data to the memory location of save_here
+  * I was unable to use an output registers to save to a global variable.
+    * I had to pass the global variable address via an input register instead.
+    * Then, use that register as a base register to an `s32i.n` instruction to save/output.
+  * The example below saves the address location of `data` to the memory location of `save_here`
   * Note, no output registers used. The output is written to memory and the address of that memory is held in an input register.
-  * `"=p"` I have seen this work as an output register on a single line ASM; however, it quickly fails with more instructions. Somebody likes to insert `s32i.n a2, a2, 0` which is not very useful and could be very hard to debug! Stay with memory store addresses in the registers via the input list for now.
+  * `"=p"` I have seen this work as an output register on a single line ASM; however, it quickly fails with more instructions. Somebody likes to insert `s32i.n a2, a2, 0` (or some other combination of uninitialized registers) which is not very useful and could be very hard to debug! Staying with memory store base addresses passed via the input list for now.
 ```cpp
 void *save_here = NULL;
 uint32_t data = 0xaa55;
