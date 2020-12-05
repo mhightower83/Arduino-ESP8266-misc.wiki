@@ -120,6 +120,7 @@ struct DBREAK_S setDataBreakpoint(struct DBREAK_S dbreak) {
   constexpr size_t intlevel = 15u;
   asm volatile(
     "memw\n\t"    // My thinking - ensure that pipeline data that breaks has been processed.
+    "excw\n\t"
     "rsil           %[old_ps],     %[new_intlevel]\n\t"
     "xsr.dbreaka0   %[addr]\n\t"        // 144 == DBREAKA  // dsync
     "xsr.dbreakc0   %[RW_Mask]\n\t"     // 160 == DBREAKC  // dsync
