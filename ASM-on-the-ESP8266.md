@@ -10,7 +10,7 @@ On entry, the called function will often save `a0` on the stack. A really short 
 By convention on the ESP8266 `a1` is used as a stack pointer. Some Xtensa processors are configured with a register spill feature that automatically saves the registers on the stack. For those configurations, register `a1` has a strong hardware connection with stack handling. Many times a small function will at a minimum create a 16-byte stack frame (not always). The stack grows from a high to a low address. So you often see a small function start with `ADDI.N a1, -16`.
 
 ## Basic ASM Example
-Simple ASM function to get the size of a 4-byte aligned block that contains the string. The size includes the space before and after the string needed to have both the start and finish aligned.
+Example ASM function to get the size of a 4-byte aligned block that contains the string. The size includes the space before and after the string needed to have both the start and finish aligned.
 ```cpp
 extern "C" size_t example_fn(void *src);
 asm(
