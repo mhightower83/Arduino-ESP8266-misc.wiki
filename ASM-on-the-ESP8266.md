@@ -30,7 +30,10 @@ asm(
     "s32l         a12,    a1,     8\n\t"
     
     // Add your logic here
+    ...
     // Use register a12 to hold something across other function calls
+    "mov          a12,    a2\n\t"         // Save a2 before calling another function
+    ...
 
     // Restore and exit with result in a2
     "l32l         a12,    a1,     8\n\t"
