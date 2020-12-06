@@ -31,8 +31,9 @@ asm(
     
     // Add your logic here
     ...
-    // Use register a12 to hold something across other function calls
-    "mov          a12,    a2\n\t"         // Save a2 before calling another function
+    // In this example we saved a12 so we could use register a12 
+    // to save function argument one (a2) across other function calls.
+    "mov          a12,    a2\n\t"
     ...
 
     // Restore and exit with result in a2
