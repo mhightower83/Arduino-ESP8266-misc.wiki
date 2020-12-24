@@ -112,7 +112,8 @@ The compiler only knows what you tell it about your inline assembly. What it kno
 
 * Things get confusing when saving to a global variable or other memory block address:
   * When you need to save to a global variable you are saving to a memory location.
-  * I was unable to use an output registers to save to a global variable.
+  * ~I was unable to use an output registers to save to a global variable.~
+  * When output is a memory location, you use a base register to reference it. That base register is an input. TODO: Needs better thought organization/cleanup.
     * I had to pass the global variable address via an input register instead.
     * Then, use that register as a base register to an `s32i.n` instruction to save/output.
   * The example below saves the address location of `data` to the memory location of `save_here`
