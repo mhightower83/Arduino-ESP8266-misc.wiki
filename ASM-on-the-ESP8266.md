@@ -223,14 +223,16 @@ No idea how to get these to work and there is this comment that I don't follow:
 
 
 # Register Usage
-The ESP8266 uses Call0 ABI. This does not make use of register windows, relying instead on a fixed set of 16 registers without window rotation.
-The Call0 ABI is more conventional and uses registers as follows:
+The ESP8266 uses Call0 ABI. For a more complete description see "8.1.2 CALL0 Register Usage and Stack Layout" in _Xtensa® Instruction Set Architecture (ISA) Reference Manual_. Call0 ABI does not make use of register windows, relying instead on a fixed set of 16 registers without window rotation.
+Summary of Call0 ABI registry usage:
 * `a0` - return address
 * `a1` - stack pointer (alias sp)
 * `a2` - first argument and result of call (in simple cases)
 * `a3-a7` - second through sixth arguments of call (in simple cases).
 > Note that complex or large arguments are passed on the stack. Details are in the Xtensa Tools manuals.
-* `a8-a11` - scratch.
+* `a8` - Static Chain (see Section 8.1.8 of _Xtensa® Instruction Set Architecture (ISA) Reference Manual_) 
+
+* `a9-a11` - scratch.
 * `a12-a15` - callee-save (a function must preserve these for its caller).
 
 I am having trouble parsing this:
