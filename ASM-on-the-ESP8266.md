@@ -89,6 +89,7 @@ asm(
 );
 -->
 ## Extended ASM Notes
+I find Extended ASM to be tricky. You read the docs you think you understand what they are saying. You try it, only to find out you know nothing about what you are doing. :(
 
 The compiler only knows what you tell it about your inline assembly. What it knows is conveyed after the `:` markers.
 * Tell it about the registers you use.
@@ -96,7 +97,7 @@ The compiler only knows what you tell it about your inline assembly. What it kno
     * This is an arbitrary example, I think in general, it is best to avoid the use of the clobber register list.
   * The example below has no _clobber list_ and lets the compiler pick the scratch register
     * Define a temporary variable and assign it as an output.
-    * If you also have input variables, depending when you use the temporary you may need to add the `&` qualifier exp. `"=&r"(tmp)` This indicates that input registers are not available for reuse when the this output register is used.
+    * If you also have input variables, depending on when you use the temporary you may need to add the `&` qualifier exp. `"=&r"(tmp)` This indicates that input registers are not available for reuse when this output register is used.
 ```cpp
   uint32_t tmp;  // Let the compiler select the optimum scratch register
   asm volatile(
@@ -108,7 +109,7 @@ The compiler only knows what you tell it about your inline assembly. What it kno
 ```
   * When finished with an input register, don't use it as a scratch register. Add a scratch register to the output list instead, as in the above example.
     * I had problems with an HWDT crash when I did and combined it with compiler optimizations O2, O3, or Ofast.
-    * To use an input register as a scratch register, place it in the output list as read/write, `uint32_t val=42; ASM("... \n\t" : "+&ar"(val) : "r"(val_in):);`. 
+    * Do not modify the contents of input registers. If you need to, move the register to the output list as a read/write register, `uint32_t val=42; ASM("... \n\t" : "+&ar"(val) : "r"(val_in):);`. 
 
 * Tell it if you call a function that might modify the scratch registers `a0`,`a2`-`a11`.
   * eg `ASM VOLATILE ("callx0 %0\n\t" :: "r"(Cache_Read_Disable): "memory");`
