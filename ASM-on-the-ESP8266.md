@@ -187,9 +187,12 @@ The end of an assembly instruction can be terminated with a `;`, `\n`, or `\n\t`
 * `a` General-purpose 32-bit register
   * Range `a0`, `a2`..`a15`
   * `a1` is the stack pointer and is excluded.
-* `b` One-bit boolean register
+* `b` ~One-bit boolean register~
+  * Not available on the ESP8266
+  * `#define XCHAL_HAVE_BOOLEANS  0  /* boolean registers */` in `xtensa/config/core-isa.h`
 * `A` ~MAC16 40-bit accumulator register~
   * Not available on the ESP8266
+  * `#define XCHAL_HAVE_MAC16     0  /* MAC16 package */` in `xtensa/config/core-isa.h`
 ### Integer constant constraints
 * `I` Signed 12-bit integer constant, for use in `MOVI` instructions
   * Range -2048..2047
@@ -203,6 +206,8 @@ The end of an assembly instruction can be terminated with a `;`, `\n`, or `\n\t`
   * i.e. -1, 1..8, 10, 12, 16, 32, 64, 128, 256
 * `L` Unsigned constant valid for BccUI instructions
   * i.e. 32768, 65536, 2..8, 10, 12, 16, 32, 64, 128, 256
+
+The rest of these do not appear in `tools/xtensa-lx106-elf/share/info/gccint.info`; however, they appear in other references on the Internet for Xtensa processors. My observations are listed below. I am now thinking it might be best to use `i` and `n` instead for identifying general integers. This appears to have the effect that when values are too large the assembler reports the issue instead of the compiler.
 * `M` An integer constant for use with `MOVI.N` instructions.
   * Range -32..95
 * `N` An unsigned 8-bit integer constant shifted left by 8 bits for use with `ADDMI` instructions.
