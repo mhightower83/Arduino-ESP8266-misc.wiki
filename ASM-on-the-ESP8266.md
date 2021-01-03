@@ -258,6 +258,7 @@ I find I am not believing what I think they are saying. From what I have seen wi
 
 Summary of some of the ESP8266 features:
  * `XEA2`, not `XEA1`.
+ * Hardware Interrupts at level 1
  * Debug exception at level 2, in other words, some breakpoint support.
  * NMI support at level 3
  * Follow `__XTENSA_CALL0_ABI__` defines. There is no support for register windows.
