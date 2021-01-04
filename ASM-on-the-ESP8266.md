@@ -181,6 +181,8 @@ struct DBREAK_S setDataBreakpoint(struct DBREAK_S dbreak) {
 * Input register reuse is the default. To prevent reuse use the `&` constraint. This stack exchange explains it a bit: [Review and understand `&`](https://stackoverflow.com/a/45896651)
  If your understanding is still not clear just use the `&` constraint for now and re-read the discussion later or look for other discussions. It is an important constraint to understand. Register reuse can also occur with just a single line of assembly, which may not always be what you want. It is preferable to not _just always_ use the `&` output constraint, doing so may reduce register usage efficiency.
 
+There may be nuances to the qualifier [volatile](https://gcc.gnu.org/onlinedocs/gcc/Extended-Asm.html#Volatile) that I don't yet recognize. My examples here, most likely are using it when it is not needed. It disables some optimizations around the _Extended ASM_ follow the link for specifics.
+
 The end of an assembly instruction can be terminated with a `;`, `\n`, or `\n\t`; however, when viewing the `.s` file created, it is easier to read if you use `\n\t`. The result is each line of the assembly will be on a new line and tabbed over. With `;` it all appears on one line.
 ## Simple Constraints 
 Subset from 6.47.3.1 `tools/xtensa-lx106-elf/share/info/gcc.info` 
