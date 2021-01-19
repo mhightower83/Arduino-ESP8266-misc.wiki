@@ -2,8 +2,8 @@
 
 ## Flash Memory for ESP8266
 Make sure _QIO_ is enabled
-* Winbond W25Q128FVSG - This is what I bought 10 of does not have QE set
-* Winbond W25Q128JVSIQ - This can replace the above and has status flag QE preset
+* Winbond W25Q128FVSG - This is what I bought 10 of that does not have QE set
+* Winbond W25Q128JVSIQ - This can replace the above and has the status flag QE preset
 
 From my read of the datasheets, you should be able to modify the non-volatile flash QE status bit. I would expect the `esptool.py` to able to set _non-volatile_ status register bits; however, for the QE bit, it does not appear to survive past a reset or power cycle.
 
