@@ -18,9 +18,12 @@ After setting `TZ`, a call to `tzset()` will parse the `TZ` environment variable
 
 Due to the legacy nature of _libc_, the way the environment table works is less than optimal for an embedded environment. When environment variables are unset with `unsetenv()` or updated using `setenv()` the old memory allocations are never released. This was done this way because there was no way to notify that a change had been made and the old value was invalid. Thus small leaks were allowed. This was tolerable with a transient application, where the leaks would be free-ed at termination. This behavior is not so nice in a memory tight embedded environment, where there is no application to terminate. It would be best that you only use `setenv()` in "run once" `init()` code.
 
-To work around this I use the following function to handle processing a `tzset()` call. I set up a temporary environment table for `tzset()` to reference, then restore the old table pointer afterward. While `tzset()` does save a copy of the pointer to the environment variable, it parsed. It is only used to compare against a future `TZ` environment variable for change detection. In the _libc_ code the only places I see that call `tzset()` are: 1) `setenv()` will check to see if you are setting `TZ` and call `tzset()` and 2) When `strftime.c` is compiled for regression testing, a call to tzset() is made; however, compiled as a library function, no calls are made.
+This method no longer works with current core:
+~To work around this I use the following function to handle processing a `tzset()` call.~ ~I set up a temporary environment table for `tzset()` to reference, then restore the old table pointer afterward.~ ~While `tzset()` does save a copy of the pointer to the environment variable, it parsed.~ ~It is only used to compare against a future `TZ` environment variable for change detection.~ ~In the _libc_ code the only places I see that call `tzset()` are: 1) `setenv()` will check to see if you are setting `TZ` and call `tzset()` and 2) When `strftime.c` is compiled for regression testing, a call to tzset() is made; however, compiled as a library function, no calls are made.~
 > CAVEAT: To avoid confusion, if you use this function `setTimeTZ()`, then only use `setTimeTZ()` to update timezone information. Never call `tzset()` directly or call `setenv()` to set `TZ`. Also, a call to `tzset()` with out an environment variable `TZ` present, will reset timezone information back to GMT.
 ```C++
+//*** This method does not work with current Arduino ESP8266 core release.
+
 #include <time.h>
 
 extern char **environ;
@@ -42,7 +45,7 @@ void setup() {
 ...
 ```
 
-Also in the call to `configTime()`, use 0 for timezone and daylight options. This sets up the _lwIP_ sntp code to return GMT zone time. You want GMT zone time to pass to the _libc_ time function calls.
+~Also in the call to `configTime()`, use 0 for timezone and daylight options. This sets up the _lwIP_ sntp code to return GMT zone time. You want GMT zone time to pass to the _libc_ time function calls.~
 
 ## DHCP and NTP Server - Observations
 * The character arrays used to identify the NTP Servers in the call to `configTime()` must be global, static or permanently allocated memory. These pointers may be referenced long after the calling function has exited.
