@@ -1,3 +1,38 @@
+# Confused again
+While the Boot ROM loader will handle multiple segments, I don't see an issue, that warrants doing the extra steps for checksum as I described below. Not sure what's different.  Could the difference be moving the CRC and CRC length out of reboot? I am too tired I'll leave this for now.
+
+What I am seeing today. The before and after look like this:
+
+Without my fix:
+```
+ ets Jan  8 2013,rst cause:2, boot mode:(3,6)
+
+load 0x4010f000, len 3460, room 16 
+tail 4
+chksum 0xcc
+load 0x3fff20b8, len 40, room 4 
+tail 4
+chksum 0xc9
+csum 0xc9
+v00042dc0
+~ld
+```
+Perhaps I thought the first `cksum` should have always been 0, based on the working boot text I found on the Internet. 
+
+With my fix:
+```
+ ets Jan  8 2013,rst cause:2, boot mode:(3,6)
+
+load 0x4010f000, len 3472, room 16 
+tail 0
+chksum 0x00
+load 0x3fff20b8, len 40, room 8 
+tail 0
+chksum 0x05
+csum 0x05
+v00042dc0
+~ld
+```
 ## Boot ROM Loader - Using Multiple segments
 While [ESP8266 Application Note - Firmware Download Protocol](https://www.espressif.com/sites/default/files/documentation/esp8266-sdk_application_note_firmware_download_protocol_en.pdf) and [esptool WiKi - Firmware Image Format](https://github.com/espressif/esptool/wiki/Firmware-Image-Format), provides some information on bootloader headers. 
 > found some more interesting bits [Serial-Protocol](https://github.com/espressif/esptool/wiki/Serial-Protocol)
@@ -10,4 +45,5 @@ The details for checksumming multiple segments it is incomplete. I could not fin
  2. Except for the last segment, each segment payload length is modified to include the 16-byte alignment with CS at the end. This allows the loader to, add segment length to the beginning of the payload, to find the next segment header.
  3. Because of the size increase to include CS, adjacent segments can overlap. This makes the ordering of those segments in the `.bin` more critical. When the 1st of an adjacent segment is loaded, the padding and checksum are also loaded. Then the adjacent segment begins by overwriting the padding, etc. If they are reversed, some of the previous segment would be overwritten by padding and CS of the 2nd.
 
-As an experiment using these adjustments and updates to `elf2bin.py`, I was able to add a strings segment to eboot.
+As an experiment using these adjustments and updates to `elf2bin.py`, I was able to add a strings segment to reboot.
+
