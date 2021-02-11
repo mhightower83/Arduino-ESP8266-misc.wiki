@@ -35,8 +35,7 @@ v00042dc0
 ```
 
 And yet my custom branch gets this:
-
-Addendum: and master as well if I rebuild `eboot.elf`. Also, the extra mystery text `ho 0 tail 12 room 4` goes away if I use my _improved_(?) `elf2bin.py`
+> Addendum: And, master as well if I rebuild `eboot.elf`. Also, the extra mystery text `ho 0 tail 12 room 4` goes away if I use my _improved_(?) `elf2bin.py`. I didn't make note of the original cryptic failure message that caused me to make my changes to `elf2bin.py`. I suppose it could have been `ho 0 tail 12 room 4`.
 ```
  ets Jan  8 2013,rst cause:2, boot mode:(3,6)
 
