@@ -1,5 +1,5 @@
 # Confused again
-While the Boot ROM loader will handle multiple segments, I don't see an issue, that warrants doing the extra steps for checksum as I described below. Not sure what's different.  Could the difference be moving the CRC and CRC length out of reboot? I am too tired I'll leave this for now.
+While the Boot ROM loader will handle multiple segments, I don't see an issue, that warrants doing the extra steps for checksum as I described below. Not sure what's different.  Could the difference be that they moved the CRC and CRC length out of eboot? I am too tired I'll leave this for now.
 
 What I am seeing today. The before and after look like this:
 
