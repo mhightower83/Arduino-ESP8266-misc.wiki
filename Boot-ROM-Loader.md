@@ -1,4 +1,17 @@
-# Confused again
+# Resolved
+When the Boot ROM loader loads an `eboot.bin` with multiple segments, the segment(s) preceding the last segment need to be align filled to 16 bytes. Otherwise, a message similar to `ho 0 tail 12 room 4` will appear in the boot messages.
+
+This can be done through the `eboot.ld` file. Add something like:
+```
+  .text : ALIGN(4)
+  {
+ ...
+    . = ALIGN (16); /* Ensure 16-byte alignment to keep Boot ROM loader happy with multi-segment eboot */
+  } >iram1_0_seg :iram1_0_phdr
+```
+
+## Ignore the rest of this 
+### Confused again
 While the Boot ROM loader will handle multiple segments, I don't see an issue, that warrants doing the extra steps for checksum as I described below. Not sure what's different.  Could the difference be that they moved the CRC and CRC length out of eboot? I am too tired I'll leave this for now.
 
 What I am seeing today. The before and after look like this:
