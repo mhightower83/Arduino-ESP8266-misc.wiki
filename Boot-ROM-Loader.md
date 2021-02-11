@@ -33,6 +33,25 @@ csum 0x05
 v00042dc0
 ~ld
 ```
+
+And yet my custom branch gets this:
+
+Addendum: and master as well if I rebuild `eboot.elf`. Also, the extra mystery text `ho 0 tail 12 room 4` goes away if I use my _improved_(?) `elf2bin.py`
+```
+ ets Jan  8 2013,rst cause:2, boot mode:(3,6)
+
+load 0x4010f000, len 3548, room 16 
+tail 12
+chksum 0x77
+ho 0 tail 12 room 4
+load 0x3fff20cc, len 21, room 12 
+tail 9
+chksum 0x61
+csum 0x61
+v00042f30
+~ld
+```
+
 ## Boot ROM Loader - Using Multiple segments
 While [ESP8266 Application Note - Firmware Download Protocol](https://www.espressif.com/sites/default/files/documentation/esp8266-sdk_application_note_firmware_download_protocol_en.pdf) and [esptool WiKi - Firmware Image Format](https://github.com/espressif/esptool/wiki/Firmware-Image-Format), provides some information on bootloader headers. 
 > found some more interesting bits [Serial-Protocol](https://github.com/espressif/esptool/wiki/Serial-Protocol)
