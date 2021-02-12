@@ -1,3 +1,6 @@
+Checklist for boot fails:
+* [write_flash succeeds but program doesn't run](https://github.com/espressif/esptool#write_flash-succeeds-but-program-doesnt-run)
+
 Some References:
 * [Good Pin Information](https://randomnerdtutorials.com/esp8266-pinout-reference-gpios/)
 * [ESP8266 SDK Getting Started Guide Version 3.1](https://www.espressif.com/sites/default/files/documentation/2a-esp8266-sdk_getting_started_guide_en.pdf)
