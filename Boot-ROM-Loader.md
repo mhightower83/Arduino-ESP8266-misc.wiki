@@ -9,6 +9,7 @@ This can be done through the `eboot.ld` file. Add something like:
     . = ALIGN (16); /* Ensure 16-byte alignment to keep Boot ROM loader happy with multi-segment eboot */
   } >iram1_0_seg :iram1_0_phdr
 ```
+That said, while this will get rid of messages like `ho 0 tail 12 room 4` in the boot message log. It is not clear to me, that it is an issue that needs to be fixed. I cannot find any details on that log message. And, I have found boot message logs posted where it occurs and the boot is considered a success.
 
 ## Ignore the rest of this 
 ### Confused again
