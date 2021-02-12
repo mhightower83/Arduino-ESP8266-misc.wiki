@@ -1,5 +1,4 @@
-# Resolved
-When the Boot ROM loader loads an `eboot.bin` with multiple segments, the segment(s) preceding the last segment need to be align filled to 16 bytes. Otherwise, a message similar to `ho 0 tail 12 room 4` will appear in the boot messages.
+When the Boot ROM loader loads an `eboot.bin` with multiple segments, the segment(s) preceding the last segment may need to be align filled to 16 bytes. Otherwise, a message similar to `ho 0 tail 12 room 4` will appear in the boot messages.
 
 This can be done through the `eboot.ld` file. Add something like:
 ```
@@ -12,7 +11,7 @@ This can be done through the `eboot.ld` file. Add something like:
 That said, while this will get rid of messages like `ho 0 tail 12 room 4` in the boot message log. It is not clear to me, that it is an issue that needs to be fixed. I cannot find any details on that log message. And, I have found boot message logs posted where it occurs and the boot is considered a success.
 
 In reading through some posts I found some boot message logs that did not have the `ho 0 tail 12 room 4` message and each segment was not 16 byte filled. At least for the one, I saw the sum of all the segments together was 16-bytes aligned.
-
+<!--
 ## Ignore the rest of this 
 ### Confused again
 While the Boot ROM loader will handle multiple segments, I don't see an issue, that warrants doing the extra steps for checksum as I described below. Not sure what's different.  Could the difference be that they moved the CRC and CRC length out of eboot? I am too tired I'll leave this for now.
@@ -81,3 +80,4 @@ The details for checksumming multiple segments it is incomplete. I could not fin
 
 As an experiment using these adjustments and updates to [`elf2bin.py`](https://raw.githubusercontent.com/mhightower83/Arduino/hold-multi-segment-cs-fix/tools/elf2bin.py), I was able to add a strings segment to reboot.
 
+-->
