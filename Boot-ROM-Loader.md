@@ -1,4 +1,4 @@
-When the Boot ROM loader loads an `eboot.bin` with multiple segments, the segment(s) preceding the last segment may need to be align filled to 16 bytes. Otherwise, a message similar to `ho 0 tail 12 room 4` will appear in the boot messages.
+When the Boot ROM loader loads an `eboot.bin` with multiple segments, the segment(s) preceding the last segment may need to be align filled to 16 bytes. Otherwise, a message similar to `ho 0 tail 12 room 4` will appear in the boot message log.
 
 This can be done through the `eboot.ld` file. Add something like:
 ```
