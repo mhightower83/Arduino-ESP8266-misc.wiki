@@ -10,6 +10,7 @@ Some References:
   * Among other things, it has the *Firmware Image Format*. 
 * [Expressif's ESP8266 Documents](https://www.espressif.com/en/support/download/documents)
 * [esp-open-sdk](https://github.com/pfalcon/esp-open-sdk)
+* [GPIO Pin tricks for driving multiple LEDs](http://lednique.com/gpio-tricks/)
 
 Pointers to lwIP stuff:
 * [lwIP wiki](http://lwip.wikia.com/wiki/LwIP_Wiki)
