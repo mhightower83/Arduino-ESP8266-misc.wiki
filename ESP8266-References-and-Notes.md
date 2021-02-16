@@ -11,6 +11,7 @@ Some References:
 * [Expressif's ESP8266 Documents](https://www.espressif.com/en/support/download/documents)
 * [esp-open-sdk](https://github.com/pfalcon/esp-open-sdk)
 * [GPIO Pin tricks for driving multiple LEDs](http://lednique.com/gpio-tricks/)
+* [GPIO Pin tricks Charlieplexing for driving multiple LEDs. 4 pins to drive 12 LEDs](https://northcoastsynthesis.com/news/driving-leds-digitally/)
 
 Pointers to lwIP stuff:
 * [lwIP wiki](http://lwip.wikia.com/wiki/LwIP_Wiki)
