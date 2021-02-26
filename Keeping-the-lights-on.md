@@ -15,7 +15,6 @@ The solution relies on `resetPins()` being a weak link. By providing a replaceme
 More specifically if the _reset reason_ is one that preserved the GPIO pin's state, skipping calls to `pinMode()` from reinitializing the GPIO pins of interest. 
 ```cpp
 extern struct rst_info resetInfo;
-extern "C" void __pinMode( uint8_t pin, uint8_t mode );
 
 // exempt pins are pins that hold their state/status across soft reboots.
 //uint32_t const exempt_pin_mask = BIT(0) | BIT(3) | BIT(4) | BIT(5) |
@@ -31,10 +30,11 @@ inline bool is_gpio_persistent(void) {
          REASON_SOFT_RESTART  >= resetInfo.reason;
 }
 
-extern void __resetPins() {
-  for (int i = 0; i <= 16; ++i) {
+extern void resetPins() {
+  for (int pin = 0; pin <= 16; ++i) {
     if (is_gpio_persistent() && is_gpio_pin_exempt(pin))
       continue;
+
     if (!isFlashInterfacePin(i)) {
         pinMode(i, INPUT);
   }
