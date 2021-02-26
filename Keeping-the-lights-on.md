@@ -10,11 +10,12 @@ Looking deeper at the Arduino ESP8266 Core startup. At boot, it sets all GPIO pi
 The set of _reset reasons_ that this works for are REASON_EXCEPTION_RST, REASON_SOFT_WDT_RST, and REASON_SOFT_RESTART. The set of GPIO pins I think this will work with are 0, ~2,~ 3, 4, 5, 12, 13 14, and 15. While pin 2 might work on soft reset it would not be a wise choice to drive a relay since at _Power On_ boot ROM/SDK writes to that port.
 
 ### New Method
-The solution relies on `resetPins()` being a weak link. By providing a replacement function, we can selectively skip calls to `resetPins()`. Thus allowing the pin to keep its previous state before the restart. 
+The solution relies on `resetPins()` being a weak link. By providing a replacement function, we can selectively skip calls to `pinMode()`. Thus allowing the pin to keep its previous state before the restart. 
 
-More specifically if the _reset reason_ is one that preserved the GPIO pin's state, skipping calls to `pinMode()` from reinitializing the GPIO pins of interest. 
+More specifically if the _reset reason_ is one that preserved the GPIO pin's state, skip calls to `pinMode()` from reinitializing the GPIO pins of interest. 
 ```cpp
-extern struct rst_info resetInfo;
+#include <user_interface.h>
+#define RELAY_PIN 12
 
 // exempt pins are pins that hold their state/status across soft reboots.
 //uint32_t const exempt_pin_mask = BIT(0) | BIT(3) | BIT(4) | BIT(5) |
@@ -25,18 +26,21 @@ inline bool is_gpio_pin_exempt(int pin) {
   return (exempt_pin_mask & BIT(pin)) ? true : false;
 }
 
+// Pin state was preserved for REASON_EXCEPTION_RST, REASON_SOFT_WDT_RST, and REASON_SOFT_RESTART
+extern struct rst_info resetInfo;
+
 inline bool is_gpio_persistent(void) {
   return REASON_EXCEPTION_RST <= resetInfo.reason &&
          REASON_SOFT_RESTART  >= resetInfo.reason;
 }
 
 extern void resetPins() {
-  for (int pin = 0; pin <= 16; ++i) {
+  for (int pin = 0; pin <= 16; ++pin) {
     if (is_gpio_persistent() && is_gpio_pin_exempt(pin))
       continue;
 
-    if (!isFlashInterfacePin(i)) {
-        pinMode(i, INPUT);
+    if (!isFlashInterfacePin(pin))
+      pinMode(pin, INPUT);
   }
 }
 
@@ -47,11 +51,13 @@ void setup() {
     pinMode( LED_BUILTIN, OUTPUT );
     pinMode( RELAY_PIN, OUTPUT );
   }
-  ...
+  //  ...
+}
+
+void loop() {
+  // ...
 }
 ```
-
-
 ### Obsolete method
 This is for older versions of Arduino ESP8266 Core, before `resetPins()` was available as a weak link.
 The solution, during `user_init()` if the _reset reason_ is one that preserved the GPIO pin's state, block calls to `pinMode()` from reinitializing the GPIO pins of interest. We can easily do this because `pinMode()` is a weak link to `__pinMode()` And, `initPins()` does a sequential sweep calling `pinMode()` allowing us to set up a run once like scenario. 
