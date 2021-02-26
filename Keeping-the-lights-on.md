@@ -20,7 +20,7 @@ More specifically if the _reset reason_ is one that preserved the GPIO pin's sta
 // exempt pins are pins that hold their state/status across soft reboots.
 //uint32_t const exempt_pin_mask = BIT(0) | BIT(3) | BIT(4) | BIT(5) |
 //                                 BIT(12) | BIT(13) | BIT(14) | BIT(15);
-uint32_t const exempt_pin_mask = BIT(LED_BUILTIN) | BIT(RELAY_PIN);
+uint32_t constexpr exempt_pin_mask = BIT(LED_BUILTIN) | BIT(RELAY_PIN);
 
 inline bool is_gpio_pin_exempt(int pin) {
   return (exempt_pin_mask & BIT(pin)) ? true : false;
@@ -34,7 +34,8 @@ inline bool is_gpio_persistent(void) {
          REASON_SOFT_RESTART  >= resetInfo.reason;
 }
 
-extern void resetPins() {
+// Replacement for weak resetPin()
+extern "C" void resetPins() {
   for (int pin = 0; pin <= 16; ++pin) {
     if (is_gpio_persistent() && is_gpio_pin_exempt(pin))
       continue;
