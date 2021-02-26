@@ -60,7 +60,7 @@ void loop() {
 ```
 ### Obsolete method
 This is for older versions of Arduino ESP8266 Core, before `resetPins()` was available as a weak link.
-The solution, during `user_init()` if the _reset reason_ is one that preserved the GPIO pin's state, block calls to `pinMode()` from reinitializing the GPIO pins of interest. We can easily do this because `pinMode()` is a weak link to `__pinMode()` And, `initPins()` does a sequential sweep calling `pinMode()` allowing us to set up a run once like scenario. 
+During `user_init()` if the _reset reason_ is one that preserved the GPIO pin's state, block calls to `pinMode()` from reinitializing the GPIO pins of interest. We can easily do this because `pinMode()` is a weak link to `__pinMode()` And, `initPins()` does a sequential sweep calling `pinMode()` allowing us to set up a run once like scenario. 
 
 Example:
 ```cpp
