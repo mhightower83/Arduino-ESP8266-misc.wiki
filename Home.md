@@ -9,6 +9,8 @@ Adds ESPurna as a board type with multiple board models. This gives a little mor
 Generate MAP or MAP Summary information of your build. In particular get the size of section `.text` (iram) - [ELF map](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/ELF-map)
 
 # Links to Some Useful Information
+[LCD Wiki site](http://www.lcdwiki.com/Main_Page) - Has lots of popular displays with some schematic details. **Very good.**
+
 [Arduino Build](https://github.com/arduino/arduino/wiki/build-process) - describes the Arduino build process
 
 [Platform specification](https://arduino.github.io/arduino-cli/platform-specification/) ~[Arduino IDE 1.5 3rd party Hardware specification](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification)~ - descibes how to extend the Arduino build process. Defines the elements you can use in `board.local.txt` and `platform.local.txt`.
