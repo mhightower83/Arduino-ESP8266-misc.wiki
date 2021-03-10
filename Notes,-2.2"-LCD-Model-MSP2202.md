@@ -4,6 +4,7 @@ If you did not buy from Adafruit, this is an alternative to using their Librarie
 * [LCD Wiki web page for 2.2inch SPI Module ILI9341 SKU:MSP2202](http://www.lcdwiki.com/2.2inch_SPI_Module_ILI9341_SKU:MSP2202)
 * [LCD Wiki Github link for LCDWIKI_SPI](https://github.com/lcdwiki/LCDWIKI_SPI)
 * [LCD Wiki Github link for LCDWIKI_GUI](https://github.com/lcdwiki/LCDWIKI_GUI)
+* [ILI9341 Datasheet](https://www.displaytech-us.com/sites/default/files/driver-ic-data-sheet/Ilitek-ILI9341.pdf)
 * For more Libraries [Search for ILI9341 under Arduino Libraries Display](https://www.arduino.cc/reference/en/libraries/category/display/)
 
 ### Pin settings used
