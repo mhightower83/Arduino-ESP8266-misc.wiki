@@ -14,3 +14,8 @@
    * [1.8" LCD 128 * 160](Notes,-1.8"-LCD-128-*-160)
    * [2.2" LCD Model MSP2202](Notes,-2.2"-LCD-Model-MSP2202)   
 </details>
+
+<!--
+Sources of formating 
+[How to get collapsible topics](https://gist.github.com/pierrejoubert73/902cc94d79424356a8d20be2b382e1ab)
+-->
