@@ -59,11 +59,18 @@ void loop() {
   // ...
 }
 ```
+
+
+<details>
+ <summary>Expand for Obsolete method</summary>
+
 ### Obsolete method
 This is for older versions of Arduino ESP8266 Core, before `resetPins()` was available as a weak link.
 During `user_init()` if the _reset reason_ is one that preserved the GPIO pin's state, block calls to `pinMode()` from reinitializing the GPIO pins of interest. We can easily do this because `pinMode()` is a weak link to `__pinMode()` And, `initPins()` does a sequential sweep calling `pinMode()` allowing us to set up a run once like scenario. 
 
 Example:
+<p>
+
 ```cpp
 extern struct rst_info resetInfo;
 extern "C" void __pinMode( uint8_t pin, uint8_t mode );
@@ -105,6 +112,12 @@ void setup() {
   ...
 }
 ```
+
+</p>
+</details>
+
+This PDF [page](https://www.espressif.com/sites/default/files/documentation/esp8266_reset_causes_and_common_fatal_exception_causes_en.pdf#page=5) list GPIO state for various reset causes; however does not elaborate.
+
 TODO: More research on which pins are left alone during various boots. Need a table of which will wiggle due to the boot process. Currently, I think pins 4, 5, 12, 13, 14 are safe from this.
 
 ## Internal Pullup Resistors
