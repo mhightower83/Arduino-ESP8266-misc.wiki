@@ -11,6 +11,11 @@ By convention on the ESP8266 `a1` is used as a stack pointer. Some Xtensa proces
 
 ## Basic ASM Example
 An example ASM function template to show how to start and end an Basic ASM function. 
+
+<details>
+<summary>click to expand/colapse example</summary>
+<p>
+
 ```cpp
 extern "C" size_t example_fn(void *src);
 asm(
@@ -44,6 +49,10 @@ asm(
     ".size example_fn, .-example_fn\n\t"
 );
 ```
+
+</p>
+</details>  
+
 <!--
 TODO: this is not done 
 extern "C" size_t example_fn(void *src);
