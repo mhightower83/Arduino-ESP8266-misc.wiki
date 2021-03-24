@@ -2,6 +2,10 @@
 
 # Sidebar WIP
 
+### Thoughts
+* [Keeping the Lights On](Keeping-the-lights-on) - how to manage GPIO state across reboots and crashes
+
+
 ### Programming
 * [ASM on the ESP8266](ASM-on-the-ESP8266)</li>
 
