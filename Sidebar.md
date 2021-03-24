@@ -9,6 +9,7 @@
 
 ### Programming
 * [Global Defines for Arduino IDE](Global-Defines)
+* [Hints for Smaller Code](Hints-for-Smaller-Code)
 * [ASM on the ESP8266](ASM-on-the-ESP8266)</li>
 
 
