@@ -8,7 +8,9 @@
 
 
 ### Programming
-* [Global Defines for Arduino IDE](Global-Defines)
+* Arduino IDE specific
+  * [Global Defines](Global-Defines)
+  * [ELF-map](ELF-map)
 * [Hints for Smaller Code](Hints-for-Smaller-Code)
 * [ASM on the ESP8266](ASM-on-the-ESP8266)</li>
 
