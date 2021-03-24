@@ -4,6 +4,7 @@
 
 ### Thoughts
 * [Keeping the Lights On](Keeping-the-lights-on) - how to manage GPIO state across reboots and crashes
+* [Multi-segment Boot ROM Loader](Boot-ROM-Loader) 
 
 
 ### Programming
