@@ -1,13 +1,13 @@
 # Memory Fences - What are they?
-Keywords such as Memory Fences, Memory Barriers, membar, _Compiler Barriers_ are often used to refer to the same thing. So far I have found this issue often defined in abstract terms with weak examples. It gets even more complicated when reading a fully detailed description which encompasses the prefetching, out of order execution, caching, ... Multiprocessor realm. The writeup [LINUX KERNEL MEMORY BARRIERS](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/memory-barriers.txt?id=HEAD) appears to be a comprehensive discussion for that, TL;DR. However, my area of interest here is the single-threaded single core with possible interrupts scenario. I think the subtopic [_compiler barriers_](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/memory-barriers.txt?id=HEAD#n1518) explicitly describes what I am looking for. 
+Keywords such as Memory Fences, Memory Barriers, membar, _Compiler Barriers_ are often used to refer to the same thing. So far I have found this issue often defined in abstract terms with weak examples. It gets even more complicated when reading a fully detailed description that encompasses the prefetching, out-of-order execution, caching, ... Multiprocessor realm. The writeup [LINUX KERNEL MEMORY BARRIERS](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/memory-barriers.txt?id=HEAD) appears to be a comprehensive discussion for that, TL;DR. However, my area of interest here is the single-threaded single core with possible interrupts scenario. I think the subtopic [_compiler barriers_](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/memory-barriers.txt?id=HEAD#n1518) explicitly describes what I am looking for. 
 
-...blah...blah...blah...
+I think that there is more to be said here; however, for now, I will leave it with these references till another time.
 
 If you read nothing else, this one is very much worth the time! [Memory Ordering at Compile Time](https://preshing.com/20120625/memory-ordering-at-compile-time/).
 
 Another important topic to understand well: [Implications of pure and constant functions](https://lwn.net/Articles/285332/)
 
-So far it appears a memory fence will result in the compiler not referencing registers set to memory values gathered before the fence. These value will be reloaded.
+So far it appears a memory fence will result in the compiler not referencing registers set to memory values gathered before the fence. These values will be reloaded.
 
 **Compiler Memory Barriers:**
 * function calls are natural barriers provided they are not: _inline_, _pure_ or _const_ 
