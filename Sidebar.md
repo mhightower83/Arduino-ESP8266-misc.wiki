@@ -12,6 +12,7 @@
   * [Global Defines](Global-Defines)
   * [ELF-map](ELF-map)
 * [Hints for Smaller Code](Hints-for-Smaller-Code)
+* [Memory Fences](Memory-Fences)
 * [ASM on the ESP8266](ASM-on-the-ESP8266)</li>
 
 
