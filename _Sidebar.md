@@ -4,19 +4,22 @@
 
 ## Thoughts
 * [Keeping the Lights On](Keeping-the-lights-on) - how to manage GPIO state across reboots and crashes
-* [Multi-segment Boot ROM Loader](Boot-ROM-Loader) 
-
+* Only an outline needs a lot of development. [ESP8266 Power Considerations](Power-Considerations)
 
 ## Programming
 * Arduino IDE specific
   * [Global Defines](Global-Defines)
   * [ELF-map](ELF-map)
+  * [Old and outdated ESPurna Build Aids](ESPurna-Build-Aids)
 * [Hints for Smaller Code](Hints-for-Smaller-Code)
 * [Memory Fences](Memory-Fences)
 * [Critical Sections on the ESP8266](Critical-Sections-on-the-ESP8266)
 * [ASM on the ESP8266](ASM-on-the-ESP8266)</li>
 
-
+## ESP8266 Specific, Programming 
+* [WIP Boot ROM and SDK Notes](Boot-ROM-and-SDK-Notes)
+* [Multi-segment Boot ROM Loader, notes](Boot-ROM-Loader) 
+* How to turn off and on instruction cache execution. [Cache_Read_Enable](Cache_Read_Enable)
 
 ## Peripherals
 <details>
