@@ -4,8 +4,8 @@
 
 ## Thoughts
 * [Keeping the Lights On](Keeping-the-lights-on) - how to manage GPIO state across reboots and crashes
-* Only an outline needs a lot of development. [ESP8266 Power Considerations](Power-Considerations)
-* QIO, DIO, and [Upgrading Flash Chips](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Upgrading-Flash-Chips)
+* [ESP8266 Power Considerations](Power-Considerations) This is only a rough outline, needs a lot of development. 
+* [Upgrading Flash Chips](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Upgrading-Flash-Chips), QIO, and DIO
 
 ## Programming
 * Arduino IDE specific
@@ -20,7 +20,7 @@
 ## ESP8266 Specific, Programming 
 * [WIP Boot ROM and SDK Notes](Boot-ROM-and-SDK-Notes)
 * [Multi-segment Boot ROM Loader, notes](Boot-ROM-Loader) 
-* How to turn off and on instruction cache execution. [Cache_Read_Enable](Cache_Read_Enable)
+* [Cache_Read_Enable](Cache_Read_Enable) How to turn off and on instruction cache execution.
 
 ## Peripherals
 <details>
