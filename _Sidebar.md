@@ -5,6 +5,7 @@
 ## Thoughts
 * [Keeping the Lights On](Keeping-the-lights-on) - how to manage GPIO state across reboots and crashes
 * Only an outline needs a lot of development. [ESP8266 Power Considerations](Power-Considerations)
+* QIO, DIO, and [Upgrading Flash Chips](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Upgrading-Flash-Chips)
 
 ## Programming
 * Arduino IDE specific
