@@ -20,9 +20,7 @@ Make sure _QIO_ is enabled before buying
 
 From my read of the datasheets, you should be able to modify the non-volatile flash QE status bit. I would expect the `esptool.py` to able to set _non-volatile_ status register bits; however, for the QE bit, it does not appear to survive past a reset or power cycle.
 
-> I guess I am having a wetware memory error. My recollection is that this previously worked; however, as I reexamine the devices I thought I had set, they are not. I feel very confused.
-
-This should work:
+This should work, but does not stick:
 ```
 esptool.py --chip esp8266 write_flash_status  0x0200 --non-volatile
 ```
@@ -42,7 +40,7 @@ Setting flash status: 0x0200
 After flash status:   0x0200
 Hard resetting via RTS pin...
 ```
-However, after a reset, it reverts back. Has something changed since I originally did this? I guess its a wetware memory error. :frowning_face: 
+However, after a reset, it reverts back. :frowning_face: 
 
 Just to prove the `--non-volatile` option can work. With this line the setting of the Driver Strength bits does work!
 ```
