@@ -1,0 +1,5 @@
+# My Notes on MHS-3.5inch RPi Display
+## Links
+* [LCD Wiki web page for MHS-3.5inch RPi Display](http://www.lcdwiki.com/MHS-3.5inch_RPi_Display)
+* [Drives at https://github.com/goodtft/LCD-show.git](https://github.com/goodtft/LCD-show.git)
+* I looks like Bodmer's [Library TFT_eSPI](https://github.com/Bodmer/TFT_eSPI) can handle the ILI9486 targeted for RPi.
