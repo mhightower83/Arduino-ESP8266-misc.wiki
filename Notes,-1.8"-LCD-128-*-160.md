@@ -1,7 +1,7 @@
 # Mystery 1.8" TFT LCD 128 * 160
 
 ## 1.8 inch
-1 Features
+### Features
   * Size 1.8 inches
   * Display mode A-TFT
   * Display Format Graphic 128RGB * 160 Dot Matrix
@@ -14,13 +14,13 @@
   * Viewing direction 12 o'clock
   * Working temperature -20 ~ 70 ° C
  
-2 Pin Description - Pin number Symbol Description
-  * 1 GND Ground
-  * 2 VCC Power 3.3V
-  * 3 SCL Serial watch pin.
-  * 4 SDA Serial data input
-  * 5 RES Reset pin LCM - This pin is a reset signal input. When the pin is low, the chip initialized is performed. Keep this pin high during normal operation.
-  * 6 Direct current Data/command control
-  * 7 CS Select Chip
-  * 8 BLK Illumination test pin
+### Pin Description - Pin number Symbol Description
+  * 1, GND Ground
+  * 2, VCC Power 3.3V
+  * 3, SCL Serial watch pin.
+  * 4, SDA Serial data input
+  * 5, RES Reset pin LCM - This pin is a reset signal input. When the pin is low, the chip initialized is performed. Keep this pin high during normal operation.
+  * 6, Direct current Data/command control
+  * 7, CS Select Chip
+  * 8, BLK Illumination test pin
  
