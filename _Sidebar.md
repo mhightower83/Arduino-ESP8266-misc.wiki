@@ -16,7 +16,7 @@
 * [Old and outdated ESPurna Build Aids](ESPurna-Build-Aids)
 </details>
 
-<details>
+<details open>
 <summary>Misc.</summary>
 
 * [Hints for Smaller Code](Hints-for-Smaller-Code)
