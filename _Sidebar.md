@@ -29,6 +29,7 @@
    * [1.8" LCD 128 * 160](Notes,-1.8"-LCD-128-*-160)
    * [2.2" LCD Model MSP2202](Notes,-2.2"-LCD-Model-MSP2202)
    * [MHS-3.5 inch RPi Display](Notes,-MHS-3.5inch-RPi-Display)
+   * [0.91 inch I2C OLED Module](http://www.lcdwiki.com/0.91inch_IIC_OLED_Module_SSD1306_SKU:MC091GX)
 </details>
 
 <!--
