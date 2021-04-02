@@ -8,14 +8,22 @@
 * [Upgrading Flash Chips](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Upgrading-Flash-Chips), QIO, and DIO
 
 ## Programming
-* Arduino IDE specific
-  * [Global Defines](Global-Defines)
-  * [ELF-map](ELF-map)
-  * [Old and outdated ESPurna Build Aids](ESPurna-Build-Aids)
+<details>
+<summary>Arduino IDE specific</summary>
+
+* [Global Defines](Global-Defines)
+* [ELF-map](ELF-map)
+* [Old and outdated ESPurna Build Aids](ESPurna-Build-Aids)
+</details>
+
+<details>
+<summary>Misc.</summary>
+
 * [Hints for Smaller Code](Hints-for-Smaller-Code)
 * [Memory Fences](Memory-Fences)
 * [Critical Sections on the ESP8266](Critical-Sections-on-the-ESP8266)
 * [ASM on the ESP8266](ASM-on-the-ESP8266)</li>
+</details>
 
 ## ESP8266 Specific, Programming 
 * [WIP Boot ROM and SDK Notes](Boot-ROM-and-SDK-Notes)
