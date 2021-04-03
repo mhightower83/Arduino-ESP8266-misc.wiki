@@ -225,7 +225,7 @@ Subset from 6.47.3.1 `tools/xtensa-lx106-elf/share/info/gcc.info`
 * `L` Unsigned constant valid for BccUI instructions
   * i.e. 32768, 65536, 2..8, 10, 12, 16, 32, 64, 128, 256
 
-The rest of these do not appear in `tools/xtensa-lx106-elf/share/info/gccint.info`; however, they appear in other references on the Internet for Xtensa processors. My observations are listed below. I am now thinking it might be best to use `i` and `n` instead for identifying general integers. This appears to have the effect that when values are too large the assembler reports the issue instead of the compiler.
+The rest of these do not appear in `tools/xtensa-lx106-elf/share/info/gccint.info`; however, they appear in other references on the Internet for Xtensa processors. My observations are listed below. I am now thinking it might be best to use `i` and `n` instead, for identifying general integers. This appears to have the effect that when values are too large the assembler reports the issue instead of the compiler.
 * `M` An integer constant for use with `MOVI.N` instructions.
   * Range -32..95
 * `N` An unsigned 8-bit integer constant shifted left by 8 bits for use with `ADDMI` instructions.
@@ -234,8 +234,8 @@ The rest of these do not appear in `tools/xtensa-lx106-elf/share/info/gccint.inf
 * `P` An integer constant that can be used as a mask value in an EXTUI instruction.
 * `Y` ~A constant that can be used in relaxed `MOVI` instructions.~
   * The cryptic level is high with this one.
-  * I assume they refer to `MOVI`s that are changed to `L32R`s and add the constant to the literal area. Doesn't seem to work or I don't know what they are talking about. Most likely the latter.
-   * Constraints `i` or `n` work fine, for the case of `MOVI`s with immediate values that are too large. The assembler will change the instruction to an `L32R`s, and add the constant to the literal area.
+  * I assume they refer to a `MOVI` that is changed to an `L32R` and add the constant to the literal area. Doesn't seem to work or I don't know what they are talking about. Most likely the latter.
+   * Constraints `i` or `n` work fine, for the case of a `MOVI` with immediate values that are too large. The assembler will change the instruction to an `L32R`, and add the constant to the literal area.
 ### Memory constraints
 No idea how to get these to work and there is this comment that I don't follow:
 > Do not use define_memory_constraint here.  Doing so causes reload to force some constants into the constant pool, but since the Xtensa constant pool can only be accessed with `L32R` instructions, it is always better to just copy a constant into a register.  Instead, use regular constraints but add a check to allow pseudos during reload.
@@ -251,8 +251,8 @@ The ESP8266 uses Call0 ABI. For a more complete description see "8.1.2 CALL0 Reg
 Summary of Call0 ABI registry usage:
 * `a0` - return address
 * `a1` - stack pointer (alias sp)
-* `a2` - first argument and result of call (in simple cases)
-* `a3-a7` - second through sixth arguments of call (in simple cases).
+* `a2` - first argument and result of a call (in simple cases)
+* `a3-a7` - second through sixth arguments of a call (in simple cases).
 * `a8` - scratch register or Static Chain, when more than 6 arguments are passed on the stack. See Section 8.1.8 of _Xtensa® Instruction Set Architecture (ISA) Reference Manual_.
 * `a9-a11` - scratch.
 * `a12-a15` - callee-save (a function must preserve these for its caller).
@@ -281,6 +281,7 @@ My interpretation of what I read is that `EXCM` when set, will block all interru
 
 References:
  * _Xtensa® Instruction Set Architecture (ISA) Reference Manual_
+    * This PDF file is huge. It will take a while to download. Use a search engine to find a copy and save it for later.
  * [GCC How to Use Inline Assembly Language in C Code](https://gcc.gnu.org/onlinedocs/gcc/Using-Assembly-Language-with-C.html#Using-Assembly-Language-with-C)
  * [constraints for Xtensa - config/xtensa/constraints.md](https://github.com/gcc-mirror/gcc/blob/master/gcc/config/xtensa/constraints.md)
  * [How to Use Inline Assembly Language in C Code](https://dmalcolm.fedorapeople.org/gcc/2015-08-31/rst-experiment/how-to-use-inline-assembly-language-in-c-code.html)
