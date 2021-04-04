@@ -16,11 +16,11 @@
  
 ### Pin Description - Pin number Symbol Description
   * 1, GND Ground
-  * 2, VCC Power 3.3V
-  * 3, SCL Serial watch pin.
-  * 4, SDA Serial data input
-  * 5, RES Reset pin LCM - This pin is a reset signal input. When the pin is low, the chip initialized is performed. Keep this pin high during normal operation.
-  * 6, Direct current Data/command control
-  * 7, CS Select Chip
-  * 8, BLK Illumination test pin
+  * 2, VCC Power 3.3V,  No 5V support.
+  * 3, SCL Serial Clock pin, input.
+  * 4, SDA Serial Data pin, input.
+  * 5, RES Reset pin LCM - This pin is a reset signal input. When the pin is low, the chip reset is performed. Keep this pin high during normal operation.
+  * 6, DC Data/Command control
+  * 7, CS Chip Select
+  * 8, BLK Backlight, pull high to turn on. Use logic-level or PWM. This is not analog input. It connects to the base of an NPN transistor for turning on or off the backlight LEDs.
  
