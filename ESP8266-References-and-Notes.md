@@ -3,7 +3,7 @@ Checklist for boot fails:
 
 Some References:
 * [Good Pin Information](https://randomnerdtutorials.com/esp8266-pinout-reference-gpios/)
-  * [Pin information for Huzzah](https://learn.adafruit.com/assets/46249)
+  * [Pin information for Huzzah](https://cdn-learn.adafruit.com/assets/assets/000/046/249/original/adafruit_products_Huzzah_ESP8266_Pinout_v1.2-1.png?1504885873)
   * [Schematic for Huzzah](https://cdn-learn.adafruit.com/assets/assets/000/088/838/original/adafruit_products_Feather_ESP8266_HUZZAH_sch.png?1583183441)
 * [ESP8266 SDK Getting Started Guide Version 3.1](https://www.espressif.com/sites/default/files/documentation/2a-esp8266-sdk_getting_started_guide_en.pdf)
 * [ESP8266 Non-OS SDK API Reference Version 3.0](https://www.espressif.com/sites/default/files/documentation/2C-ESP8266_Non_OS_SDK_API_Reference__EN.pdf)
