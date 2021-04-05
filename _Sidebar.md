@@ -25,6 +25,8 @@
 * [ASM on the ESP8266](ASM-on-the-ESP8266)</li>
 </details>
 
+[ESP8266 References](ESP8266-References-and-Notes)
+
 ## ESP8266 Specific, Programming 
 * [WIP Boot ROM and SDK Notes](Boot-ROM-and-SDK-Notes)
 * [Multi-segment Boot ROM Loader, notes](Boot-ROM-Loader) 
