@@ -43,6 +43,8 @@ Outline
       * No isolation from Mains
       * poor construction
       * No Safety Agency approvals, eg. UL, ETL, CE, etc.
+         * Why consider Safety Agency Approvals as a concern?
+            * Component selection in critical areas will be limited to parts with well-defined failure modes. For example, ceramic capacitors can fail open or fail short. For a CAP that connects across the main for RF interference shunting, a fail short could cause a fire. You want a ceramic CAP that fails open - never short. These exist and are a verification check box for Safety approvals.
   * A Switch mode PS takes a few cycles to catch up to a transient load change resulting in voltage droop.
     * This leaves the +5V rail unsuitable for most other devices except relays and LEDs.
     * Some IoT devices try to use the +5V rail for power monitoring Chips. From what I have seen, they tend to have occasional erratic readings.
@@ -56,7 +58,7 @@ Outline
     * 60ma - 300ma would be a much smaller percentage of the overall load the PC Power supply would be dealing with.
 * Powered USB Hub.
   * *Transient Load* response - Unknown, it might depend on the total load already being handled. The more the better.
-* USB cables
+* USB cablesFor 
   * We use them for development to flash the module
   * We use them to provide power later.
   * The gauge of the wire and length may have an impact on our project's stability.
