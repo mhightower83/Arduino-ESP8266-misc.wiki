@@ -9,6 +9,12 @@ Adds ESPurna as a board type with multiple board models. This gives a little mor
 Generate MAP or MAP Summary information of your build. In particular get the size of section `.text` (iram) - [ELF map](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/ELF-map)
 
 # Links to Some Useful Information
+[ESP8266, ESP-12F Product Specification](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf), AI Thinker
+  * [ESP-12F Schematic page](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf#page=13)
+
+[ESP8266, ESP-12S Product Specification](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12s_product_specification_en.pdf), AI Thinker
+  * [ESP-12S Schematic page](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12s_product_specification_en.pdf#page=12)
+
 [LCD Wiki site](http://www.lcdwiki.com/Main_Page) - Has lots of popular displays with some schematic details. **Very good.**
 
 [Arduino Build](https://github.com/arduino/arduino/wiki/build-process) - describes the Arduino build process
