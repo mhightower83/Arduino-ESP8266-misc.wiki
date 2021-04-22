@@ -30,7 +30,7 @@ I tried to use an `std::atomic_exchange(&lock, 1)` function. The sketch compiles
   * `InterruptsLock` - Disables all interrupts through level 15.
     ```
     {
-         InterruptLock lock;
+         esp8266::InterruptLock lock;
          // Do sensitive stuff with interrupts locked out.
     }
     // Back to normal interrupt operations in background.
@@ -38,7 +38,7 @@ I tried to use an `std::atomic_exchange(&lock, 1)` function. The sketch compiles
   * A macro `AutoInterruptLock(level)` that defines a class inline, then uses it to start the process.
     ```
     {
-         AutoInterruptLock(3);  // Allows interrupt levels above 3
+         esp8266::AutoInterruptLock(3);  // Allows interrupt levels above 3
          // Do sensitive stuff with interrupts up to 3 locked out.
     }
     // Back to normal interrupt operations in background.
