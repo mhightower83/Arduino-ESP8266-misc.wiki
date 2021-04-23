@@ -18,7 +18,7 @@ Generate MAP or MAP Summary information of your build. In particular get the siz
 [ESP8266 NodeMCU Development Module v1.0](https://github.com/nodemcu/nodemcu-devkit-v1.0/blob/master/NODEMCU_DEVKIT_V1.0.PDF)
 
 [GPIO Expander MCP23S17](https://www.microchip.com/wwwproducts/en/MCP23S17)
-  * :astonished: They actually published their [Errata](https://ww1.microchip.com/downloads/en/DeviceDoc/80311a.pdf) w/o requiring an NDA! Bravo Microchip!<br/>After 40+ years in this industry, I have no doubt that every chip out there has an errata/bugs. Too many manufactures hide behind NDAs if they will even admit they exist.
+  * :astonished: They actually published their [Errata](https://ww1.microchip.com/downloads/en/DeviceDoc/80311a.pdf) w/o requiring an NDA! Bravo Microchip!<br/>After 40+ years in this industry, I have no doubt that every chip out there has an errata/bugs. Too many manufactures hide them behind NDAs if they will even admit they exist.
 
 [LCD Wiki site](http://www.lcdwiki.com/Main_Page) - Has lots of popular displays with some schematic details. **Very good.**
 
