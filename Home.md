@@ -15,11 +15,16 @@ Generate MAP or MAP Summary information of your build. In particular get the siz
 [ESP8266, ESP-12S Product Specification](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12s_product_specification_en.pdf), AI Thinker
   * [ESP-12S Schematic page](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12s_product_specification_en.pdf#page=12)
 
+[ESP8266 NodeMCU Development Module v1.0](https://github.com/nodemcu/nodemcu-devkit-v1.0/blob/master/NODEMCU_DEVKIT_V1.0.PDF)
+
+[GPIO Expander MCP23S17](https://www.microchip.com/wwwproducts/en/MCP23S17)
+  * :astonished: They actually published their [Errata](https://ww1.microchip.com/downloads/en/DeviceDoc/80311a.pdf) w/o requiring an NDA! Bravo Microchip! After 40+ years in this industry, I have no doubt that every chip out there has an errata/bugs. Too many manufactures hide behind NDAs if they will even admit they exist.
+
 [LCD Wiki site](http://www.lcdwiki.com/Main_Page) - Has lots of popular displays with some schematic details. **Very good.**
 
 [Arduino Build](https://github.com/arduino/arduino/wiki/build-process) - describes the Arduino build process
 
-[Platform specification](https://arduino.github.io/arduino-cli/platform-specification/) ~[Arduino IDE 1.5 3rd party Hardware specification](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification)~ - descibes how to extend the Arduino build process. Defines the elements you can use in `board.local.txt` and `platform.local.txt`.
+[Platform specification](https://arduino.github.io/arduino-cli/platform-specification/) ~[Arduino IDE 1.5 3rd party Hardware specification](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification)~ - describes how to extend the Arduino build process. Defines the elements you can use in `board.local.txt` and `platform.local.txt`.
 
 ~Information on optimization found [here](http://www.instructables.com/id/Arduino-IDE-16x-compiler-optimisations-faster-code/)~ dead link
 
