@@ -1,0 +1,22 @@
+# Some LDO Regulators commonly used with the ESP8266
+## Datasheet Links
+* [Torex Semiconductor XC6204/XC6205, Mark 4B2X](https://www.torexsemi.com/file/xc6205/XC6204-XC6205.pdf) - LDO regulator, CMOS based. 
+* [Richtek RT9013](https://www.richtek.com/assets/product_file/RT9013/DS9013-10.pdf), ([backup link](http://web.archive.org/web/20201111225954/https://www.richtek.com/assets/product_file/RT9013/DS9013-10.pdf)) 500mA, Low Dropout, Low Noise Ultra-Fast Without Bypass Capacitor CMOS LDO Regulator
+* [Diodes International AP2112](https://www.diodes.com/assets/Datasheets/AP2112.pdf) CMOS LDO Regulator, delivers a guaranteed 600mA 
+* [Nanjing Micro One Electronics Inc ME6211] LDO Regulator - Datasheet claims it is a maximum of 500mA typical; however, it only gives data for operation up to 200mA. So far the manufacturer's site, http://www.microne.com.cn, does not allow access.
+
+## MicrOne's ME6211
+The datasheet does not have an _Absolute Maximum Ratings_ section. It lists "Maximum Output Current: 500mA" as a feature; however, all operational parameters are specified for 100mA and 200mA output. This leads me to believe this part's operational maximum is 200mA. And, 500mA is an absolute maximum not to be exceeded. In one graph it indicates the Drop Out Voltage around 670mV at 500mA which is on the edge of the graph. The graphs for "Input Voltage VS. Output Voltage" only focus on 100mA and below. There is near no data to support operating above 200mA.
+
+This does not look like a good LDO for use with the ESP8266.
+
+## Richtek RT9013
+Datasheet [Richtek RT9013](https://www.richtek.com/assets/product_file/RT9013/DS9013-10.pdf), ([backup link]
+
+This one looks nice. While it has an _Absolute Maximum Ratings_ section, it does not specify a value for output current. However, the part addresses the issue by having _Current Limit Protection_ and _Thermal Shutdown Protection_. The typical dropout voltage @ 500mA is specified in the feature list. And, it is detailed in the "Electrical Characteristics" section for the part voltage range it applies to. Also, given is the maximum dropout voltage of 400mV @500mA. This is good information. These are things we must know to make good design decisions.
+
+This looks like a good choice for use with the ESP8266.
+
+## Diodes International AP2112
+Datasheet [Diodes International AP2112](https://www.diodes.com/assets/Datasheets/AP2112.pdf) CMOS LDO Regulator, delivers a guaranteed 600mA 
+
