@@ -6,10 +6,10 @@
 * [Nanjing Micro One Electronics Inc ME6211] LDO Regulator - Datasheet claims it is a maximum of 500mA typical; however, it only gives data for operation up to 200mA. So far the manufacturer's site, http://www.microne.com.cn, does not allow access.
 
 ## MicrOne's ME6211
-The datasheet does not have an _Absolute Maximum Ratings_ section. It lists "Maximum Output Current: 500mA" as a feature; however, all operational parameters are specified for 100mA and 200mA output. This leads me to believe this part's operational maximum is 200mA. And, 500mA is an absolute maximum not to be exceeded. In one graph it indicates the Drop Out Voltage around 670mV at 500mA which is on the edge of the graph. The graphs for "Input Voltage VS. Output Voltage" only focus on 100mA and below. I see no data supporting operations above 200mA.
+The datasheet's _Absolute Maximum Ratings_ section has 600mA as the maximum current. The "Maximum Output Current: 500mA" is specified with a (Vin-Vout) voltage drop of 1V; however, all additional operational parameters are specified for 100mA and 200mA outputs only. This leads me to believe this part's operational maximum is 200mA. In one graph it indicates the Drop Out Voltage around 670mV at 500mA which is on the edge of the graph. The graphs for "Input Voltage VS. Output Voltage" only focus on 100mA and below. I see little data supporting operations above 200mA. I would have to assume those numbers between 200mA and 500mA will not be good. There is no indication of how the "Line Regulation" will be effected at 433mA.
 > Sometimes what is not said is more important than what is said.
 
-This does not look like a good LDO for use with the ESP8266.
+This was listed on one of the Lolin schematics. I suppose it works. From the datasheet details (or lack of) and knowing the demands the ESP8266 has for power at startup, this does not look like a suitable LDO. I would not feel good about using this part on an ESP8266 Development Board. I think this is especially true if you are adding peripherals to the supply output of a DEV board.
 
 ## Richtek RT9013
 Datasheet [Richtek RT9013](https://www.richtek.com/assets/product_file/RT9013/DS9013-10.pdf), ([backup link](http://web.archive.org/web/20201111225954/https://www.richtek.com/assets/product_file/RT9013/DS9013-10.pdf)) - CMOS LDO Regulator, 500mA
@@ -27,6 +27,8 @@ This looks like a good choice for use with the ESP8266. And, at 600mA, there is 
 
 ## Torex Semiconductor XC6204 Marked 4A2X and 4B2X
 Datasheet [Torex Semiconductor XC6204/XC6205](https://www.torexsemi.com/file/xc6205/XC6204-XC6205.pdf) - CMOS LDO Regulator, in 150mA or 300mA parts
+
+I have not seen this part on an ESP8266 Development Board Schematic; however, it shows up on a lot of the boards manufactured and sold. And it is mostly the 150mA part that is being used.
 
 ...
 
