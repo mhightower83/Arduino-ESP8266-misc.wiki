@@ -22,7 +22,7 @@ Datasheet [Diodes International AP2112](https://www.diodes.com/assets/Datasheets
 
 ...
 
-This looks like a good choice for use with the ESP8266. And, at 600mA, there is some reserve for small load peripherals.
+This looks like a good choice for use with the ESP8266. And, at 600mA, there is some reserve capacity for small peripherals.
 
 ## Torex Semiconductor XC6204 Marked 4A2X and 4B2X
 Datasheet [Torex Semiconductor XC6204/XC6205](https://www.torexsemi.com/file/xc6205/XC6204-XC6205.pdf) - CMOS LDO Regulator, 150mA/300mA
