@@ -7,6 +7,7 @@
 
 ## MicrOne's ME6211
 The datasheet does not have an _Absolute Maximum Ratings_ section. It lists "Maximum Output Current: 500mA" as a feature; however, all operational parameters are specified for 100mA and 200mA output. This leads me to believe this part's operational maximum is 200mA. And, 500mA is an absolute maximum not to be exceeded. In one graph it indicates the Drop Out Voltage around 670mV at 500mA which is on the edge of the graph. The graphs for "Input Voltage VS. Output Voltage" only focus on 100mA and below. I see no data supporting operations above 200mA.
+> Sometimes what is not said is more important than what is said.
 
 This does not look like a good LDO for use with the ESP8266.
 
