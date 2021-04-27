@@ -8,7 +8,7 @@
 * [Datasheet Links](LDO-Regulators#datasheet-links)
 
 ## Power Demands of the ESP8266
-In the [Espressif's Hardware Design Guideline, section 1.4.1.2.](https://www.espressif.com/sites/default/files/documentation/esp8266_hardware_design_guidelines_en.pdf#page=11) the notes specify **"When using a single power supply, the recommended output current is 500 mA."** Not emphasized in their description is that the 500 mA is for  _peak_ demand (transient load) not continuous. 
+In the [Espressif's Hardware Design Guideline, section 1.4.1.2.](https://www.espressif.com/sites/default/files/documentation/esp8266_hardware_design_guidelines_en.pdf#page=11) the notes specify **"When using a single power supply, the recommended output current is 500 mA."** Not emphasized in their description is that the 500 mA is for  _peak_ demand (transient load) not continuous. Also, the various ESP Modules that I have seen are all using a single power supply.
 
 While the typical transmit power consumption of the ESP8266 is documented as [170mA/140mA/120mA for operating in 802.11b/g/n mode](https://bbs.espressif.com/viewtopic.php?t=133), I never found any other details in Espressif documents on how or when it would pull close to 500mA. It appears this transient load is at startup. I found this article at [Ondrovo.com "Determining the ESP8266 power consumption"](https://www.ondrovo.com/a/20170207-esp-consumption/), which shows around 430mA at startup. I am not sure his value had the aid of a low ESR CAPS around the ESP8266.
 
