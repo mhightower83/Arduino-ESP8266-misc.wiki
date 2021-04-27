@@ -24,7 +24,7 @@ So far the manufacturer's site, http://www.microne.com.cn, does not allow access
 
 This part was listed on one of the (need to find for reference) schematics. I suppose it works after all it is rated at 500mA? We have no idea what the 3.3V output will look like at 500mA. From the datasheet details (or lack of) and knowing the demands the ESP8266 has for power at startup, this does not look like a suitable LDO. I would not feel good about using this part on an ESP8266 Development Board. I think this is especially true if you are adding peripherals to the 3.3V supply output of a DEV board. It may be that board builders work with the manufacture to get the production lots of the part that meet some minimum standard. Or we just get lucky and sometimes the devices we order _accidentally_ work.
 
-On the other hand, if your choice is this or the XC6204. This one I think would do better. It is at least rated to carry 500mA the other is not. Its performance is not well defined.
+On the other hand, if your choice is this or the XC6204. This one I think would do better. While its performance is not defined, it is rated to carry 500mA; the other is not. 
 
 ## Richtek RT9013
 Datasheet [Richtek RT9013](https://www.richtek.com/assets/product_file/RT9013/DS9013-10.pdf), ([backup link](http://web.archive.org/web/20201111225954/https://www.richtek.com/assets/product_file/RT9013/DS9013-10.pdf)) - CMOS LDO Regulator, 500mA
