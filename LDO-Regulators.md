@@ -4,7 +4,7 @@
 * [Torex Semiconductor XC6204/XC6205, Mark 4B2X]()
 * [Richtek RT9013]()
 * [Diodes International AP2112]() 
-* [Nanjing Micro One Electronics Inc ME6211](micrones-me6211)
+* [Nanjing Micro One Electronics Inc ME6211](LDO-Regulators#micrones-me6211)
 
 ## MicrOne's ME6211
 So far the manufacturer's site, http://www.microne.com.cn, does not allow access. The datasheet's _Absolute Maximum Ratings_ section has 600mA as the maximum current. The "Maximum Output Current: 500mA" is specified with a (Vin-Vout) voltage drop of 1V; however, all additional operational parameters are specified for 100mA and 200mA outputs only. This leads me to believe this part's operational maximum is 200mA. While the dropout voltage for 500mA is missing in the "Electrical Characteristics" section, on the edge of a graph in the back, it indicates the dropout voltage around 670mV. The graphs for "Input Voltage VS. Output Voltage" only focus on 100mA and below. I see little data supporting operations above 200mA. I would have to assume those numbers between 200mA and 500mA will not be good. There is no indication of how the "Line Regulation" will be effected at 435mA (ESP8266 startup current).
