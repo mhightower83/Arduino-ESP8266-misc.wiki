@@ -1,10 +1,10 @@
 # Some LDO Regulators commonly used with the ESP8266
 # WIP - still trying to get all the specifics right
-## Datasheet Links
-* [Torex Semiconductor XC6204/XC6205, Mark 4B2X](https://www.torexsemi.com/file/xc6205/XC6204-XC6205.pdf) - CMOS LDO Regulator, in 150mA or 300mA parts
-* [Richtek RT9013](https://www.richtek.com/assets/product_file/RT9013/DS9013-10.pdf), ([backup link](http://web.archive.org/web/20201111225954/https://www.richtek.com/assets/product_file/RT9013/DS9013-10.pdf)) - CMOS LDO Regulator, 500mA
-* [Diodes International AP2112](https://www.diodes.com/assets/Datasheets/AP2112.pdf) - CMOS LDO Regulator, delivers a guaranteed 600mA 
-* [Nanjing Micro One Electronics Inc ME6211](file:///home/mhightow/Documents/Parts/ME6211-Microne.pdf) - CMOS LDO Regulator, claims 500mA w/o full operating parameter data. 
+## Links
+* [Torex Semiconductor XC6204/XC6205, Mark 4B2X]()
+* [Richtek RT9013]()
+* [Diodes International AP2112]() 
+* [Nanjing Micro One Electronics Inc ME6211](micrones-me6211)
 
 ## MicrOne's ME6211
 So far the manufacturer's site, http://www.microne.com.cn, does not allow access. The datasheet's _Absolute Maximum Ratings_ section has 600mA as the maximum current. The "Maximum Output Current: 500mA" is specified with a (Vin-Vout) voltage drop of 1V; however, all additional operational parameters are specified for 100mA and 200mA outputs only. This leads me to believe this part's operational maximum is 200mA. While the dropout voltage for 500mA is missing in the "Electrical Characteristics" section, on the edge of a graph in the back, it indicates the dropout voltage around 670mV. The graphs for "Input Voltage VS. Output Voltage" only focus on 100mA and below. I see little data supporting operations above 200mA. I would have to assume those numbers between 200mA and 500mA will not be good. There is no indication of how the "Line Regulation" will be effected at 435mA (ESP8266 startup current).
@@ -34,3 +34,10 @@ I have not seen this part on an ESP8266 Development Board Schematic; however, it
 ...
 
 Looks like it is a good regulator for its current class; however, it is not a good choice for use with the ESP8266.
+
+
+## Datasheet Links
+* [Torex Semiconductor XC6204/XC6205, Mark 4B2X](https://www.torexsemi.com/file/xc6205/XC6204-XC6205.pdf) - CMOS LDO Regulator, in 150mA or 300mA parts
+* [Richtek RT9013](https://www.richtek.com/assets/product_file/RT9013/DS9013-10.pdf), ([backup link](http://web.archive.org/web/20201111225954/https://www.richtek.com/assets/product_file/RT9013/DS9013-10.pdf)) - CMOS LDO Regulator, 500mA
+* [Diodes International AP2112](https://www.diodes.com/assets/Datasheets/AP2112.pdf) - CMOS LDO Regulator, delivers a guaranteed 600mA 
+* [Nanjing Micro One Electronics Inc ME6211](file:///home/mhightow/Documents/Parts/ME6211-Microne.pdf) - CMOS LDO Regulator, claims 500mA w/o full operating parameter data. 
