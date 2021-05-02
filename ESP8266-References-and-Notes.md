@@ -7,6 +7,7 @@ Some References:
   * [Schematic for Huzzah](https://cdn-learn.adafruit.com/assets/assets/000/088/838/original/adafruit_products_Feather_ESP8266_HUZZAH_sch.png?1583183441)
 * [ESP8266 Hardware Design Guideline](https://www.espressif.com/sites/default/files/documentation/esp8266_hardware_design_guidelines_en.pdf)
    * [GPIO Maximum current Imax](https://bbs.espressif.com/viewtopic.php?t=139)
+       * Typical output current 6mA (info source origin unknown)
        * Maximum output (source) current from one GPIO pin is 12mA
        * Maximum sink current about 20mA
 * [ESP8266 SDK Getting Started Guide Version 3.1](https://www.espressif.com/sites/default/files/documentation/2a-esp8266-sdk_getting_started_guide_en.pdf)
