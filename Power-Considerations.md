@@ -54,6 +54,9 @@ Outline
       * Dev Boards might perform better on 5V chargers with an additional 500uF CAP.
       * Also, verify the Dev Board already has a .1 to 1uf ceramic CAP.
 * Computer Powered USB port
+  * TI Application note Power Management - [Powering electronics from the USB port](https://www.ti.com/lit/an/slyt118/slyt118.pdf?ts=1620055313327&ref_url=https%253A%252F%252Fwww.google.com%252F)
+    * Maximum input capacitance 10uF
+    * Maximum inrush 50uC
   * Should have a good *Transient Load* response
     * 60ma - 300ma would be a much smaller percentage of the overall load the PC Power supply would be dealing with.
 * Powered USB Hub.
