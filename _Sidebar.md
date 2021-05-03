@@ -5,7 +5,6 @@
 ## Thoughts
 * [Keeping the Lights On](Keeping-the-lights-on) - how to manage GPIO state across reboots and crashes
 * [LDO Regulators](LDO-Regulators) WIP
-* [LDO Regulators using ceramic CAPs](https://github.com/mhightower83/MAX31855K/wiki/Headaches-with-LDO-Regulators) WIP
 * [ESP8266 Power Considerations](Power-Considerations) This is only a rough outline, needs a lot of development. 
 * [Upgrading Flash Chips](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Upgrading-Flash-Chips), QIO, and DIO
 
