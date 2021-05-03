@@ -47,7 +47,7 @@
 <details>
   <summary>ESP8266 Libraries</summary>
 
-   * [MAX31855K Library](https://github.com/mhightower83/MAX31855K/wiki)
+   * [MAX31855K Library - WIP](https://github.com/mhightower83/MAX31855K/wiki)
 </details>
 
 <!--
