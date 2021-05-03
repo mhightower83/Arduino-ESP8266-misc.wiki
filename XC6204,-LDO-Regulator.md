@@ -2,7 +2,8 @@
 
 ## Torex Semiconductor's XC6204/XC6205 series
 Datasheet for [Torex Semiconductor's XC6204/XC6205, Mark 4B2X](https://www.torexsemi.com/file/xc6205/XC6204-XC6205.pdf) - LDO regulator, CMOS based. 
-* This part shows up on a lot of ESP8266 development boards. I see this part on a lot of display boards and various breakout boards. 
+* This part shows up on a lot of ESP8266 development boards. Based on the datasheet this doesn't look like the best match.
+* I also see this part on many display boards and various breakout boards. 
 * For me, Torex's datasheet is long which makes it very tedious to find the details, specific to a part variation.
 * At least for all the variations in parameters that are listed, there is only one "Absolute Maximum Ratings" section shown for all variations.
 
@@ -45,6 +46,9 @@ I also think it is instructive to note, all the ESP8266 based IoT devices I have
 * This may be why, some people find, a problem is fixed by reducing the transmit power level and/or adding extra CAPs beyond what should be required. Which could lower the peak current demands within the LDO's capabilities. Even so, I would expect a notable sag in Vcc out from the LDO. A different concern, if too much capacitance is added to the power rail, power-on reset timing requirements will not be met for a reliable reset. 
 * Also, a problem described for sleep mode users is that the ESP8266 WiFi doesn't always work after sleep. I am thinking that maybe the WiFi Calibrate was not successful at the restart.
 * Considering the above, I also find it **alarming** to see projects power additional devices off the 3.3V output of an ESP8266 Development Board that uses this regulator.
+
+
+
 
 
 <!--
