@@ -41,9 +41,10 @@ Datasheet [Diodes International AP2112](https://www.diodes.com/assets/Datasheets
 This looks like a good choice for use with the ESP8266. And, at 600mA, there is some reserve capacity for small peripherals.
 
 ## Torex Semiconductor XC6204 Marked 4A2X and 4B2X
-Datasheet [Torex Semiconductor XC6204/XC6205](https://www.torexsemi.com/file/xc6205/XC6204-XC6205.pdf) - CMOS LDO Regulator, in 150mA or 300mA parts
+Datasheet [Torex Semiconductor XC6204/XC6205](https://www.torexsemi.com/file/xc6205/XC6204-XC6205.pdf) - CMOS LDO Regulator, available in 150mA or 300mA parts
 
-I have not seen this part on an ESP8266 Development Board Schematic; however, it shows up on a lot of the boards manufactured and sold. I see it often used as an inferior substitute to the LDO part specified on the schematics. And it is mostly the 150mA part that is being used.
+I have not seen this part on an ESP8266 Development Board Schematic; however, it shows up on a lot of the boards manufactured and sold. I see it often used as an inferior substitute for the LDO part specified on the schematics. And it is mostly the 150mA part that is being used.
+A longer datasheet discussion can be found [here](wiki/XC6204,-LDO-Regulator).
 
 ...
 
