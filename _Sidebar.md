@@ -43,6 +43,13 @@
    * [0.91 inch I2C OLED Module](Notes,-0.91-inch-I2C-OLED-Display)
 </details>
 
+## Other
+<details>
+  <summary>ESP8266 Libraries</summary>
+
+   * [MAX31855K Library](https://github.com/mhightower83/MAX31855K/wiki)
+</details>
+
 <!--
 Sources of formating 
 [How to get collapsible topics](https://gist.github.com/pierrejoubert73/902cc94d79424356a8d20be2b382e1ab)
