@@ -57,3 +57,6 @@ Looks like it is a good regulator for its current class; however, it is not a go
 * [MaxLinear SPX3819, maybe S2PC](https://www.maxlinear.com/ds/spx3819.pdf) - CMOS LDO Regulator, 500mA
 * [Diodes International AP2112](https://www.diodes.com/assets/Datasheets/AP2112.pdf) - CMOS LDO Regulator, delivers a guaranteed 600mA 
 * [Nanjing Micro One Electronics Inc ME6211](file:///home/mhightow/Documents/Parts/ME6211-Microne.pdf) - CMOS LDO Regulator, claims 500mA w/o full operating parameter data. 
+
+## References / Self Study
+[A thermal management example (part one)](https://forum.digikey.com/t/a-thermal-management-example-part-one/13243)
