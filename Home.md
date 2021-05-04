@@ -26,8 +26,6 @@ Generate MAP or MAP Summary information of your build. In particular get the siz
 
 [Platform specification](https://arduino.github.io/arduino-cli/platform-specification/) ~[Arduino IDE 1.5 3rd party Hardware specification](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification)~ - describes how to extend the Arduino build process. Defines the elements you can use in `board.local.txt` and `platform.local.txt`.
 
-~Information on optimization found [here](http://www.instructables.com/id/Arduino-IDE-16x-compiler-optimisations-faster-code/)~ dead link
-
 Arduino ESP8266 [core documentation](https://arduino-esp8266.readthedocs.io/en/latest/index.html)
 
 [A Beginner's Guide to the ESP8266, Pieter P, 08-03-2017-2017](https://tttapa.github.io/ESP8266/Chap01%20-%20ESP8266.html)
