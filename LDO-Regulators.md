@@ -60,5 +60,6 @@ Looks like it is a good regulator for its current class; however, it is not a go
 
 ## References / Self Study
 * [A thermal management example (part one)](https://forum.digikey.com/t/a-thermal-management-example-part-one/13243)
-* TI Application Report [Semiconductor and IC Package Thermal Metrics](https://www.ti.com/lit/an/spra953c/spra953c.pdf)
-* TI Application Report [AN-2020 Thermal Design By Insight, Not Hindsight](https://www.ti.com/lit/an/snva419c/snva419c.pdf)
+* [How do I determine the junction-to-ambient thermal resistance?](https://electronics.stackexchange.com/questions/432000/how-do-i-determine-the-junction-to-ambient-thermal-resistance)
+  * TI Application Report [Semiconductor and IC Package Thermal Metrics](https://www.ti.com/lit/an/spra953c/spra953c.pdf)
+  * TI Application Report [AN-2020 Thermal Design By Insight, Not Hindsight](https://www.ti.com/lit/an/snva419c/snva419c.pdf)
