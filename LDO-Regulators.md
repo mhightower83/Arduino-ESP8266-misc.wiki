@@ -59,4 +59,6 @@ Looks like it is a good regulator for its current class; however, it is not a go
 * [Nanjing Micro One Electronics Inc ME6211](file:///home/mhightow/Documents/Parts/ME6211-Microne.pdf) - CMOS LDO Regulator, claims 500mA w/o full operating parameter data. 
 
 ## References / Self Study
-[A thermal management example (part one)](https://forum.digikey.com/t/a-thermal-management-example-part-one/13243)
+* [A thermal management example (part one)](https://forum.digikey.com/t/a-thermal-management-example-part-one/13243)
+* TI Application Report [Semiconductor and IC Package Thermal Metrics](https://www.ti.com/lit/an/spra953c/spra953c.pdf)
+* TI Application Report [AN-2020 Thermal Design By Insight, Not Hindsight](https://www.ti.com/lit/an/snva419c/snva419c.pdf)
