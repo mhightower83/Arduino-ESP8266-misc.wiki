@@ -1,5 +1,5 @@
 # WIP
-## ESP8266 Bypass caps
+## Bypass caps
 This page expands further on the topic [Power Demands of the ESP8266](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/LDO-Regulators#power-demands-of-the-esp8266) by looking at Espressif's bypass capacitor recommendations.
 
 The ESP8266 has two power supplies, analog and digital, broken out into 5 power supply rails: VDD3P3, VDDA, VDDD, VDD_RTC, and VDDPST.  For VDD3P3 pins in addition to the usual 0.1μF bypass capacitor, their design guide recommends an additional 10 μF capacitor to support the RF Transmitter. See Section 1.4.1.2. and Section 1.6.3.1. Power Supply Design for note some worthy information.
