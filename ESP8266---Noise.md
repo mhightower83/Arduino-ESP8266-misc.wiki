@@ -1,2 +1,2 @@
 ## ESP8266 Bypass caps
-This info supplements []().
+This page expands further on the topic [Power Demands of the ESP8266](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/LDO-Regulators#power-demands-of-the-esp8266) by looking at Espressif's bypass capacitor recommendations.
