@@ -19,13 +19,14 @@ The area I will try to highlight on this page is the use of very small low-power
 
 A common property of the non-LM1117s is low Quiescent Current consumption in the uA area vs the 5mA - 10mA for the LM1117. Which no doubt makes them more desirable for battery-powered devices.
 
-## MicrOne's ME6211
-So far the manufacturer's site, http://www.microne.com.cn, does not allow access. (The response of my last try translated to: "The website is under maintenance!") The datasheet's _Absolute Maximum Ratings_ section has 600mA as the maximum current. The "Maximum Output Current: 500mA" is specified with a (Vin-Vout) voltage drop of 1V; however, all additional operational parameters are specified for 100mA and 200mA outputs only. This leads me to believe this part's operational maximum is 200mA. While the dropout voltage for 500mA is missing in the "Electrical Characteristics" section, on the edge of a graph in the back, it indicates the dropout voltage around 670mV. The graphs for "Input Voltage VS. Output Voltage" only focus on 100mA and below. I see little data supporting operations above 200mA. I would have to assume those numbers between 200mA and 500mA will not be good. There is no indication of what "Line Regulation" is above 200mA and we will see a 435mA load at startup with the ESP8266.
-> Sometimes what is not said is more important than what is said.
+## Diodes International AP2112
+Datasheet [Diodes International AP2112](https://www.diodes.com/assets/Datasheets/AP2112.pdf) - CMOS LDO Regulator, 600mA 
 
-This part is listed on most of the WeMos [schematics](https://github.com/wemos/docs/blob/master/docs/en/_static/files/sch_d1_mini_pro_v2.0.0.pdf). I suppose it works, after all, it is rated at 500mA? We have no idea what the 3.3V output will look like at 500mA. From the datasheet details (or lack of) and knowing the demands the ESP8266 has for power at startup, this does not look like a suitable LDO. I would not feel good about using this part on an ESP8266 Development Board. I think this is especially true if you are adding peripherals to the 3.3V supply output of a DEV board. It may be that board builders work with the manufacture to get the production lots of the part that meet some minimum standard. Or we just get lucky and sometimes the devices we order _accidentally_ work.
+Nice datasheet. It clearly shows _Load Regulation_ and _Voltage Dropout_ for the advertised operational current range up to 600mA.
+Adafruit shows this on the [Adafruit Feather HUZZAH ESP8266](https://learn.adafruit.com/adafruit-feather-huzzah-esp8266) [schematic](https://learn.adafruit.com/assets/88838).
 
-On the other hand, if your choice is this or the XC6204. This one I think would do better. While its performance is not defined, it is rated to carry 500mA; the other is not. 
+This looks like an excellent choice for use with the ESP8266. And, at 600mA, there is some reserve capacity for small peripherals; however, this will be limited by the heat dissipation of the board design.
+
 
 ## Richtek RT9013
 Datasheet [Richtek RT9013](https://www.richtek.com/assets/product_file/RT9013/DS9013-10.pdf), ([backup link](http://web.archive.org/web/20201111225954/https://www.richtek.com/assets/product_file/RT9013/DS9013-10.pdf)) - CMOS LDO Regulator, 500mA
@@ -33,13 +34,6 @@ Datasheet [Richtek RT9013](https://www.richtek.com/assets/product_file/RT9013/DS
 This one looks nice. While it has an _Absolute Maximum Ratings_ section, it does not specify a value for output current. However, the part addresses the issue by having _Current Limit Protection_ and _Thermal Shutdown Protection_. The typical dropout voltage @ 500mA is specified in the feature list. And, it is detailed in the "Electrical Characteristics" section for the part voltage range it applies to. Also, given is the maximum dropout voltage of 400mV @500mA. This is good information. These are things we must know to make good design decisions.
 
 This looks like a good choice for use with the ESP8266.
-
-## Diodes International AP2112
-Datasheet [Diodes International AP2112](https://www.diodes.com/assets/Datasheets/AP2112.pdf) - CMOS LDO Regulator, 600mA 
-
-...
-
-This looks like a good choice for use with the ESP8266. And, at 600mA, there is some reserve capacity for small peripherals.
 
 ## Torex Semiconductor XC6204 Marked 4A2X and 4B2X
 Datasheet [Torex Semiconductor XC6204/XC6205](https://www.torexsemi.com/file/xc6205/XC6204-XC6205.pdf) - CMOS LDO Regulator, available in 150mA or 300mA parts
@@ -49,8 +43,15 @@ A longer datasheet discussion can be found [here](https://github.com/mhightower8
 
 ...
 
-Looks like it is a good regulator for its current class; however, it is not a good choice for use with the ESP8266.
+Looks like it is a good regulator for its current class; however, I don't see it as a good choice for the ESP8266.
 
+## MicrOne's ME6211
+The manufacturer's site, http://www.microne.com.cn, is very slow when it is working and I could not find an English datasheet or a Chinese datasheet that wasn't a bitmap. (hard to do a copy-paste for translation) To find a datasheet in English do an Internet search on the part number. The datasheet's _Absolute Maximum Ratings_ section has 600mA as the maximum current. The "Maximum Output Current: 500mA" is specified with a (Vin-Vout) voltage drop of 1V; however, all additional operational parameters are specified for 100mA and 200mA outputs only. This leads me to believe this part's operational maximum is 200mA. While the dropout voltage for 500mA is missing in the "Electrical Characteristics" section, on the edge of a graph in the back, it indicates the dropout voltage around 670mV. The graphs for "Input Voltage VS. Output Voltage" only focus on 100mA and below. I see little data supporting operations above 200mA. I would have to assume those numbers between 200mA and 500mA will not be good. There is no indication of what "Line Regulation" is above 200mA and we will see a 435mA load at startup with the ESP8266.
+> Sometimes what is not said is more important than what is said.
+
+This part is listed on most of the WeMos [schematics](https://github.com/wemos/docs/blob/master/docs/en/_static/files/sch_d1_mini_pro_v2.0.0.pdf). Of the WeMos boards I have and the photos I have seen, none of them show this part being used; however, it appears it is used. This article, [_Wemos-the-Clone-Wars_](https://github.com/bbqkees/Wemos-the-Clone-Wars), has a table showing some of the SMD marks used.
+
+I suppose it works, after all, it is rated at 500mA? We have no idea what the 3.3V output will look like at 500mA. From the datasheet details (or lack of) and knowing the demands the ESP8266 has for power at startup, this does not look like a suitable LDO. I would not feel good about using this part on an ESP8266 Development Board. I think this is especially true if you are adding peripherals to the 3.3V supply output of a DEV board. It may be that board builders work with the manufacture to get the production lots of the part that meet some minimum standard. Or we just get lucky and sometimes the devices we order _accidentally_ work. 
 
 ## Datasheet Links
 * [Torex Semiconductor XC6204/XC6205, Mark 4B2X](https://www.torexsemi.com/file/xc6205/XC6204-XC6205.pdf) - CMOS LDO Regulator, in 150mA or 300mA parts
