@@ -8,3 +8,6 @@ I have seen one ESP8266 development board that uses a low ESR low ESL 100uF Tant
 All the line-powered IoT devices I have taken apart use an economy SMPS paired with the LDO Regulator approach. A downside to this is the 5.0V rail will sag at times. (Assume WiFi transmit) This can be a problem if the design has 5.0V ICs that might be sensitive to power fluctuation. An example would be a power monitoring chip that has an analog element that needs clean power. In this case, a split 5.0V supply needs to be created. Depending on the severity of the sag, even other 5.0V digital parts may suffer if they share the ESP8266 LDO's 5.0V rail.
 
 * [How does a USB charger work?](https://lygte-info.dk/info/SMPS%20workings%20UK.html) - A tear-down article on what is inside a USB Adapter.
+
+## USB Cable and Connector Losses
+TBA
