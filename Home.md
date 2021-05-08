@@ -17,6 +17,9 @@ Generate MAP or MAP Summary information of your build. In particular get the siz
 
 [ESP8266 NodeMCU Development Module v1.0](https://github.com/nodemcu/nodemcu-devkit-v1.0/blob/master/NODEMCU_DEVKIT_V1.0.PDF)
 
+[Comparison of ESP8266 NodeMCU development boards](https://frightanic.com/iot/comparison-of-esp8266-nodemcu-development-boards/) - Shows how some of the NodeMCU different versions differ as well how some of the clones differ as well. The ESP32 advertisements make this site a bit confusing.
+
+
 [GPIO Expander MCP23S17](https://www.microchip.com/wwwproducts/en/MCP23S17)
   > :astonished: They actually published their [Errata](https://ww1.microchip.com/downloads/en/DeviceDoc/80311a.pdf) w/o requiring an NDA! Bravo Microchip!<br/>After 40+ years in this industry, I have no doubt that every chip out there has an errata/bugs. Too many manufactures hide them behind NDAs if they will even admit they exist.
 
