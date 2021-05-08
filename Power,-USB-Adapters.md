@@ -5,7 +5,8 @@ Most USB adapters are meant for charging devices and providing supplemental powe
 The ESP8266 during the boot process presents a big transient load. It goes from 80mA to 430mA. (Appears to be at transmit.) This can be an extreme challenge for an economy switch-mode power supply. (I suspect it's a challenge for most, if not all, SMPS.) The solution I see used for the ESP8266 is a good (most of the time) LDO Power Supply chip. Coupled with low ESR low ESL Ceramic or Tantalum capacitors on the output side. 
 I have seen one ESP8266 development board that uses a low ESR low ESL 100uF Tantalum capacitor to help handle this surge.
 
-All the line-powered IoT devices I have taken apart use an economy SMPS paired with the LDO Regulator approach. A downside to this is the 5.0V rail will sag at times. (Assume WiFi transmit) This can be a problem if the design has 5.0V ICs that might be sensitive to power fluctuation. An example would be a power monitoring chip that has an analog element that needs clean power. In this case, a split 5.0V supply needs to be created. Depending on the severity of the sag, even other 5.0V digital parts may suffer if they share the ESP8266 LDO's 5.0V rail.
+All the line-powered IoT devices I have taken apart use an economy SMPS paired with the LDO Regulator approach. A downside to this is the 5.0V rail will sag at times. (Assume WiFi transmit) 
+> This can be a problem if the design has 5.0V ICs that might be sensitive to power fluctuation. An example would be a power monitoring chip that has an analog element that needs clean power. In this case, a split 5.0V supply needs to be created. Depending on the severity of the sag, even other 5.0V digital parts may suffer if they share the ESP8266 LDO's 5.0V rail.
 
 * [How does a USB charger work?](https://lygte-info.dk/info/SMPS%20workings%20UK.html) - A tear-down article on what is inside a USB Adapter.
 
