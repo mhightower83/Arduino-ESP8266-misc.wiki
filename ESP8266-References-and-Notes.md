@@ -10,6 +10,7 @@ Some References:
        * Typical output current 6mA (info source origin unknown)
        * Maximum output (source) current from one GPIO pin is 12mA
        * Maximum sink current about 20mA
+* [ESP8266EX Datasheet](https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf) - seems to be missing AC Characteristics of the GPIO pins. :frowning_face: 
 * [ESP8266 SDK Getting Started Guide Version 3.1](https://www.espressif.com/sites/default/files/documentation/2a-esp8266-sdk_getting_started_guide_en.pdf)
 * [ESP8266 Non-OS SDK API Reference Version 3.0](https://www.espressif.com/sites/default/files/documentation/2C-ESP8266_Non_OS_SDK_API_Reference__EN.pdf)
 * [ESP8266 Reset Causes and Common Fatal Exception Causes](https://www.espressif.com/sites/default/files/documentation/esp8266_reset_causes_and_common_fatal_exception_causes_en.pdf)
