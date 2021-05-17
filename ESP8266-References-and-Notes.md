@@ -10,7 +10,7 @@ Some References:
        * Typical output current 6mA (info source origin unknown)
        * Maximum output (source) current from one GPIO pin is 12mA
        * Maximum sink current about 20mA
-  * [The 12mA *is* the maximum amount of current you can safely pull from the ESP32](https://esp32.com/viewtopic.php?f=2&t=2027#p9557) - While this is about the ESP32. it has good information about how to think about maximum drive strength. 
+  * [The 12mA *is* the maximum amount of current you can safely pull from the ESP32](https://esp32.com/viewtopic.php?f=2&t=2027#p9557) - While this is about the ESP32. it has good information about how to think about maximum drive strength vs. current. 
 * [ESP8266EX Datasheet](https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf) - seems to be missing AC Characteristics of the GPIO pins. :frowning_face: 
 * [ESP8266 SDK Getting Started Guide Version 3.1](https://www.espressif.com/sites/default/files/documentation/2a-esp8266-sdk_getting_started_guide_en.pdf)
 * [ESP8266 Non-OS SDK API Reference Version 3.0](https://www.espressif.com/sites/default/files/documentation/2C-ESP8266_Non_OS_SDK_API_Reference__EN.pdf)
