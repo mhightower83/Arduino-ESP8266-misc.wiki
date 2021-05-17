@@ -17,4 +17,10 @@ So concluding: the ESP32 can drive 50mA or so on an output pin, but this may lea
 ## What about the ESP8266
 Missing in my attempts to find information on GPIO pin AC characteristics, is rise and fall time, output capacitance, etc.
 
-I have measured rise and fall time to be 3ns with a 50MHz oscilloscope. Unfortunately, 50 MHz is too slow to measure the rise/fall time accurately. A rise time of 3ns implies a [bandwidth](https://www.thorlabs.com/newgrouppage9.cfm?objectgroup_id=9817) of 117 MHz.
+I have measured rise and fall time to be 3ns with a 50MHz oscilloscope. Unfortunately, 50 MHz is too slow to measure the rise/fall time accurately. A rise time of 3ns implies a bandwidth of 117 MHz.
+> Bandwidth is a topic all its own:
+> * [EDN: Bandwidth of a signal from its rise time: Rule of Thumb #1](https://www.edn.com/rule-of-thumb-1-bandwidth-of-a-signal-from-its-rise-time/)
+> * [Thorlabs: Relationship Between Rise Time and Bandwidth for a Low-Pass System](https://www.thorlabs.com/newgrouppage9.cfm?objectgroup_id=9817)
+> * [AllAboutCircuits: The Relationship Between Rise Time and Bandwidth in Digital Signals](https://www.allaboutcircuits.com/technical-articles/relationship-between-rise-time-bandwidth-digital-signal/)
+> * [Tektronix: How is bandwidth related to rise time for oscilloscopes?](https://www.tek.com/support/faqs/how-bandwidth-related-rise-time-oscilloscopes)
+> * [Back to Basics: Bandwidth and Rise Time](https://www.signalintegrityjournal.com/blogs/12-fundamentals/post/853-back-to-basics-bandwidth-and-rise-time) - "... BW = 0.35/RT ... if you want a quick estimate of the highest frequency components in a signal, this is a good starting place."
