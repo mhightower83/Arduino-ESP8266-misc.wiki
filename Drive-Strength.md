@@ -1,3 +1,4 @@
+## Drive Current vs Drive Strength
 Extracted from a post by [ESP_Sprite](https://esp32.com/viewtopic.php?f=2&t=2027#p9557) answering "Can the output current of the esp32 GPIO be reduced?".
 
 The 12mA *is* the maximum amount of current you can safely pull from the ESP32 [2]. A real chip actually can deliver much more: feel free to try it by making a pin high and using a multimeter in mA mode to measure the current to ground. (Not for too long, as I said, in theory it can damage the chip, although a few seconds probably won't harm.) You'll probably measure a current of 50mA'ish. Pull this current for too long, however, and you risk damaging the pad driver.
