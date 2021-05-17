@@ -20,6 +20,7 @@ Some References:
 * [esp-open-sdk](https://github.com/pfalcon/esp-open-sdk)
 * [GPIO Pin tricks for driving multiple LEDs](http://lednique.com/gpio-tricks/)
 * [GPIO Pin tricks _Charlieplexing_ for driving multiple LEDs. 4 pins to drive 12 LEDs](https://northcoastsynthesis.com/news/driving-leds-digitally/)
+* [ESP8266 pinout reference and how to use GPIO pins](https://microcontrollerslab.com/esp8266-pinout-reference-gpio-pins/) good overview
 
 Pointers to lwIP stuff:
 * [lwIP wiki](http://lwip.wikia.com/wiki/LwIP_Wiki)
