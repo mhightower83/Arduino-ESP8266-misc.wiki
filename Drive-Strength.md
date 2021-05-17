@@ -26,4 +26,4 @@ I have measured rise and fall time to be 3ns with a 50MHz oscilloscope. Unfortun
 > * [Tektronix: How is bandwidth related to rise time for oscilloscopes?](https://www.tek.com/support/faqs/how-bandwidth-related-rise-time-oscilloscopes)
 > * [SignalIntegrityJournal: Back to Basics: Bandwidth and Rise Time](https://www.signalintegrityjournal.com/blogs/12-fundamentals/post/853-back-to-basics-bandwidth-and-rise-time) - "... BW = 0.35/RT ... if you want a quick estimate of the highest frequency components in a signal, this is a good starting place."
 
-Regardless of what the rise time really is, what I do know is it is fast and it can cause _Ringing_ on the GPIO pins.
+While I can not accurately measure the rise time, I do know it is very fast and it can cause _Ringing_ on the GPIO pins.
