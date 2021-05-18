@@ -14,7 +14,7 @@ The kit includes one pair of transmitter and receiver modules and one pair of sp
  
 ## About receiver module (rectangle shape):
 * Compatible with Arduino;
-* Library: [VirtualWire](https://github.com/sparkfun/RF_Links);
+* Library: [VirtualWire](https://github.com/sparkfun/RF_Links), [RadioHead](http://www.airspayce.com/mikem/arduino/RadioHead/)
 * Operating voltage: 4.75~5.25V DC;
 * Working frequency: 433MHz;
 * Quiescent Current: 4mA;
