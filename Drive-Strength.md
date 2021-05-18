@@ -20,6 +20,7 @@ Missing: My search attempts to find information on GPIO pin AC characteristics a
 
 I have measured rise and fall time to be 3ns with a 50MHz oscilloscope. Unfortunately, 50 MHz is too slow to measure the rise/fall time accurately. A rise time of 3ns implies a bandwidth of 117 MHz.
 > Bandwidth is a topic all its own (searched on: "rise time to bandwidth"):
+> * ***** [Understanding Oscilloscope Bandwidth, Rise Time and Signal Fidelity](https://people.ece.ubc.ca/robertor/Links_files/Files/TEK-Understanding-Scope-BW-tr-Fidelity.pdf#page=3) - "What is the Relationship Between Bandwidth and Rise Time?"
 > * [EDN: Bandwidth of a signal from its rise time: Rule of Thumb #1](https://www.edn.com/rule-of-thumb-1-bandwidth-of-a-signal-from-its-rise-time/)
 > * [Thorlabs: Relationship Between Rise Time and Bandwidth for a Low-Pass System](https://www.thorlabs.com/newgrouppage9.cfm?objectgroup_id=9817)
 > * [AllAboutCircuits: The Relationship Between Rise Time and Bandwidth in Digital Signals](https://www.allaboutcircuits.com/technical-articles/relationship-between-rise-time-bandwidth-digital-signal/)
