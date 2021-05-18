@@ -28,3 +28,4 @@ The kit includes one pair of transmitter and receiver modules and one pair of sp
 ## References
 
 * [Using Inexpensive 433 MHz RF Modules with Arduino](https://www.youtube.com/watch?v=b5C9SPVlU4U) - This looks close
+* [Communicating with 433MHz OOK/ASK wireless modules (#88)](https://www.youtube.com/watch?v=w6V9NyXwohI)
