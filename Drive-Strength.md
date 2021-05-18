@@ -33,3 +33,7 @@ The fast rise times of the ESP8266 GPIO pins are causing Transmission-Line Effec
 > * [Transmission-Line Effects Influence High-Speed CMOS](https://www.onsemi.com/pub/Collateral/AN-393-D.PDF) 
 > * [Fan-Out and Capacitance Loading Effects, (Rs calculation)](https://www.ti.com/lit/an/scla007a/scla007a.pdf?ts=1621267252738#page=17)
 > * [Nice definition by an illustration of Rise time and Fall time etc.](http://www.interfacebus.com/IC_Output_Slew_Rate.html)
+> * [Clock Termination Techniques and Layout Considerations](https://www.ctscorp.com/wp-content/uploads/2015/10/AN1025.pdf)
+> * [Design and Layout Guidelines for the CDCVF2505 Clock Driver, 3.4 AC Termination](https://www.ti.com/lit/an/scaa045a/scaa045a.pdf?ts=1621307786942#page=8)
+> * [Clock Termination Techniques](https://www.diodes.com/assets/App-Note-Files/AB023.pdf)
+> * [Theory](https://flylib.com/books/en/1.389.1/rc_region.html)
