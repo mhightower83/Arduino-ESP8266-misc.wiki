@@ -16,7 +16,7 @@ So concluding: the ESP32 can drive 50mA or so on an output pin, but this may lea
 [3]: For a slightly more experimental approach to understanding drive strengths, see [https://.../Raspberry/Understanding_Outputs](http://www.thebox.myzen.co.uk/Raspberry/Understanding_Outputs.html). It relates to the Raspberry Pi so the values are different and I'm not 100% sure if our pad drivers work in exactly the same way, but it may help to give you some intuition for this stuff.
 
 ## What about the ESP8266
-Missing: My search attempts to find information on GPIO pin AC characteristics all failed. exp. rise and fall time, output capacitance, etc.
+Missing: My search attempts to find information on GPIO pin AC characteristics all failed. ex. rise and fall time, output capacitance, etc.
 
 I have measured rise and fall time to be 3ns with a 50MHz oscilloscope. Unfortunately, 50 MHz is too slow to measure the rise/fall time accurately. A rise time of 3ns implies a bandwidth of 117 MHz.
 > Bandwidth is a topic all its own (searched on: "rise time to bandwidth"):
