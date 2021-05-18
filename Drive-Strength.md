@@ -28,3 +28,4 @@ I have measured rise and fall time to be 3ns with a 50MHz oscilloscope. Unfortun
 
 While I can not accurately measure the rise time, I do know it is very fast and it can cause _Ringing_ on the GPIO pins.
 > * [Fan-Out and Capacitance Loading Effects, (Rs calculation)](https://www.ti.com/lit/an/scla007a/scla007a.pdf?ts=1621267252738#page=17)
+> * [Nice definition by an illustration of Rise time and Fall time etc.](http://www.interfacebus.com/IC_Output_Slew_Rate.html)
