@@ -19,7 +19,7 @@ So concluding: the ESP32 can drive 50mA or so on an output pin, but this may lea
 
 Since the ESP32 is the next generation after the ESP8266, I'll assume they share some of their Characteristics. The ESP8266 GPIO pins also have a 12mA maximum output current rating; however, it does not have the ability to control _Drive Strength_. I am having trouble with _Ringing_ with just about any length of wire. From that, I jump to the conclusion. The _Drive Strength_ level on the ESP8266 is equivalent to the ESP32 at maximum. External components will need to be added to control ringing. Transistors should always be driven through resistors. SPI Bus should be using series resistors, etc.
 
-## Hyper Focused Tangent on Rise Time
+## Tangent - Hyper Focused on Rise Time
 Missing: My search attempts to find information on GPIO pin AC characteristics all failed. ex. rise and fall time, output capacitance, etc.
 
 I have measured rise and fall time to be 3ns with a 50MHz oscilloscope. Unfortunately, 50 MHz is too slow to measure the rise/fall time accurately. A rise time of 3ns implies a bandwidth of 117 MHz.
