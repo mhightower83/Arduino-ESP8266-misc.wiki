@@ -27,3 +27,4 @@ I have measured rise and fall time to be 3ns with a 50MHz oscilloscope. Unfortun
 > * [SignalIntegrityJournal: Back to Basics: Bandwidth and Rise Time](https://www.signalintegrityjournal.com/blogs/12-fundamentals/post/853-back-to-basics-bandwidth-and-rise-time) - "... BW = 0.35/RT ... if you want a quick estimate of the highest frequency components in a signal, this is a good starting place."
 
 While I can not accurately measure the rise time, I do know it is very fast and it can cause _Ringing_ on the GPIO pins.
+> * [Fan-Out and Capacitance Loading Effects, (Rs calculation)](https://www.ti.com/lit/an/scla007a/scla007a.pdf?ts=1621267252738#page=17)
