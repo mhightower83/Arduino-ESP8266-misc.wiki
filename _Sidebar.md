@@ -4,6 +4,7 @@
 
 ## Thoughts
 * [Keeping the Lights On](Keeping-the-lights-on) - how to manage GPIO state across reboots and crashes
+* [Drive Strength](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Drive-Strength) and Ringing
 * [LDO Regulators](Power,-LDO-Regulators) WIP
 * [ESP8266 Power Considerations](Power-Considerations) This is only a rough outline, needs a lot of development. 
 * [Upgrading Flash Chips](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Upgrading-Flash-Chips), QIO, and DIO
