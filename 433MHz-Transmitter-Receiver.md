@@ -27,5 +27,4 @@ The kit includes one pair of transmitter and receiver modules and one pair of sp
 
 ## References
 
-* [TUTORIAL: How to set up wireless RF (433Mhz) Transmitter Receiver Module - Arduino Quick Simple
-](https://www.youtube.com/watch?v=KA_YE7AvFn0) - This looks close
+* [Using Inexpensive 433 MHz RF Modules with Arduino](https://www.youtube.com/watch?v=b5C9SPVlU4U) - This looks close
