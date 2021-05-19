@@ -31,5 +31,6 @@ The kit includes one pair of transmitter and receiver modules and one pair of sp
 * [Communicating with 433MHz OOK/ASK wireless modules (#88)](https://www.youtube.com/watch?v=w6V9NyXwohI)
 * [Oregon Scientific RF Protocol Description (Versions 1.0, 2.1, 3.0) plus (AcuRite 00955 and OS SL-109H)](https://www.osengr.org/WxShield/Downloads/OregonScientific-RF-Protocols-II.pdf)
 * [Arduino Oregon Library](https://github.com/Mickaelh51/Arduino-Oregon-Library) - Uses interrupts and supports THGR228N
+  * [above author now uses RFLink](http://www.rflink.nl/blog2/wiring)
 * [Oregon Scientific sensor logger](https://github.com/rene-d/oregon)
 * [rtl_433 via RTL-SDR](https://github.com/merbanan/rtl_433), [oregon_scientific.c](https://github.com/merbanan/rtl_433/blob/master/src/devices/oregon_scientific.c)
