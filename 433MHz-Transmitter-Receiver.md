@@ -1,4 +1,4 @@
-# OPEN-SMART® 433MHz RF Wireless Receiver Module Transmitter kit + 2PCS RF Spring Antenna
+# OPEN-SMART® 433MHz RF Wireless Receiver Module Transmitter kit
 ID: 1629262, Bought it from banggood. I have no idea if it is any good.
 ## Description:
  
