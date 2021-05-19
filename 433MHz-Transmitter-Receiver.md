@@ -1,5 +1,7 @@
 # OPEN-SMART® 433MHz RF Wireless Receiver Module Transmitter kit
-ID: 1629262, Bought it from banggood. I have no idea if it is any good.
+ID: 1629262, Bought it from banggood was real cheap. 
+
+A better option would be a Super Heterodyne receiver, look at the ones listed [here]()
 ## Description:
  
 The kit includes one pair of transmitter and receiver modules and one pair of spring antennas for increasing the communication distance. And the frequency is 433MHz. It is very popular for remote control systems, such as Remote control rolling gates, smart cars, smart home, etc.
