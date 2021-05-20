@@ -22,14 +22,14 @@ Since the ESP32 is the next generation after the ESP8266, I'll assume they share
 ## Tangent - Hyper Focused on Rise Time
 Missing: My search attempts to find information on GPIO pin AC characteristics all failed. ex. rise and fall time, output capacitance, etc.
 
-I have measured rise and fall time to be 3ns with a 50MHz oscilloscope. Unfortunately, 50 MHz is too slow to measure the rise/fall time accurately. A rise time of 3ns implies a bandwidth of 117 MHz.
+I have measured rise and fall time to be 3ns with a 50MHz oscilloscope. Unfortunately, 50 MHz is too slow to measure the rise/fall time accurately. A rise time of 3ns implies a bandwidth of 117 MHz. From other reading for a Digital Oscilloscope, better to estimate with BW = 0.45/RT. And to measure that rise time the oscilloscope needs a bandwidth 3 to 4 times that. 
 > Bandwidth is a topic all its own (searched on: "rise time to bandwidth"):
 > * ***** [Understanding Oscilloscope Bandwidth, Rise Time and Signal Fidelity](https://people.ece.ubc.ca/robertor/Links_files/Files/TEK-Understanding-Scope-BW-tr-Fidelity.pdf#page=3) - "What is the Relationship Between Bandwidth and Rise Time?"
 > * [Tektronix: How is bandwidth related to rise time for oscilloscopes?](https://www.tek.com/support/faqs/how-bandwidth-related-rise-time-oscilloscopes)
 > * [EDN: Bandwidth of a signal from its rise time: Rule of Thumb #1](https://www.edn.com/rule-of-thumb-1-bandwidth-of-a-signal-from-its-rise-time/)
 > * [Thorlabs: Relationship Between Rise Time and Bandwidth for a Low-Pass System](https://www.thorlabs.com/newgrouppage9.cfm?objectgroup_id=9817)
 > * [AllAboutCircuits: The Relationship Between Rise Time and Bandwidth in Digital Signals](https://www.allaboutcircuits.com/technical-articles/relationship-between-rise-time-bandwidth-digital-signal/)
-> * [SignalIntegrityJournal: Back to Basics: Bandwidth and Rise Time](https://www.signalintegrityjournal.com/blogs/12-fundamentals/post/853-back-to-basics-bandwidth-and-rise-time) - "... BW = 0.35/RT ... if you want a quick estimate of the highest frequency components in a signal, this is a good starting place." From other reading for a Digital Scope, BW = 0.45/RT may be better. And to measure that rise time the scope needs a bandwidth 3 to 4 times that. 
+> * [SignalIntegrityJournal: Back to Basics: Bandwidth and Rise Time](https://www.signalintegrityjournal.com/blogs/12-fundamentals/post/853-back-to-basics-bandwidth-and-rise-time) - "... BW = 0.35/RT ... if you want a quick estimate of the highest frequency components in a signal, this is a good starting place." 
 
 While I can not accurately measure the rise time, I do know it is very fast and it can cause _Ringing_ on the GPIO pins.
 
