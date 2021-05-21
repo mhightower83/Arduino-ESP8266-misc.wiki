@@ -1,7 +1,23 @@
+# Super Heterodyne 433MHz RF Receiver Module
+More info on "Receivers and Transmitters" at [this link](http://www.rflink.nl/blog2/wiring)
+
+** RXB6:
+The pinout is:<br/>
+Pin 1 = Antenna, 17.3cm<br/>
+Pin 2 = Ground, Optional ground plan or Leave not Connected<br/>
+Pin 3 = Ground / Not Connected<br/>
+Pin 4 = Vcc, Not Connected<br/>
+Pin 5 = MEGA tx2/Pin 16 (RX VCC)<br/>
+Pin 6 = Not Connected<br/>
+Pin 7 = MEGA rx1/Pin 19 (RX Data)<br/>
+Pin 8 = Ground<br/>
+
+
+
 # OPEN-SMART® 433MHz RF Wireless Receiver Module Transmitter kit
 ID: 1629262, Bought it from banggood was real cheap. 
 
-A better option would be a Super Heterodyne receiver, look at the ones listed under "Receivers and Transmitters" at [this link](http://www.rflink.nl/blog2/wiring)
+
 ## Description:
  
 The kit includes one pair of transmitter and receiver modules and one pair of spring antennas for increasing the communication distance. And the frequency is 433MHz. It is very popular for remote control systems, such as Remote control rolling gates, smart cars, smart home, etc.
