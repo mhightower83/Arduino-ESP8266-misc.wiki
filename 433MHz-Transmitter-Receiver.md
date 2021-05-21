@@ -1,4 +1,4 @@
-# Super Heterodyne 433MHz RF Receiver Module
+# RXB6, Super Heterodyne 433MHz RF Receiver Module
 More info on "Receivers and Transmitters" at [this link](http://www.rflink.nl/blog2/wiring)
 
 ## RXB6:
