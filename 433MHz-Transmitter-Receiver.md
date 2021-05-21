@@ -5,10 +5,10 @@ More info on "Receivers and Transmitters" at [this link](http://www.rflink.nl/bl
 **Pinout** is:<br/>
 Pin 1 = Antenna, 17.3cm<br/>
 Pin 2 = Ground, Optional ground - plan 10 to 20 cm heavy foil or Leave not Connected<br/>
-Pin 3 = Ground / Not Connected<br/>
+Pin 3 = Ground, Not Connected<br/>
 Pin 4 = RF VCC, Not Connected<br/>
 Pin 5 = RX VCC<br/>
-Pin 6 = Not Connected, Shutdown/Powerdown, or similar modules may be connected to data<br/>
+Pin 6 = Not Connected, Shutdown/Powerdown, or similar modules may be connected to RX Data<br/>
 Pin 7 = RX Data<br/>
 Pin 8 = Ground<br/>
 
