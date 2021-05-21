@@ -1,15 +1,15 @@
 # Super Heterodyne 433MHz RF Receiver Module
 More info on "Receivers and Transmitters" at [this link](http://www.rflink.nl/blog2/wiring)
 
-** RXB6:
-The pinout is:<br/>
+## RXB6:
+Pinout is:<br/>
 Pin 1 = Antenna, 17.3cm<br/>
 Pin 2 = Ground, Optional ground plan or Leave not Connected<br/>
 Pin 3 = Ground / Not Connected<br/>
-Pin 4 = Vcc, Not Connected<br/>
-Pin 5 = MEGA tx2/Pin 16 (RX VCC)<br/>
-Pin 6 = Not Connected<br/>
-Pin 7 = MEGA rx1/Pin 19 (RX Data)<br/>
+Pin 4 = RF VCC, Not Connected<br/>
+Pin 5 = RX VCC<br/>
+Pin 6 = Not Connected, Shutdown/Powerdown, or similar modules may be connected to data<br/>
+Pin 7 = RX Data<br/>
 Pin 8 = Ground<br/>
 
 
