@@ -12,6 +12,7 @@ Some References:
        * Maximum sink current about 20mA
   * [The 12mA *is* the maximum amount of current you can safely pull from the ESP32](https://esp32.com/viewtopic.php?f=2&t=2027#p9557) - While this is about the ESP32. it has good information about how to think about maximum drive strength vs. current. 
 * [ESP8266EX Datasheet](https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf) - seems to be missing AC Characteristics of the GPIO pins. :frowning_face: 
+  * [Here](https://www.electroschematics.com/wp-content/uploads/2015/02/esp8266-datasheet.pdf) is a very old datasheet with potentially incorrect info. It has some info I cannot find in the current datasheet.  :frowning_face: 
 * [ESP8266 SDK Getting Started Guide Version 3.1](https://www.espressif.com/sites/default/files/documentation/2a-esp8266-sdk_getting_started_guide_en.pdf)
 * [ESP8266 Non-OS SDK API Reference Version 3.0](https://www.espressif.com/sites/default/files/documentation/2C-ESP8266_Non_OS_SDK_API_Reference__EN.pdf)
 * [ESP8266 Reset Causes and Common Fatal Exception Causes](https://www.espressif.com/sites/default/files/documentation/esp8266_reset_causes_and_common_fatal_exception_causes_en.pdf)
