@@ -9,7 +9,7 @@ More info on "Receivers and Transmitters" at [this link](http://www.rflink.nl/bl
 | 1 | Antenna | Connect 17.3cm wire for 433MHz. |
 | 2 | Ground | Optional Antenna Ground - plane 10 to 20 cm heavy foil or Leave not Connected.|
 | 3 | Ground | Power Ground|
-| 4 | VCC 5V | Supply 5V power here. Also, connect a 10&micro;F and 0.01&micro;F capacitor to ground. This pin feeds a ferrite bead which passes power under the tin. The traces show an option for a regulator IC. Some photos show a chip that most boards don't ship with.|
+| 4 | VCC 5V | Supply 5V power here. Also, connect a 10.0&micro;F and 0.1&micro;F capacitor to ground. This pin feeds a ferrite bead which passes power under the tin. The traces show an option for a regulator IC. Some photos show a chip that most boards don't ship with.|
 |||
 | 5 | VCC 5V | Use pin 4 to supply power. This pin stretches over to the RF side of the board connecting to pin 4.|
 | 6 | RX Data | Don't use. Use Pin 7 instead. Has a 0 &Omega; resistor connecting to Pin 7. On similar modules may be used for Powerdown|
