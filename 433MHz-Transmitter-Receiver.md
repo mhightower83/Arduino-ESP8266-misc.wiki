@@ -7,15 +7,15 @@ More info on "Receivers and Transmitters" at [this link](http://www.rflink.nl/bl
 | 1 | ANT | Antenna, connect 17.3cm wire for 433MHz. |
 | 2 | GND | Optional Antenna Ground - ground plane 10 to 20 cm heavy foil or leave not connected.|
 | 3 | GND | Power Ground|
-| 4 | +5V | Vcc 5V, supply 5V power here. Also, connect a 10.0&micro;F and 0.1&micro;F capacitor to the ground. This pin feeds a ferrite bead which passes power under the tin. The traces show an option for a regulator IC. Some photos show a chip that most boards don't ship with.|
+| 4 | +5V | Vcc 5V, supply 3.0V - 5.5V power here. Also, connect a 10.0&micro;F and 0.1&micro;F capacitor to the ground. This pin feeds a ferrite bead which passes power under the tin. The traces show an option for a regulator IC. Some photos show a chip that most boards don't ship with.|
 |||
 | 5 | +5V | Vcc 5V, use pin 4 to supply power. This pin stretches over to the RF side of the board connecting to pin 4.|
-| 6 | DER | Uncertain function. Don't use. Use Pin 7 instead for Data. It has a 0 &Omega; resistor connecting to Pin 7. On similar modules may be used for power-down.|
+| 6 | DER | Uncertain function. Build, production run dependent. Don't use. Use Pin 7 instead for Data. This pin has a 0 &Omega; resistor R6 connecting to Pin 7. On similar modules may be used for power-down. For analog RSSI voltage on this pin, remove R6 and install 0 &Omega; resistor for R7.|
 | 7 | DATA| Receive Data pin |
 | 8 | GND| Optional, return ground for Data pin. |
 
-* [MICRF219A](https://ww1.microchip.com/downloads/en/DeviceDoc/MICRF219A%20DS.pdf)
-* A concern, the datasheet of the part I think they are using, shows a 3.3V part; however, they claim 5V operation for the module. This buildout omits the LDO regulator.
+* [MICRF219A](https://ww1.microchip.com/downloads/en/DeviceDoc/MICRF219A%20DS.pdf) - datasheet
+* [SYN500R](http://www.xie-gang.com/SYN500R.pdf) -  Datasheet, pinout looks the same as the MICRF219; however, this part accepts 3.0V - 5.5V Vcc operating range. Thus no need for an LDO regulator.
 
 # OPEN-SMART® 433MHz RF Wireless Receiver Module Transmitter kit
 ID: 1629262, Bought it from banggood was real cheap. 
