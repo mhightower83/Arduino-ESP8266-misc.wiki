@@ -52,3 +52,9 @@ The kit includes one pair of transmitter and receiver modules and one pair of sp
   * [above author now uses RFLink](http://www.rflink.nl/blog2/wiring)
 * [Oregon Scientific sensor logger](https://github.com/rene-d/oregon)
 * [rtl_433 via RTL-SDR](https://github.com/merbanan/rtl_433), [oregon_scientific.c](https://github.com/merbanan/rtl_433/blob/master/src/devices/oregon_scientific.c)
+
+# Processing RX Data
+## Looks for Signal in Noise
+While idle, the RF Receiver's AGC will go wide open. Equivalent to the volume being raised to full. All you would hear is noise, static. During this period you cannot have interrupts enabled. Most MCU would be overwhelmed and most likely crash. A better solution is to set an interrupt timer ISR, that allows us to sample the data pin, looking for a preamble. 
+
+Once a clean preamble is detected, an ISR can be enabled to collecting the data pin transition timing information. Once a frame of data has been detected, the ISR is shutdown and we go back to using an interrupt timer ISR to sample the data pin.
