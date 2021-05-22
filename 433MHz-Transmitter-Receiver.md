@@ -12,7 +12,7 @@ More info on "Receivers and Transmitters" at [this link](http://www.rflink.nl/bl
 | 5 | +5V | Vcc 5V, use pin 4 to supply power. This pin stretches over to the RF side of the board connecting to pin 4.|
 | 6 | DER | D - receive Data, E - power Enable, R - RSSI - The function performed depends on the build or production run. 
 |||This pin is DATA if R6 is a 0&Omega; resistor which makes a connection to Pin 7.
-|||This pin is power Enable if R5 is a 0&Omega; resistor. The chip SYN500R has an internal pull-up to make the device enabled by default. The module circuit under the metal lid supplements that with a 0.85&micro;F capacitor to Vcc and a 75K&Omega; resistor to the ground. To disable you must pull this pin to the ground.
+|||This pin is power Enable if R5 is a 0&Omega; resistor. From datasheet for SYN500R "SHDN - Shutdown logic control input. Active internal pull-up." The module circuit under the metal lid supplements the SHDN pin with a 0.85&micro;F capacitor to Vcc and a 75K&Omega; resistor to the ground. For a 75K&Omega; resistor to counter the "Active internal pull-up" the internal pull-up must be really weak. To disable you must pull to a logic 1.
 |||This pin is an analog RSSI voltage indicator if R7 is a 0&Omega; resistor. Move 0&Omega; resistor at R6 to R7 to convert DER pin from (default) Data to RSSI.
 | 7 | DATA| Receive Data pin |
 | 8 | GND| Optional, return ground for Data pin. |
