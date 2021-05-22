@@ -1,20 +1,18 @@
 # RXB6, Super Heterodyne 433MHz RF Receiver Module
 More info on "Receivers and Transmitters" at [this link](http://www.rflink.nl/blog2/wiring)
 
-## RXB6:
-**Pinout** is:<br/>
-
+## RXB6 Pinout
 | Pin | Function | Description/Action |
 |:----:|:----------- |:----------- |
-| 1 | Antenna | Connect 17.3cm wire for 433MHz. |
-| 2 | Ground | Optional Antenna Ground - ground plane 10 to 20 cm heavy foil or leave not connected.|
-| 3 | Ground | Power Ground|
+| 1 | ANT | Antenna, connect 17.3cm wire for 433MHz. |
+| 2 | GND | Optional Antenna Ground - ground plane 10 to 20 cm heavy foil or leave not connected.|
+| 3 | GND | Power Ground|
 | 4 | VCC 5V | Supply 5V power here. Also, connect a 10.0&micro;F and 0.1&micro;F capacitor to the ground. This pin feeds a ferrite bead which passes power under the tin. The traces show an option for a regulator IC. Some photos show a chip that most boards don't ship with.|
 |||
 | 5 | VCC 5V | Use pin 4 to supply power. This pin stretches over to the RF side of the board connecting to pin 4.|
-| 6 | RX Data | Don't use. Use Pin 7 instead. Has a 0 &Omega; resistor connecting to Pin 7. On similar modules may be used for Powerdown|
-| 7 | RX Data| Receive Data pin |
-| 8 | Ground| Return ground for Data pin. |
+| 6 | DER | Uncertain function. Don't use. Use Pin 7 instead for Data. It has a 0 &Omega; resistor connecting to Pin 7. On similar modules may be used for powerdown.|
+| 7 | DATA| Receive Data pin |
+| 8 | GND| Optional, return ground for Data pin. |
 
 
 
