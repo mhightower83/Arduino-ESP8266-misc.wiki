@@ -10,11 +10,12 @@ More info on "Receivers and Transmitters" at [this link](http://www.rflink.nl/bl
 | 4 | +5V | Vcc 5V, supply 5V power here. Also, connect a 10.0&micro;F and 0.1&micro;F capacitor to the ground. This pin feeds a ferrite bead which passes power under the tin. The traces show an option for a regulator IC. Some photos show a chip that most boards don't ship with.|
 |||
 | 5 | +5V | Vcc 5V, use pin 4 to supply power. This pin stretches over to the RF side of the board connecting to pin 4.|
-| 6 | DER | Uncertain function. Don't use. Use Pin 7 instead for Data. It has a 0 &Omega; resistor connecting to Pin 7. On similar modules may be used for powerdown.|
+| 6 | DER | Uncertain function. Don't use. Use Pin 7 instead for Data. It has a 0 &Omega; resistor connecting to Pin 7. On similar modules may be used for power-down.|
 | 7 | DATA| Receive Data pin |
 | 8 | GND| Optional, return ground for Data pin. |
 
-
+* [MICRF219A](https://ww1.microchip.com/downloads/en/DeviceDoc/MICRF219A%20DS.pdf)
+* A concern, the datasheet of the part I think they are using, shows a 3.3V part; however, they claim 5V operation for the module. This buildout omits the LDO regulator.
 
 # OPEN-SMART® 433MHz RF Wireless Receiver Module Transmitter kit
 ID: 1629262, Bought it from banggood was real cheap. 
