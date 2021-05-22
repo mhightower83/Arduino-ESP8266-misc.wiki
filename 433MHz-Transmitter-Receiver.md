@@ -1,5 +1,7 @@
 # RXB6, Super Heterodyne 433MHz RF Receiver Module
-More info on "Receivers and Transmitters" at [this link](http://www.rflink.nl/blog2/wiring)
+Super Heterodyne 433MHz RF Receiver Modules marketed as RXB6 appear in a few forms. Some have an LDO regulator installed at U3 and some do not. My guess is the older ones with a chip at U3 are using the [MICRF219A](https://ww1.microchip.com/downloads/en/DeviceDoc/MICRF219A%20DS.pdf) which is a 3.0 to 3.6V part. These need an LDO regulator to handle the up to 5.5V range. Those without an IC at U3 often have a ferrite bead or resistor to bypass the LDO regulator, they are still using the old PCB layout. The unit I have is like this and it uses the [SYN500R](http://www.xie-gang.com/SYN500R.pdf) for the RF Receiver chip. When shopping online you cannot trust the pictures. Many show an IC at U3. Mine did; however, the device I received does not have the IC. Also, most of the photos I have seen have the 0&Omega; resistor R6 installed. This connects pin DER to DATA.
+
+Some other info on "Receivers and Transmitters" at [this link](http://www.rflink.nl/blog2/wiring)
 
 ## RXB6 Pinout
 | Pin | Function | Description/Action |
