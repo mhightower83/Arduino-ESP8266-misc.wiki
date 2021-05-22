@@ -3,12 +3,13 @@ More info on "Receivers and Transmitters" at [this link](http://www.rflink.nl/bl
 
 ## RXB6:
 **Pinout** is:<br/>
-Pin 1 = Antenna, 17.3cm<br/>
+Pin 1 = Antenna, 17.3cm for 433MHz<br/>
 Pin 2 = Ground, Optional ground - plan 10 to 20 cm heavy foil or Leave not Connected<br/>
-Pin 3 = Ground, Not Connected<br/>
-Pin 4 = RF VCC, Not Connected<br/>
-Pin 5 = RX VCC<br/>
-Pin 6 = Not Connected, Shutdown/Powerdown, or similar modules may be connected to RX Data<br/>
+Pin 3 = Ground<br/>
+Pin 4 = VCC 5V, this pin feeds a ferrite bead which passes power under the tin. The traces show an option for a regulator IC. Some photos show a chip that most boards don't ship with.<br/>
+<br/>
+Pin 5 = VCC 5V stretches over to the RF side of the board<br/>
+Pin 6 = Don't use. Use Pin 7 instead. RX Data, 0 &Omega; resistor connecting to Pin 7. On similar modules may be used for Powerdown<br/>
 Pin 7 = RX Data<br/>
 Pin 8 = Ground<br/>
 
@@ -57,4 +58,4 @@ The kit includes one pair of transmitter and receiver modules and one pair of sp
 ## Looking for Signal in Noise
 While idle, the RF Receiver's AGC will go wide open. Equivalent to the volume being raised to full. All you would hear is noise, static. During this period you cannot have interrupts enabled. Most MCU would be overwhelmed and most likely crash. A better solution is to set an interrupt timer ISR, that samples the data pin, looking for the ones and zeros timings for a preamble. The duration of the preamble provides time for the AGC circuit to lock in the threshold for detecting ones and zeros. Conveniently at the conclusion of the transmission, this new threshold will create an extended gap, a period of silence. During the silence, the AGC drifts back to being wide open and static returns.
 
-Once a clean preamble is detected, an ISR can be enabled to collecting the data pin transition timing information. Once a frame of data has been detected, the ISR is shutdown and we go back to using an interrupt timer ISR to sample the data pin.
+Once a clean preamble is detected, the preamble detection ISR is stopped. And an ISR that buffers data pin transition timing information is started. Once a frame of data has been detected, the ISR is shutdown and we go back to using the preamble detection ISR to sample the data pin.
