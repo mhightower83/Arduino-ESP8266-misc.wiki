@@ -10,7 +10,10 @@ More info on "Receivers and Transmitters" at [this link](http://www.rflink.nl/bl
 | 4 | +5V | Vcc 5V, supply 3.0V - 5.5V power here. Also, connect a 10.0&micro;F and 0.1&micro;F capacitor to the ground. This pin feeds a ferrite bead (0.2&Omega; DC) which passes power under the tin. The traces show an option for a regulator IC. Some photos show a chip that most boards don't ship with.|
 |||
 | 5 | +5V | Vcc 5V, use pin 4 to supply power. This pin stretches over to the RF side of the board connecting to pin 4.|
-| 6 | DER | Uncertain function. Build, production run dependent. Don't use. Use Pin 7 instead for Data. This pin has a 0&Omega; resistor R6 connecting to Pin 7. On similar modules may be used for power-down. For analog RSSI voltage on this pin, remove R6 and install 0&Omega; resistor for R7.|
+| 6 | DER | D - receive Data, E - power Enable, R - RSSI - The function performed depends on the build or production run. 
+|||This pin is DATA if R6 is a 0&Omega; resistor which makes a connection to Pin 7.
+|||This pin is power Enable if R5 is a 0&Omega; resistor. The chip SYN500R has an internal pull-up to make the device enabled by default. The module circuit under the metal lid supplements that with a 0.85&micro;F capacitor to Vcc and a 75K&Omega; resistor to the ground. To disable you must pull this pin to the ground.
+|||This pin is an analog RSSI voltage indicator if R7 is a 0&Omega; resistor. Move 0&Omega; resistor at R6 to R7 to convert DER pin from (default) Data to RSSI.
 | 7 | DATA| Receive Data pin |
 | 8 | GND| Optional, return ground for Data pin. |
 
