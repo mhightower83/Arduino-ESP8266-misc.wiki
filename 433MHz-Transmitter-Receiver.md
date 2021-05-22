@@ -55,6 +55,6 @@ The kit includes one pair of transmitter and receiver modules and one pair of sp
 
 # Processing RX Data
 ## Looking for Signal in Noise
-While idle, the RF Receiver's AGC will go wide open. Equivalent to the volume being raised to full. All you would hear is noise, static. During this period you cannot have interrupts enabled. Most MCU would be overwhelmed and most likely crash. A better solution is to set an interrupt timer ISR, that allows us to sample the data pin, looking for a preamble. 
+While idle, the RF Receiver's AGC will go wide open. Equivalent to the volume being raised to full. All you would hear is noise, static. During this period you cannot have interrupts enabled. Most MCU would be overwhelmed and most likely crash. A better solution is to set an interrupt timer ISR, that samples the data pin, looking for the ones and zeros timings for a preamble. The duration of the preamble provides time for the AGC circuit to lock in the threshold for detecting ones and zeros. Conveniently at the conclusion of the transmission, this new threshold will create an extended gap, a period of silence. During the silence, the AGC drifts back to being wide open and static returns.
 
 Once a clean preamble is detected, an ISR can be enabled to collecting the data pin transition timing information. Once a frame of data has been detected, the ISR is shutdown and we go back to using an interrupt timer ISR to sample the data pin.
