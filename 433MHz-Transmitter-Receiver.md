@@ -25,6 +25,7 @@ Some other info on "Receivers and Transmitters" at [this link](http://www.rflink
 # OPEN-SMART® 433MHz RF Wireless Receiver Module Transmitter kit
 ID: 1629262, Bought it from banggood was real cheap. 
 
+This block is mostly seller's product description with minor additions.
 
 ## Description:
  
