@@ -20,7 +20,10 @@ Some other info on "Receivers and Transmitters" at [this link](http://www.rflink
 | 8 | GND| Optional, return ground for Data pin. |
 
 * [MICRF219A](https://ww1.microchip.com/downloads/en/DeviceDoc/MICRF219A%20DS.pdf) - datasheet
-* [SYN500R](http://www.xie-gang.com/SYN500R.pdf) -  Datasheet- My module has this one. The pinout looks the same as the MICRF219; however, this part accepts 3.0V - 5.5V Vcc operating range. Thus no need for an LDO regulator. This explains U3 being replaced by a ferrite. SEL0 Open, SEL1 Short, CAGC = 3.6&micro;F, CTH = 0.43&micro;F these values do not match datasheet tables.
+* [SYN500R](http://www.xie-gang.com/SYN500R.pdf) -  Datasheet- My module has this one. The pinout looks the same as the MICRF219; however, this part accepts a 3.0V - 5.5V Vcc operating range. Thus no need for an LDO regulator. This explains U3 being replaced by a ferrite. 
+   * My board is configured with: 
+        * SEL0 Open, SEL1 Short -  
+        * CAGC = 3.6&micro;F, CTH = 0.43&micro;F this set of values do not match datasheet tables for SEL0 and SEL1.
 
 # OPEN-SMART® 433MHz RF Wireless Receiver Module Transmitter kit
 ID: 1629262, Bought it from banggood was real cheap. 
