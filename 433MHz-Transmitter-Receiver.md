@@ -9,14 +9,14 @@ Some other info on "Receivers and Transmitters" at [this link](http://www.rflink
 | 1 | ANT | Antenna, connect 17.3cm wire for 433MHz. |
 | 2 | GND | Optional Antenna Ground - ground plane 10 to 20 cm heavy foil or leave not connected.|
 | 3 | GND | Power Ground|
-| 4 | +5V | Vcc 5V, supply 3.0V - 5.5V power here. Also, connect a 10.0&micro;F and 0.1&micro;F capacitor to the ground. This pin feeds a ferrite bead (0.2&Omega; DC) which passes power under the tin. The traces show an option for a regulator IC. Some photos show a chip that most boards don't ship with.|
+| 4 | +5V | Vcc 5V, supply 3.0V - 5.5V power here.<br/>Also, connect a 10.0&micro;F and 0.1&micro;F capacitor to the ground. This pin feeds a ferrite bead (0.2&Omega; DC) which passes power under the tin. The traces show an option for a regulator IC. Some photos show a chip that most boards don't ship with.|
 |||
-| 5 | +5V | Vcc 5V, use pin 4 to supply power. This pin stretches over to the RF side of the board connecting to pin 4.|
-| 6 | DER | D - receive Data, E - power Enable, R - RSSI - The function performed depends on the build or production run. The 0&Omega; resistor at R6, R5, or R7 determines the function of this pin.
-|||This pin is DATA if R6 is a 0&Omega; resistor which makes a connection to Pin 7.
-|||This pin is power Enable if R5 is a 0&Omega; resistor. To disable you must pull to a logic 1. From datasheet for SYN500R "SHDN - Shutdown logic control input. Active internal pull-up." The module circuit under the metal lid supplements the SHDN pin with a 0.85&micro;F capacitor to Vcc and a 75K&Omega; resistor to the ground. For a 75K&Omega; resistor to counter the "Active internal pull-up" the internal pull-up must be really weak. 
-|||This pin is an analog RSSI voltage indicator if R7 is a 0&Omega; resistor. Output is 0.4 to 2V from a buffer with 200&Omega; typical output impedance Output Current 400&micro;A typical. RSSI response slope from -109dBm to -40dBm at 25 mV/dB. Move 0&Omega; resistor at R6 to R7 to convert DER pin from (default) Data to RSSI. 
-| 7 | DATA| Receive Data pin. This pin has a drive capability of 0.4mA.|
+| 5 | +5V | Vcc 5V, use pin 4 to supply power.<br/>This pin stretches over to the RF side of the board connecting to pin 4.|
+| 6 | DER | D - receive Data, E - power Enable, R - RSSI - The function performed depends on the build or production run.<br/>The 0&Omega; resistor at R6, R5, or R7 determines the function of this pin.
+|||This pin is DATA if R6 is a 0&Omega; resistor which makes a connection to pin 7.
+|||This pin is power Enable if R5 is a 0&Omega; resistor. To disable you must pull to a logic 1.<br/>From datasheet for SYN500R "SHDN - Shutdown logic control input. Active internal pull-up." The module circuit under the metal lid supplements the SHDN pin with a 0.85&micro;F capacitor to Vcc and a 75K&Omega; resistor to the ground. For a 75K&Omega; resistor to counter the "Active internal pull-up" the internal pull-up must be really weak. 
+|||This pin is an analog RSSI voltage indicator if R7 is a 0&Omega; resistor.<br/>Output is 0.4 to 2V from a buffer with 200&Omega; typical output impedance Output Current 400&micro;A typical. RSSI response slope from -109dBm to -40dBm at 25 mV/dB. Move 0&Omega; resistor at R6 to R7 to convert DER pin from (default) Data to RSSI. 
+| 7 | DATA| Receive Data pin.<br/>This pin has a drive capability of 0.4mA.|
 | 8 | GND| Optional, return ground for Data pin. |
 
 * [MICRF219A](https://ww1.microchip.com/downloads/en/DeviceDoc/MICRF219A%20DS.pdf) - datasheet
