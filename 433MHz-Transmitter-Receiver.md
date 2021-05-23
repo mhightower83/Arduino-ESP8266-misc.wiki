@@ -62,7 +62,7 @@ The kit includes one pair of transmitter and receiver modules and one pair of sp
 | 4 | GND | Ground|
 * [board maybe](https://components101.com/modules/433-mhz-rf-receiver-module), [similar but different](http://electronoobs.com/eng_arduino_tut45_sch5.php)
 * [more discussion](https://electronics.stackexchange.com/questions/544317/generic-433mhz-receiver-how-to-derive-output-signal-voltage)
-* [schematic maybe](http://hobbycomponents.com/images/forum/MX-FS-03V.gif)
+* [schematic maybe](https://aws1.discourse-cdn.com/arduino/original/4X/0/6/0/0605d8b4810a7071caffb823822214abca1b5d20.gif)
 ## References
 
 * [Using Inexpensive 433 MHz RF Modules with Arduino](https://www.youtube.com/watch?v=b5C9SPVlU4U) - This looks close
