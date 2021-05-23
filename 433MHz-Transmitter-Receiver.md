@@ -4,7 +4,7 @@ Super Heterodyne 433MHz RF Receiver Modules marketed as RXB6 appear in a few for
 Some other info on "Receivers and Transmitters" at [this link](http://www.rflink.nl/blog2/wiring)
 
 ## RXB6 Pinout
-| Pin | Function | Description/Action |
+| Pin | Function | Description |
 |:----:|:----------- |:----------- |
 | 1 | ANT | Antenna, connect 17.3cm wire for 433MHz. |
 | 2 | GND | Optional Antenna Ground - ground plane 10 to 20 cm heavy foil or leave not connected.|
@@ -52,6 +52,17 @@ The kit includes one pair of transmitter and receiver modules and one pair of sp
 1 x 433MHz RF receiver module<br/>
 2 x 433MHz spring antenna (2.7cm)
 
+## MX-5V Pinout
+![](https://components101.com/asset/sites/default/files/component_pin/433-MHz-RF-Receiver-Module-Pinout_0.jpg)
+| Pin | Function | Description |
+|:----:|:----------- |:----------- |
+| 1 | +5V | Vcc 5V, supply 4.75~5.25V DC power.<br/>Also, connect a 10.0&micro;F and 0.1&micro;F capacitor to the ground. |
+| 2 | DATA| Receive Data pin. Bridged to pin 3|
+| 3 | DATA| Receive Data pin.|
+| 4 | GND | Ground|
+* [board maybe](https://components101.com/modules/433-mhz-rf-receiver-module), [similar but different](http://electronoobs.com/eng_arduino_tut45_sch5.php)
+* [more discussion](https://electronics.stackexchange.com/questions/544317/generic-433mhz-receiver-how-to-derive-output-signal-voltage)
+* [schematic maybe](http://hobbycomponents.com/images/forum/MX-FS-03V.gif)
 ## References
 
 * [Using Inexpensive 433 MHz RF Modules with Arduino](https://www.youtube.com/watch?v=b5C9SPVlU4U) - This looks close
