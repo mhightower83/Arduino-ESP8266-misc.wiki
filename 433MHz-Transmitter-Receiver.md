@@ -1,10 +1,10 @@
-# RXB6, Super Heterodyne 433MHz RF Receiver Module
+# RXB6 2.0, Super Heterodyne 433MHz RF Receiver Module
 Super Heterodyne 433MHz RF Receiver Modules marketed as RXB6 appear in a few forms. Some have an LDO regulator installed at U3 and some do not. My guess is the older ones with a chip at U3 are using the ~[MICRF219A](https://ww1.microchip.com/downloads/en/DeviceDoc/MICRF219A%20DS.pdf) which is a 3.0 to 3.6V part. These need an LDO regulator to handle the up to 5.5V range. Those without an IC at U3 often have a ferrite bead or resistor to bypass the LDO regulator, they are still using the old PCB layout. The unit I have is like this and it uses the [SYN500R](http://www.xie-gang.com/SYN500R.pdf) for the RF Receiver chip. When shopping online you cannot trust the pictures. Many show an IC at U3. Mine did; however, the device I received does not have the IC. Also, most of the photos I have seen have the 0&Omega; resistor R6 installed. This connects pin DER to DATA.
 
 Some other info on "Receivers and Transmitters" at [this link](http://www.rflink.nl/blog2/wiring)
 
-## RXB6 Pinout
-| Pin | Function | Description |
+## RXB6 2.0 Pinout
+| Pin | Label | Function/Description |
 |:----:|:----------- |:----------- |
 | 1 | ANT | Antenna, connect 17.3cm wire for 433MHz. |
 | 2 | GND | Optional Antenna Ground - ground plane 10 to 20 cm heavy foil or leave not connected.|
@@ -55,14 +55,16 @@ The kit includes one pair of transmitter and receiver modules and one pair of sp
 1 x 433MHz RF receiver module<br/>
 2 x 433MHz spring antenna (2.7cm)
 
-## MX-5V Pinout
+## RF-5V Pinout
 ![](https://components101.com/asset/sites/default/files/component_pin/433-MHz-RF-Receiver-Module-Pinout_0.jpg)
-| Pin | Function | Description |
+| Pin | Label | Function/Description |
 |:----:|:----------- |:----------- |
-| 1 | +5V | Vcc 5V, supply 4.75~5.25V DC power.<br/>Also, connect a 10.0&micro;F and 0.1&micro;F capacitor to the ground. |
+| 1 | VCC | Vcc 5V, supply 4.75~5.25V DC power.<br/>Also, connect a 10.0&micro;F and 0.1&micro;F capacitor to the ground. |
 | 2 | DATA| Receive Data pin. Bridged to pin 3|
 | 3 | DATA| Receive Data pin.|
 | 4 | GND | Ground|
+| 5 |     | Antenna, connect 17.3cm wire for 433MHz. |
+
 * [board maybe](https://components101.com/modules/433-mhz-rf-receiver-module), [similar but different](http://electronoobs.com/eng_arduino_tut45_sch5.php)
 * [more discussion](https://electronics.stackexchange.com/questions/544317/generic-433mhz-receiver-how-to-derive-output-signal-voltage)
 * [schematic maybe](https://aws1.discourse-cdn.com/arduino/original/4X/0/6/0/0605d8b4810a7071caffb823822214abca1b5d20.gif)
