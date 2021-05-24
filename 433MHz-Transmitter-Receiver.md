@@ -76,6 +76,7 @@ The kit includes one pair of transmitter and receiver modules and one pair of sp
 * [Oregon Scientific RF Protocol Description OCT 2015 adds Ambient Weather](https://www.osengr.org/WxShield/Downloads/Weather-Sensor-RF-Protocols.pdf)
 * [Arduino Oregon Library](https://github.com/Mickaelh51/Arduino-Oregon-Library) - Uses interrupts and supports THGR228N
   * [above author now uses RFLink](http://www.rflink.nl/blog2/wiring) - low value link - freeware project no sources that I can see
+* [Oregon_NR](https://github.com/invandy/Oregon_NR) - Arduino Library in Russian
 * [Oregon Scientific sensor logger](https://github.com/rene-d/oregon)
 * [rtl_433 via RTL-SDR](https://github.com/merbanan/rtl_433), [oregon_scientific.c](https://github.com/merbanan/rtl_433/blob/master/src/devices/oregon_scientific.c)
 * [Instructable RF433 Analyser](https://www.instructables.com/RF433Analyser/) - Interesting project and modifications to RXB6
