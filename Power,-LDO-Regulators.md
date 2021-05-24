@@ -54,6 +54,7 @@ This part is listed on most of the WeMos [schematics](https://github.com/wemos/d
 I suppose it works, after all, it is rated at 500mA? We have no idea what the 3.3V output will look like at 500mA. From the datasheet details (or lack of) and knowing the demands the ESP8266 has for power at startup, this does not look like a suitable LDO. I would not feel good about using this part on an ESP8266 Development Board. I think this is especially true if you are adding peripherals to the 3.3V supply output of a DEV board. It may be that board builders work with the manufacture to get the production lots of the part that meet some minimum standard. Or we just get lucky and sometimes the devices we order _accidentally_ work. 
 
 ## Datasheet Links
+* [TI LP38692](https://www.ti.com/lit/gpn/LP38692) - CMOS LDO Regulator, 1A
 * [Torex Semiconductor XC6204/XC6205, Mark 4B2X](https://www.torexsemi.com/file/xc6205/XC6204-XC6205.pdf) - CMOS LDO Regulator, in 150mA or 300mA parts
 * [Richtek RT9013](https://www.richtek.com/assets/product_file/RT9013/DS9013-10.pdf), ([backup link](http://web.archive.org/web/20201111225954/https://www.richtek.com/assets/product_file/RT9013/DS9013-10.pdf)) - CMOS LDO Regulator, 500mA
 * [MaxLinear SPX3819, maybe S2PC](https://www.maxlinear.com/ds/spx3819.pdf) - CMOS LDO Regulator, 500mA
