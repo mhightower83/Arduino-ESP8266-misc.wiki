@@ -56,6 +56,7 @@ I suppose it works, after all, it is rated at 500mA? We have no idea what the 3.
 ## Datasheet Links
 * [TI LP38692](https://www.ti.com/lit/gpn/LP38692) - CMOS LDO Regulator, 1A
 * [Torex Semiconductor XC6204/XC6205, Mark 4B2X](https://www.torexsemi.com/file/xc6205/XC6204-XC6205.pdf) - CMOS LDO Regulator, in 150mA or 300mA parts
+* [Torex Semiconductor XC6203](https://www.torexsemi.com/file/xc6203/XC6203.pdf) - CMOS LDO Regulator, 400mA
 * [Richtek RT9013](https://www.richtek.com/assets/product_file/RT9013/DS9013-10.pdf), ([backup link](http://web.archive.org/web/20201111225954/https://www.richtek.com/assets/product_file/RT9013/DS9013-10.pdf)) - CMOS LDO Regulator, 500mA
 * [MaxLinear SPX3819, maybe S2PC](https://www.maxlinear.com/ds/spx3819.pdf) - CMOS LDO Regulator, 500mA
 * [Diodes International AP2112](https://www.diodes.com/assets/Datasheets/AP2112.pdf) - CMOS LDO Regulator, delivers a guaranteed 600mA 
