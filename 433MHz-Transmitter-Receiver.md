@@ -72,8 +72,7 @@ The kit includes one pair of transmitter and receiver modules and one pair of sp
 
 * [Using Inexpensive 433 MHz RF Modules with Arduino](https://www.youtube.com/watch?v=b5C9SPVlU4U) - This looks close
 * [Communicating with 433MHz OOK/ASK wireless modules (#88)](https://www.youtube.com/watch?v=w6V9NyXwohI)
-* [Oregon Scientific RF Protocol Description NOV 2012 adds AcuRite 00955 and OS SL-109H](https://www.osengr.org/WxShield/Downloads/OregonScientific-RF-Protocols-II.pdf)
-* [Oregon Scientific RF Protocol Description OCT 2015 adds Ambient Weather](https://www.osengr.org/WxShield/Downloads/Weather-Sensor-RF-Protocols.pdf)
+* [Oregon Scientific RF Protocol Description MAY 2016 adds Ambient Weather](https://www.osengr.org/Articles/OS-RF-Protocols-IV.pdf)
 * [Arduino Oregon Library](https://github.com/Mickaelh51/Arduino-Oregon-Library) - Uses interrupts and supports THGR228N
   * [above author now uses RFLink](http://www.rflink.nl/blog2/wiring) - low value link - freeware project no sources that I can see
 * [Oregon_NR](https://github.com/invandy/Oregon_NR) - Arduino ESP8266 Library in Russian, seems to work for my devices
