@@ -1,10 +1,6 @@
 # RXB6 2.0, Super Heterodyne 433MHz RF Receiver Module
 Super Heterodyne 433MHz RF Receiver Modules marketed as RXB6 appear in a few forms. Some have an LDO regulator installed at U3 and some do not. My guess is the older ones with a chip at U3 are using the ~[MICRF219A](https://ww1.microchip.com/downloads/en/DeviceDoc/MICRF219A%20DS.pdf) which is a 3.0 to 3.6V part. These need an LDO regulator to handle the up to 5.5V range. Those without an IC at U3 often have a ferrite SMD or resistor to bypass the LDO regulator, they are still using the old PCB layout. The unit I have is like this and it uses the [SYN500R](http://www.xie-gang.com/SYN500R.pdf) for the RF Receiver chip. When shopping online you cannot trust the pictures. Many show an IC at U3. Mine did; however, the device I received does not have the IC. Also, most of the photos I have seen have the 0&Omega; resistor R6 installed. This connects pin DER to DATA.
 
-Some other info on "Receivers and Transmitters" at [this link](http://www.rflink.nl/blog2/wiring)
-
-[RBX6 Module datasheet](http://www.jmrth.com/en/images/proimages/RXB6_en_v3.pdf)
-
 ## RXB6 2.0 Pinout
 | Pin | Label | Function/Description |
 |:----:|:----------- |:----------- |
@@ -21,12 +17,15 @@ Some other info on "Receivers and Transmitters" at [this link](http://www.rflink
 | 7 | DATA| Receive Data pin.<br/>This pin has a drive capability of 0.4mA.|
 | 8 | GND| Optional, return ground for Data pin. |
 
-* [MICRF219A](https://ww1.microchip.com/downloads/en/DeviceDoc/MICRF219A%20DS.pdf) - datasheet
-* [SYN500R](http://www.xie-gang.com/SYN500R.pdf) -  Datasheet- My module has this one. The pinout looks the same as the MICRF219; however, this part accepts a 3.0V - 5.5V Vcc operating range. Thus no need for an LDO regulator. This explains U3 being replaced by a ferrite. 
+* [RBX6 Module datasheet](http://www.jmrth.com/en/images/proimages/RXB6_en_v3.pdf)
+* [SYN500R datasheet](http://www.xie-gang.com/SYN500R.pdf) - My module has this one. The pinout looks the same as the MICRF219; however, this part accepts a 3.0V - 5.5V Vcc operating range. Thus no need for an LDO regulator. This explains U3 being replaced by a ferrite. 
    * My board is configured with: 
         * SEL0 Open, SEL1 Short - DEMOD BW 3250Hz, Shortest Pulse 200&micro;s, Maximum data rate with 50% Duty Cycle 2500bps
         * CAGC = 3.6&micro;F, CTH = 0.43&micro;F this set of values does not match the datasheet table's for SEL0 and SEL1.
+* [MICRF219A](https://ww1.microchip.com/downloads/en/DeviceDoc/MICRF219A%20DS.pdf) - datasheet similar pinout - but different
 * [RSSI info / provide signal strength](https://www.letscontrolit.com/forum/viewtopic.php?t=2502) - looks like they are struggling to get RSSI working.
+* [RFLINK project](http://www.rflink.nl/blog2/wiring) - Some other info on "Receivers and Transmitters"
+
 
 # OPEN-SMART® 433MHz RF Wireless Receiver Module Transmitter kit
 ID: 1629262, Bought it from banggood was real cheap. 
