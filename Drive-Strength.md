@@ -33,7 +33,7 @@ I have measured rise and fall time to be 3ns with a 50MHz oscilloscope. Unfortun
 
 While I can not accurately measure the rise time, I do know it is very fast and it can cause _Ringing_ on the GPIO pins.
 
-The fast rise times of the ESP8266 GPIO pins are causing Transmission-Line Effects when configure for output.
+The fast rise times of the ESP8266 GPIO pins are causing Transmission-Line Effects when configured for output.
 > Some Reference material to study later:
 > * [Transmission-Line Effects Influence High-Speed CMOS](https://www.onsemi.com/pub/Collateral/AN-393-D.PDF) 
 > * [Fan-Out and Capacitance Loading Effects, (Rs calculation)](https://www.ti.com/lit/an/scla007a/scla007a.pdf?ts=1621267252738#page=17)
