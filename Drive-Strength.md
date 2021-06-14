@@ -22,7 +22,7 @@ Since the ESP32 is the next generation after the ESP8266, I'll assume they share
 ## Tangent - Hyper Focused on Rise Time
 Missing: My search attempts to find information on GPIO pin AC characteristics all failed. ex. rise and fall time, output capacitance, etc.
 
-I have measured rise and fall time to be 3ns with a 50MHz oscilloscope. Unfortunately, 50 MHz is too slow to measure the rise/fall time accurately. A rise time of 3ns implies a bandwidth of 117 MHz. From other reading for a Digital Oscilloscope, better to estimate with BW = 0.45/RT. And to measure that rise time the oscilloscope needs a bandwidth 3 to 4 times that result. 
+I have measured rise and fall time to be 3ns with a 50MHz oscilloscope. Unfortunately, 50 MHz is too slow to measure the rise/fall time accurately. A rise time of 3ns implies a bandwidth of 117 MHz. From other readings on Digital Oscilloscopes, it is better to estimate BW with BW = 0.45/RT. And to accurately measure that rise time, the oscilloscope needs a bandwidth 3 to 4 times that result. 
 > Bandwidth is a topic all its own (searched on: "rise time to bandwidth"):
 > * ***** [Understanding Oscilloscope Bandwidth, Rise Time and Signal Fidelity](https://people.ece.ubc.ca/robertor/Links_files/Files/TEK-Understanding-Scope-BW-tr-Fidelity.pdf#page=3) - "What is the Relationship Between Bandwidth and Rise Time?"
 > * [Tektronix: How is bandwidth related to rise time for oscilloscopes?](https://www.tek.com/support/faqs/how-bandwidth-related-rise-time-oscilloscopes)
