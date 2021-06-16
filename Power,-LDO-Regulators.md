@@ -1,11 +1,12 @@
 # Some LDO Regulators commonly used with the ESP8266
 # WIP - still trying to get all the specifics right
 ## Contents
-* [Torex Semiconductor XC6204/XC6205, Mark 4B2X](LDO-Regulators#torex-semiconductor-xc6204-marked-4a2x-and-4b2x)
-* [Richtek RT9013](LDO-Regulators#richtek-rt9013)
-* [Diodes International AP2112](LDO-Regulators#diodes-international-ap2112) 
-* [Nanjing Micro One Electronics Inc ME6211](LDO-Regulators#micrones-me6211)
-* [Datasheet Links](LDO-Regulators#datasheet-links)
+* [Texas Instruments LP38692](Power%2C-LDO-Regulators#texas-instruments-lp38692)
+* [Torex Semiconductor XC6204/XC6205, Mark 4B2X](Power%2C-LDO-Regulators#torex-semiconductor-xc6204-marked-4a2x-and-4b2x)
+* [Richtek RT9013](Power%2C-LDO-Regulators#richtek-rt9013)
+* [Diodes International AP2112](Power%2C-LDO-Regulators#diodes-international-ap2112) 
+* [Nanjing Micro One Electronics Inc ME6211](Power%2C-LDO-Regulators#micrones-me6211)
+* [Datasheet Links](Power%2C-LDO-Regulators#datasheet-links)
 
 ## Power Demands of the ESP8266
 In the [Espressif's Hardware Design Guideline, section 1.4.1.2.](https://www.espressif.com/sites/default/files/documentation/esp8266_hardware_design_guidelines_en.pdf#page=11) the notes specify **"When using a single power supply, the recommended output current is 500mA."** Not emphasized in their description is that the 500mA is for  _peak_ demand (transient load) not continuous. Also, the various ESP Modules that I have seen are all using a single power supply.
