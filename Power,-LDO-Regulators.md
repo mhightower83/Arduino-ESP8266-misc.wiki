@@ -19,6 +19,16 @@ The area I will try to highlight on this page is the use of very small low-power
 
 A common property of the non-LM1117s is low Quiescent Current consumption in the uA area vs the 5mA - 10mA for the LM1117. Which no doubt makes them more desirable for battery-powered devices.
 
+## Texas Instruments LP38692
+Datasheet [Texas Instruments LP38692](https://www.ti.com/lit/gpn/LP38692) - CMOS LDO Regulator, 1A
+
+Nice datasheet. It clearly shows _Load Regulation_ and _Voltage Dropout_ for the advertised operational current range up to 1A.
+It has a nice _Low Dropout Voltage_ of 450mV at the 1A maximum operating current.
+
+This looks like an excellent choice for use with the ESP8266. And, at 1A, there is a reserve capacity to support small peripherals; however, as impressive as 1A is for such a tiny component, the total power available will depend on the heat dissipation of the board design and the heat management components.
+
+So far the only place I have seen this part used was in the schematics for a WiFi/IoT Display Module (ESP8266 based) made by [4D Systems](https://4dsystems.com.au/products/iot-display-modules).
+
 ## Diodes International AP2112
 Datasheet [Diodes International AP2112](https://www.diodes.com/assets/Datasheets/AP2112.pdf) - CMOS LDO Regulator, 600mA 
 
@@ -54,7 +64,7 @@ This part is listed on most of the WeMos [schematics](https://github.com/wemos/d
 I suppose it works, after all, it is rated at 500mA? We have no idea what the 3.3V output will look like at 500mA. From the datasheet details (or lack of) and knowing the demands the ESP8266 has for power at startup, this does not look like a suitable LDO. I would not feel good about using this part on an ESP8266 Development Board. I think this is especially true if you are adding peripherals to the 3.3V supply output of a DEV board. It may be that board builders work with the manufacture to get the production lots of the part that meet some minimum standard. Or we just get lucky and sometimes the devices we order _accidentally_ work. 
 
 ## Datasheet Links
-* [TI LP38692](https://www.ti.com/lit/gpn/LP38692) - CMOS LDO Regulator, 1A
+* [Texas Instruments LP38692](https://www.ti.com/lit/gpn/LP38692) - CMOS LDO Regulator, 1A
 * [Torex Semiconductor XC6204/XC6205, Mark 4B2X](https://www.torexsemi.com/file/xc6205/XC6204-XC6205.pdf) - CMOS LDO Regulator, in 150mA or 300mA parts
 * [Torex Semiconductor XC6203](https://www.torexsemi.com/file/xc6203/XC6203.pdf) - CMOS LDO Regulator, 400mA
 * [Richtek RT9013](https://www.richtek.com/assets/product_file/RT9013/DS9013-10.pdf), ([backup link](http://web.archive.org/web/20201111225954/https://www.richtek.com/assets/product_file/RT9013/DS9013-10.pdf)) - CMOS LDO Regulator, 500mA
