@@ -11,7 +11,7 @@
 * [Upgrading Flash Chips](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Upgrading-Flash-Chips), QIO, and DIO
 
 ## Programming
-<details>
+<details open>
 <summary>Arduino IDE specific</summary>
 
 * [Global Defines](Global-Defines)
