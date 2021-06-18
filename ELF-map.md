@@ -1,5 +1,5 @@
 # Generate .MAP File
-Add this line to [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/map/platform.local.txt) to have a map file created in the build directory, when you run *Verify/Compile*:
+Add this line to [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-ESP8266-misc/master/map/platform.local.txt) to have a map file created in the build directory, when you run *Verify/Compile*:
 ```
 compiler.c.elf.extra_flags=-Wl,-Map,{build.path}/{build.project_name}.map
 
@@ -9,9 +9,9 @@ compiler.c.elf.extra_flags=-Wl,-Map,{build.path}/{build.project_name}.map
 **This is obsolete with ESP8266 Core 2.6. It has a nice python script included that generates a summary.**
 
 To get a summary report of some interesting sections of the .elf file, such as `.text` (iram), `.irom0.text`, `.data`, `.bss`, and `.rodata`. You need to add a few lines to the file `platform.local.txt` in the Arduino IDE hardware platform folder. To find this folder see 
-[Finding Platform Folder](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/Finding-Platform-Folder)
+[Finding Platform Folder](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Finding-Platform-Folder)
 
-Add these lines to [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/map/platform.local.txt):
+Add these lines to [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-ESP8266-misc/master/map/platform.local.txt):
 ```
 tools.elfsum.cmd=xtensa-lx106-elf-objdump
 tools.elfsum.path.linux={runtime.tools.xtensa-lx106-elf-gcc.path}/bin/
