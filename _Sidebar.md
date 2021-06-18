@@ -16,7 +16,7 @@
 
 * [Global Defines](Global-Defines)
 * [ELF-map](ELF-map)
-* [Old and outdated ESPurna Build Aids](ESPurna-Build-Aids)
+<!--* [Old and outdated ESPurna Build Aids](ESPurna-Build-Aids)-->
 </details>
 
 <details open>
