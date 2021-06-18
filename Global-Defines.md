@@ -1,5 +1,7 @@
 # Sketch Specific Build Properties
-**Something changed in either the Arduino IDE or Arduino ESP8266 core, build dependency's no longer work for the Global defines. You will need to restart the IDE for edits to take effect.**
+This method of Global Defines appears to be working again with Arduino IDE 1.8.13, Arduino ESP8266 Core v3, and GNU C++ compiler v10.
+
+~**Something changed in either the Arduino IDE or Arduino ESP8266 core, build dependency no longer works for the Global defines. You will need to restart the IDE for edits to take effect.**~
 
 # Note, This an advanced user topic
 Editorial Note: While I think the setup and use of this, is easy and straightforward.
@@ -88,7 +90,7 @@ your `include` directory. This will be the `include` directory, you
 create later, in your *Sketchbook* to hold `ide_globals.h`. There should be no
 ill effect from not initially creating the `include` directory.
 
-File contents for: [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globals_h/platform.local.txt)
+File contents for: [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-ESP8266-misc/master/globals_h/platform.local.txt)
 ```
 #
 #                    Attention!
@@ -176,18 +178,23 @@ recipe.hooks.prebuild.21.pattern.linux=bash -c "if [ ! -f {custom.flags_txt.buil
 To create global defines for your Sketch, you simply create a file by the name
 `globals.h` in your Sketch's directory and place your defines in it.
 
-Example file contents for: [`globals.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globals_h/include/globals.h)
+Example file contents for: [`globals.h`](https://raw.githubusercontent.com/mhightower83/Arduino-ESP8266-misc/master/globals_h/include/globals.h)
 ```
-#pragma once
+#ifndef GLOBALS_H
+#define GLOBALS_H
 /**
  * Defines, placed in this sketch's globals.h file, are unique to this sketch's
  * build. And will be used by all library and core modules for that build.
  * See link for more information:
- *   https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/global-defines
+ *   https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/global-defines
  */
+#if (__ASSEMBLER__ == 0)
+
+#endif
+
 #define USE_FLASH_FOR_STRINGS 1
 #define LIB_USE_FLASH_FOR_STRINGS 1
-
+#endif
 ```
 ## Sketch Specific - Compiler Flags
 To set compiler flags, specific to a Sketch, you create the file
@@ -197,7 +204,7 @@ This file will be added to the GCC/G++ command line using the
 `@file` option. Thus, whatever you would have used in a GCC/G++ *@file*
 option should work here.
 
-Example file contents for: [`compiler_flags.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/test/test_globals_h/compiler_flags.txt)
+Example file contents for: [`compiler_flags.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-ESP8266-misc/master/test/test_globals_h/compiler_flags.txt)
 ```
 -DCOMPILER_FLAGS_DOT_TXT="Exist"
 ```
@@ -217,7 +224,7 @@ located in the users home directory, at least on Linux. On Windows maybe in the 
 * Look for "Sketchbook location:"; it will appear as the first item in the Settings tab on the *Preferences* window.
 
 
-Example file contents for: [`ide_globals.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globals_h/include/ide_globals.h)
+Example file contents for: [`ide_globals.h`](https://raw.githubusercontent.com/mhightower83/Arduino-ESP8266-misc/master/globals_h/include/ide_globals.h)
 ```
 #ifndef IDE_GLOBALS_H
 #define IDE_GLOBALS_H
@@ -225,7 +232,7 @@ Example file contents for: [`ide_globals.h`](https://raw.githubusercontent.com/m
  * This file lives at ~YourUserId/Arduino/include/ide_global.h
  * Defines, placed here, are made available to all sketches and modules built.
  * See link for more information:
- *   https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/global-defines
+ *   https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/global-defines
  *
  */
 
