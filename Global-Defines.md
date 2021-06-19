@@ -90,7 +90,10 @@ your `include` directory. This will be the `include` directory, you
 create later, in your *Sketchbook* to hold `ide_globals.h`. There should be no
 ill effect from not initially creating the `include` directory.
 
-File contents for: [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-ESP8266-misc/master/globals_h/platform.local.txt)
+Link to a copy of [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-ESP8266-misc/master/globals_h/platform.local.txt)
+<details>
+  <summary>View file content</summary> 
+
 ```
 ##
 #                    Attention!
@@ -172,6 +175,7 @@ recipe.hooks.prebuild.20.pattern.windows=cmd /v:on /e:on /c "if not exist {custo
 recipe.hooks.prebuild.21.pattern.windows=cmd /v:on /e:on /c "if not exist {custom.flags_txt.build.pathname}.h (type NUL> {custom.flags_txt.build.pathname}.h )"
 
 ```
+</details>
 
 # Using features:
 
