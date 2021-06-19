@@ -48,13 +48,13 @@
   <summary>Project Research Notes</summary>
 
    * [433MHz Transmitter Receiver](433MHz-Transmitter-Receiver)
-   * [WiFi Packet Sniffer links](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/WiFi-Packet-Sniffers)
 </details>
 
 ## Other
 <details>
   <summary>ESP8266 Libraries</summary>
 
+   * [WiFi Packet Sniffer links](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/WiFi-Packet-Sniffers)
    * [MAX31855K Library - WIP](https://github.com/mhightower83/MAX31855K/wiki)
 </details>
 
