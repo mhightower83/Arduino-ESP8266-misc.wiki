@@ -48,6 +48,7 @@
   <summary>Project Research Notes</summary>
 
    * [433MHz Transmitter Receiver](433MHz-Transmitter-Receiver)
+   * WiFi Packet Sniffer [links](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/WiFi-Packet-Sniffers)
 </details>
 
 ## Other
