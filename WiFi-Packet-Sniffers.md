@@ -1,4 +1,6 @@
 # WiFi Packet Sniffers
+* [ESP8266 Technical Reference, 14.1. Sniffer Introduction](https://www.espressif.com/sites/default/files/documentation/esp8266-technical_reference_en.pdf#page=106)
+
 There are a few projects out there that use the ESP8266 and ESP32 for packet sniffing. These are the results of a quick search.
 * [ArduinoPcap](https://github.com/spacehuhn/ArduinoPcap), [Youtube](https://www.youtube.com/watch?v=3Ac6X6ZBQ0g) - Hint toward the ESP32 maybe having more complete packets. Interfaces to WireShark via serial.
 * [esp8266-simple-sniffer](https://github.com/n0w/esp8266-simple-sniffer), [Blog](https://carvesystems.com/news/writing-a-simple-esp8266-based-sniffer/)
