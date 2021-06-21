@@ -11,4 +11,6 @@ Options:
 1) `0x0B30` is 2864 bytes. We can assume the SYS stack will have enough memory, fit, with just 2K, and increase the CONT stack to 6K. This leaves ~800 bytes as a buffer zone. So really we are saying the SYS can have 2.8K; however, we think it is only using 2K of it.
 2) Instead of growing the CONT stack we add the 2K to the DRAM Heap. This requires umm_malloc changes to pre-register the `0x4000C000` through `0x4000E000` block as a pre-allocated block so it is left alone. It turns out adding this free 2K block fragment to the DRAM Heap can reduce overall fragmentation because of the core using umm_malloc with the `UMM_BEST_FIT` strategy which causes small allocation to drop into our new 2K block area.<sup>1</sup>
 
+When every you ask the question "If you can? ..." you should also ask the question "If you should?".
+
 <sup>1</sup>TODO: Another topic to develop is the use of pre-fragmenting the heap to reduce overall fragmentation and allow for a larger contiguous block. 
