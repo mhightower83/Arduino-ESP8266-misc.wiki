@@ -1,6 +1,6 @@
 # Extra 2K DRAM - Maybe
 ### Overview
-The space after `0x4000E000` and before `0x40010000` (8K block) is used for the System (SYS) and Continuation stack (CONT). Parts of this address space, closer to `0x4000E000`, are used to support some built-in ROM function calls. The stack is set to the higher address and grows downward (toward lower address values) toward memory used by those functions. The SDK, for reasons we are not privy to, has replaced some of these functions that it uses. 
+The space after `0x3FFFE000` and before `0x40000000` (8K block) is used for the System (SYS) and Continuation stack (CONT). Parts of this address space, closer to `0x3FFFE000`, are used to support some built-in ROM function calls. The stack is set to the higher address and grows downward (toward lower address values) toward memory used by those functions. The SDK, for reasons we are not privy to, has replaced some of these functions that it uses. 
 
 By not calling some of these ROM functions, this memory can be used for other purposes. Many releases ago, this was done with the _Extra 4K Heap_ option which required not using the flawed WPS feature. This allowed the SYS and CONT stack to fit in this address space. More recently the only, **_that we known of_**, remaining function that was using a block (0x3FFFEA80 up to 0x3FFFEB30) in this address space was `aes_unwrap`. This function was replaced at the time of the release of Arduino ESP8266 Core v3. 
 
