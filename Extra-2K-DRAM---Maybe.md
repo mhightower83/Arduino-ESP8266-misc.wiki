@@ -15,6 +15,11 @@ My past observations are that the SDK will do callbacks in a context where the S
 
 When every you ask the question "If you can? ..." you should also ask the question "If you should?".
 
+### Summary
+While I already use ESPAsyncTCP and matching AsynWebServer which uses a lot of SYS callbacks and I never saw problems with a 1.2K SYS stack, I don't feel comfortable limiting the SDK stack to 1.2K. Well yes, it really is closer to 2K. If anyone tries this you really should implement a salted guard band.<sup>1</sup> Or maybe a memory block exception to detect writing into the memory guard band.<sup>3</sup>
+
 <sup>1</sup> Buffer zone should be salted and monitored.
 
 <sup>2</sup>TODO: Another topic to develop (need to write example) is the use of pre-fragmenting the heap to reduce overall fragmentation and allow for a larger contiguous block. 
+
+<sup>3</sup>TODO: Finalize Memory block breakpoint Mini-Library.
