@@ -2,7 +2,9 @@
 * [ESP8266 Technical Reference, 14.1. Sniffer Introduction](https://www.espressif.com/sites/default/files/documentation/esp8266-technical_reference_en.pdf#page=106)
 
 There are a few projects out there that use the ESP8266 and ESP32 for packet sniffing. These are the results of a quick search.
-* [FriendDetector](https://github.com/skickar/FriendDetector), [Blog - Detect When a Device Is Nearby with the ESP8266 Friend Detector](https://null-byte.wonderhowto.com/how-to/detect-when-device-is-nearby-with-esp8266-friend-detector-0188642/)
+* [ESPProLib](https://github.com/RicardoOliveira/ESPProLib) - ESP8266 Promiscuous Library by Ricardo Oliveira
+   * [FriendDetector by Ricardo Oliveira](https://github.com/RicardoOliveira/FriendDetector)
+   * [FriendDetector](https://github.com/skickar/FriendDetector), [Blog - Detect When a Device Is Nearby with the ESP8266 Friend Detector](https://null-byte.wonderhowto.com/how-to/detect-when-device-is-nearby-with-esp8266-friend-detector-0188642/)
    * [ESP-Bug](https://github.com/AlexLynd/ESP-Bug) appear to build on FriendDetector switches on/off of Sniffer mode so it can POST to PHP server.
 * [ESP8266 Sniffer, Update to Ray Burnette's Sniffer](https://www.hackster.io/kosme/esp8266-sniffer-9e4770)
 * [ArduinoPcap](https://github.com/spacehuhn/ArduinoPcap), [Youtube](https://www.youtube.com/watch?v=3Ac6X6ZBQ0g) - Hint toward the ESP32 maybe having more complete packets. Interfaces to WireShark via serial.
