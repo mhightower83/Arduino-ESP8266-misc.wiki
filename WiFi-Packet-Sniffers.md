@@ -11,3 +11,4 @@ There are a few projects out there that use the ESP8266 and ESP32 for packet sni
 * [esp8266-simple-sniffer](https://github.com/n0w/esp8266-simple-sniffer), [Blog](https://carvesystems.com/news/writing-a-simple-esp8266-based-sniffer/)
 * [016_wifi_sniffer](https://github.com/lpodkalicki/blog/tree/master/esp8266/016_wifi_sniffer), [Blog](https://blog.podkalicki.com/esp8266-wifi-sniffer/)
 * [esp8266-sniffer](https://github.com/kalanda/esp8266-sniffer)
+* [ESP32 WiFi Sniffer](https://metalfacesec.github.io/security/2020/01/09/esp32-wifi-sniffer-part-1.html)
