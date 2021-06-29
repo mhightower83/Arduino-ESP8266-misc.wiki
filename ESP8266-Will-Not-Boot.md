@@ -1,7 +1,6 @@
 # ESP8266 Will Not Boot
 This appears to be a common problem when connecting ready-to-go SPI modules to the ESP8266. Many SPI modules, at least with the 3 out of the 4 MAX31855K peripheral boards I looked at, have a 10K&Omega; pull-up resistor on SPI Chip-Select. For most Arduino boards this may be fine; however, on the ESP8266 when using HSPI, pin GPIO15 is the Hardware SS (Subordinate Select). When Chip-Select from these peripheral boards is connected to GPIO15, the ESP8266, in most cases, will not boot.
-The GPIO15 pin serves a special purpose at boot time. To boot off the flash (vs. booting into program mode).
-GPIO15 **must be held low** or the device may come up in program mode. Most ESP8266 Development boards have a ~10K pull-down resistor on this pin. Combining the pull-down resistor with a pull-up resistor will results in an undefined logic level at boot time.
+The GPIO15 pin serves a special purpose at boot time. To boot off the flash, GPIO15 **must be held low** or the device may start-up in an alternate boot mode. Most ESP8266 Development boards have a ~10K pull-down resistor on this pin. Combining the pull-down resistor with a pull-up resistor will results in an undefined logic level at boot time.
 
 Some possible corrections:
 * Select a different GPIO pin for SS and do a Soft Chip-Select
