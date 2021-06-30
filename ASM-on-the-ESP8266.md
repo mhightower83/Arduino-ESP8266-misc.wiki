@@ -100,6 +100,8 @@ asm(
 ## Extended ASM Notes
 I find Extended ASM to be tricky. You read the docs you think you understand what they are saying. You try it, only to find out you know nothing about what you are doing. :(
 
+I have found with the newer GNU v10 compiler this has only gotten worse. You really need to unassemble functions with Extended ASM to be sure the compiler did not corrupt the result. Make sure it doesn't trash registers that are needed later. 
+
 The compiler only knows what you tell it about your inline assembly. What it knows is conveyed after the `:` markers.
 * Tell it about the registers you use.
   * eg. `ASM VOLATILE ("movi a2, 0\n\tmovi a3, 0\n\t" ::: "a2", "a3");`
