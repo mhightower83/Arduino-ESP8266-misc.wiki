@@ -103,8 +103,8 @@ I find Extended ASM to be tricky. You read the docs you think you understand wha
 The compiler only knows what you tell it about your inline assembly. What it knows is conveyed after the `:` markers.
 * Tell it about the registers you use.
   * eg. `ASM VOLATILE ("movi a2, 0\n\tmovi a3, 0\n\t" ::: "a2", "a3");`
-    * This is an arbitrary example, I think in general, it is best to avoid the use of the clobber register list.
   * The example below has no _clobber list_ and lets the compiler pick the scratch register
+    * CAUTION, if you make calls from your ASM the registers the compiler has chosen will most likely be overwritten by the function called. If so, don't use this technique.
     * Define a temporary variable and assign it as an output.
     * If you also have input variables, depending on when you use the temporary you may need to add the `&` qualifier exp. `"=&r"(tmp)` This indicates that input registers are not available for reuse when this output register is used.
 ```cpp
