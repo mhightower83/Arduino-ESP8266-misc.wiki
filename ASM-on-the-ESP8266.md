@@ -10,7 +10,7 @@ On entry, the called function will often save `a0` on the stack. A really short 
 By convention on the ESP8266 `a1` is used as a stack pointer. Some Xtensa processors are configured with a register spill feature that automatically saves the registers on the stack. For those configurations, register `a1` has a strong hardware connection with stack handling. Many times a small function will at a minimum create a 16-byte stack frame (not always). The stack grows from a high to a low address. So you often see a small function start with `ADDI.N a1, -16`.
 
 ## Basic ASM Example
-An example ASM function template to show how to start and end an Basic ASM function. 
+An example ASM function template to show how to start and end a Basic ASM function. 
 
 <details>
 <summary>click to expand/colapse example</summary>
@@ -31,8 +31,8 @@ asm(
     "addi         a1,     a1,     -16\n\t"        // Create Stack Frame
     // Registers a0, a2 through a11 may be clobbered by a call to another function.
     // Callee must restore a1 at return.
-    "s32l         a0,     a1,     0\n\t"
-    "s32l         a12,    a1,     8\n\t"
+    "s32i         a0,     a1,     0\n\t"
+    "s32i         a12,    a1,     8\n\t"
     
     // Add your logic here
     ...
@@ -42,7 +42,7 @@ asm(
     ...
 
     // Restore and exit with result in a2
-    "l32l         a12,    a1,     8\n\t"
+    "l32i         a12,    a1,     8\n\t"
     "l32i         a0,     a1,     0\n\t
     "addi         a1,     a1,     16\n\t"
     "ret\n\t"
