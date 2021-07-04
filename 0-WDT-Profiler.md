@@ -19,23 +19,22 @@ Additional exclusions will need to be added when using functions that have criti
 
 Various efforts are under development for specifying build options for a sketch. For now to use your `build_opt.txt` file, create a `platform.local.txt` file with these lines:
 ```
-custom.flags_txt.name=build_opt.txt
-custom.source.path.linux={build.source.path}/
-custom.flags_txt.source.pathname={custom.source.path}{custom.flags_txt.name}
-custom.flags_txt.build.pathname={custom.build.path}{custom.flags_txt.name}
-compiler.c.extra_flags=-include "{custom.flags_txt.build.pathname}.h" @{custom.flags_txt.build.pathname}
+    custom.flags_txt.source.pathname={build.source.path}/build_opt.txt
+    custom.flags_txt.build.pathname={build.path}/build_opt.txt
+    compiler.c.extra_flags=-include "{custom.flags_txt.build.pathname}.h" @{custom.flags_txt.build.pathname}
 
-recipe.hooks.prebuild.11.pattern=mkdir -p "{custom.build.path}"
-recipe.hooks.prebuild.14.pattern=bash -c "if [   -f {custom.flags_txt.source.pathname}  ]; then if [ {custom.flags_txt.source.pathname} -nt {custom.flags_txt.build.pathname} ]; then cp -u {custom.flags_txt.source.pathname} {custom.flags_txt.build.pathname}; touch {custom.flags_txt.build.pathname}.h; fi; fi;"
-recipe.hooks.prebuild.17.pattern=bash -c "if [ ! -f {custom.flags_txt.source.pathname}  ]; then if [ -s {custom.flags_txt.build.pathname} ]; then rm {custom.flags_txt.build.pathname}; touch {custom.flags_txt.build.pathname} {custom.flags_txt.build.pathname}.h; fi; fi;"
-recipe.hooks.prebuild.20.pattern=bash -c "if [ ! -f {custom.flags_txt.build.pathname}   ]; then touch -t 170001010000 {custom.flags_txt.build.pathname}; fi;"
-recipe.hooks.prebuild.21.pattern=bash -c "if [ ! -f {custom.flags_txt.build.pathname}.h ]; then touch -t 170001010000 {custom.flags_txt.build.pathname}.h; fi;"
+    recipe.hooks.prebuild.1.pattern=mkdir -p "{build.path}/custom"
+    recipe.hooks.prebuild.2.pattern=bash -c "if [   -f {custom.flags_txt.source.pathname}  ]; then if [ {custom.flags_txt.source.pathname} -nt {custom.flags_txt.build.pathname} ]; then cp -u {custom.flags_txt.source.pathname} {custom.flags_txt.build.pathname}; touch {custom.flags_txt.build.pathname}.h; fi; fi;"
+    recipe.hooks.prebuild.3.pattern=bash -c "if [ ! -f {custom.flags_txt.source.pathname}  ]; then if [ -s {custom.flags_txt.build.pathname} ]; then rm {custom.flags_txt.build.pathname}; touch {custom.flags_txt.build.pathname} {custom.flags_txt.build.pathname}.h; fi; fi;"
+    recipe.hooks.prebuild.4.pattern=bash -c "if [ ! -f {custom.flags_txt.build.pathname}   ]; then touch -t 170001010000 {custom.flags_txt.build.pathname}; fi;"
+    recipe.hooks.prebuild.5.pattern=bash -c "if [ ! -f {custom.flags_txt.build.pathname}.h ]; then touch -t 170001010000 {custom.flags_txt.build.pathname}.h; fi;"
 ```
 ### Dig A Little Deeper
-The challenge with this approach is the overhead and tuning the excludes, to reduce overhead.
+The challenge with this approach is the overhead and tuning the excludes, to reduce overhead without losing too many of the activity tacking calls. 
 
 Reporting, we have two times that we can report a WDT reset error occurred. 
 1) Hardware WDT - this must be enabled from the Arduino IDE Tools->Debug Level and results are printed from `hwdt_pre_sdk_init` being called. This call is made early during the startup process before any substantial initialization occurs that would overwrite interesting information.
 2) Soft WDT - this occurs during postmortem report when `custom_crash_callback` is called`. If you already have a `custom_crash_callback` you will need to disable it for this debugging session.
 
 Both of these functions are predefined as _weak_ so that replacements can be supplied.
+
