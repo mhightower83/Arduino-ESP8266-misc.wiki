@@ -8,10 +8,12 @@ This solution uses the GCC Profiler "instrument-functions" option to capture the
 The overhead is very high with this option. At the core of tracking a function being executed are the functions
 `__cyg_profile_func_enter` and `__cyg_profile_func_exit`. Every function entry and exit is instrumented by the compiler with a call to the respective tracking function. This increases code size and execution time. To reduce overhead there are three ways to specify the code to exclude from the instrumentation: build options `-finstrument-functions-exclude-function-list=...` and `-finstrument-functions-exclude-file-list=...`; and function attribute `__attribute__((no_instrument_function))`
 
+Both `-finstrument-functions-exclude-function-list=...` and `-finstrument-functions-exclude-file-list=...` exclude when an item in the list matches as a substring in the actual symbol name or file name, respectively.
+
 Example contents for `build_opt.txt`. To set build options to use the profiler.
 ```
-finstrument-functions
--finstrument-functions-exclude-function-list=app_entry,app_entry_custom,app_entry_redefinable,get_noextra4k_g_pcont,stack_thunk_get_refcnt,stack_thunk_get_stack_top,stack_thunk_get_stack_bot,ets_intr_unlock,ets_intr_lock,ets_post
+-finstrument-functions
+-finstrument-functions-exclude-function-list=app_entry,get_noextra4k_g_pcont,stack_thunk_get_,ets_intr_,ets_post
 -finstrument-functions-exclude-file-list=umm_malloc,hwdt_app_entry,core_esp8266_postmortem
 ```
 
