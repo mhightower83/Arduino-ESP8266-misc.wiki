@@ -1,5 +1,6 @@
 # WIP - Staging Document for PR
 # WDT and GCC Profiler
+### An Overview
 The problem that exists with both Hardware WDT and Soft WDT resets, there is no indication of where the processor is stuck.
 
 This solution uses the GCC Profiler "instrument-functions" option to capture the most recent functions called. Specifically, it stores separately the last caller, callee, and Stack Pointer at each function entry and exit. GCC documentation for the "-finstrument-functions" option can be found at https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html.
@@ -22,3 +23,5 @@ compiler.c.extra_flags=@{build.path}/sketch/build_opt.h
 recipe.hooks.prebuild.1.pattern=mkdir -p "{build.path}/sketch"
 recipe.hooks.prebuild.2.pattern=bash -c "if [ ! -f {build.source.path}/build_opt.h ]; then touch {build.path}/sketch/build_opt.h; fi;"
 ```
+### A Little Deeper
+The challenge with this approach is the overhead and tunning the excludes, to reduce overhead.
