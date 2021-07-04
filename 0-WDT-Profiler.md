@@ -40,7 +40,7 @@ Reporting, we have two times that we can report a WDT reset error occurred.
 
 Both of these functions are predefined as _weak_ so that replacements can be supplied.
 
-To debug, add this file, `WDTProfiler.ino`, to your existing sketch directory.
+Additional code to add to a sketch for debugging a WDT reset. Add this text as file `WDTProfiler.ino`, to your existing sketch directory.
 ```cpp
 #include <Arduino.h>
 #include <hwdt_app_entry.h>
