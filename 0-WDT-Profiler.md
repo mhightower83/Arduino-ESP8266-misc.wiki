@@ -25,11 +25,11 @@ compiler.c.extra_flags=@{build.path}/sketch/build_opt.h
 recipe.hooks.prebuild.1.pattern=mkdir -p "{build.path}/sketch"
 recipe.hooks.prebuild.2.pattern=bash -c "if [ ! -f {build.source.path}/build_opt.h ]; then touch {build.path}/sketch/build_opt.h; fi;"
 ```
-### A Little Deeper
-The challenge with this approach is the overhead and tunning the excludes, to reduce overhead.
+### Dig A Little Deeper
+The challenge with this approach is the overhead and tuning the excludes, to reduce overhead.
 
 Reporting, we have two times that we can report a WDT reset error occurred. 
 1) Hardware WDT - this must be enabled via Tools->Debug level and results are printed from `hwdt_pre_sdk_init` being called. 
 2) Soft WDT - this occurs during postmortem report when `custom_crash_callback` is called`.
 
-Both of these function are predefined as weak so that replacements can be supplied.
+Both of these functions are predefined as _weak_ so that replacements can be supplied.
