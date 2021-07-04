@@ -187,3 +187,4 @@ extern "C" {
   }
 };
 ```
+After a WDT reset two or more lines starting with "epc1=0x40..." will appear. The Exception Decoder will only process the first one in the list. The exception decoder will show the results as the 1st line of the decode with "PC: 0x...". If the result is not meaningful, you can get the decoder to go to the next line by deleting the "e" in "epc1=0x40..." and press return. The decode results will update. Repeat the process as needed.
