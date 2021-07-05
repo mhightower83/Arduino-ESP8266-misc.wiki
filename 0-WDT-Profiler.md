@@ -31,12 +31,12 @@ recipe.hooks.prebuild.3.pattern=bash -c "if [ ! -f {custom.flags_txt.source.path
 recipe.hooks.prebuild.4.pattern=bash -c "if [ ! -f {custom.flags_txt.build.pathname}   ]; then touch -t 170001010000 {custom.flags_txt.build.pathname}; fi;"
 recipe.hooks.prebuild.5.pattern=bash -c "if [ ! -f {custom.flags_txt.build.pathname}.h ]; then touch -t 170001010000 {custom.flags_txt.build.pathname}.h; fi;"
 ```
-### Dig A Little Deeper
+### Digging A Little Deeper
 The challenge with this approach is the overhead and tuning the excludes, to reduce overhead without losing too many of the activity tracking calls. 
 
 Reporting, we have two times that we can report a WDT reset error occurred. 
-1) Hardware WDT - this must be enabled from the Arduino IDE Tools->Debug Level and results are printed from `hwdt_pre_sdk_init` being called. This call is made early during the startup process before any substantial initialization occurs that would overwrite interesting information.
-2) Soft WDT - this occurs during postmortem report when `custom_crash_callback` is called`. If you already have a `custom_crash_callback` you will need to disable it for this debugging session.
+1) Hardware WDT - this must be enabled from the Arduino IDE Tools->Debug Level and newly added tracking results are printed by function `hwdt_pre_sdk_init`. This call is made early during the startup process before any substantial initialization occurs that would overwrite interesting information.
+2) Soft WDT - this occurs during postmortem report when `custom_crash_callback` is called. If you already have a `custom_crash_callback` you will need to disable it for this debugging session.
 
 Both of these functions are predefined as _weak_ allowing for replacements.
 
