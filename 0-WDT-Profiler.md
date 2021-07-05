@@ -3,7 +3,7 @@
 ## An Overview
 A problem with both Hardware WDT and Soft WDT resets, there is no indication of where the processor is stuck.
 
-This solution uses the GCC _Program Instrumentation Option_ "instrument-functions" to capture the most recent functions called. It stores the last caller, callee, and Stack Pointer at each function entry and exit. See https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html for GCC documentation on the "-finstrument-functions" options.
+This solution uses the GCC _Program Instrumentation Option_ "instrument-functions" to capture the most recent functions called. It stores the last caller, callee, and Stack Pointer at each function entry and exit. For additional details and options see [GCC Program Instrumentation Options](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html).
 
 ## Implementation
 The overhead is very high with this option. The functions `__cyg_profile_func_enter` and `__cyg_profile_func_exit` are used to track execution. Every function entry and exit is instrumented by the compiler with a call to the respective tracking function. This increases code size and execution time. To reduce overhead, there are three ways to specify the code to exclude from the instrumentation: build options `-finstrument-functions-exclude-function-list=...` and `-finstrument-functions-exclude-file-list=...`; and function attribute `__attribute__((no_instrument_function))` For an idea of sketch code size increase, a sketch with a code size of 520973 bytes, grew to 803566 bytes when recompiled with the instrument-functions options shown below.
