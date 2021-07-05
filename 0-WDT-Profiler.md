@@ -19,7 +19,7 @@ Example contents for `build_opt.txt`. To set build options to use the profiler.
 
 Additional exclusions will need to be added when using functions that have critical code timing loops like I<sup>2</sup>C or high-priority interrupt routines, etc.
 
-Various efforts are under development for specifying build options for a sketch. For now to use your `build_opt.txt` file, create a `platform.local.txt` file with these lines:
+Various efforts are under development for specifying build options for a sketch that are more flexible than this; for now (if you are running Linux) to use your `build_opt.txt` file, create a `platform.local.txt` file with these lines:
 ```
 custom.flags_txt.source.pathname={build.source.path}/build_opt.txt
 custom.flags_txt.build.pathname={build.path}/build_opt.txt
