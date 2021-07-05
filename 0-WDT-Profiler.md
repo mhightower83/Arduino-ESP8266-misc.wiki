@@ -1,10 +1,11 @@
 # WIP - Staging Document for PR
 # WDT and GCC Program Instrumentation Options
-### An Overview
+## An Overview
 A problem with both Hardware WDT and Soft WDT resets, there is no indication of where the processor is stuck.
 
 This solution uses the GCC _Program Instrumentation Option_ "instrument-functions" to capture the most recent functions called. It stores the last caller, callee, and Stack Pointer at each function entry and exit. See https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html for GCC documentation on the "-finstrument-functions" options.
 
+## Implementation
 The overhead is very high with this option. The functions `__cyg_profile_func_enter` and `__cyg_profile_func_exit` are used to track execution. Every function entry and exit is instrumented by the compiler with a call to the respective tracking function. This increases code size and execution time. To reduce overhead, there are three ways to specify the code to exclude from the instrumentation: build options `-finstrument-functions-exclude-function-list=...` and `-finstrument-functions-exclude-file-list=...`; and function attribute `__attribute__((no_instrument_function))` For an idea of sketch code size increase, a sketch with a code size of 520973 bytes, grew to 803566 bytes when recompiled with the instrument-functions options shown below.
 
 Both `-finstrument-functions-exclude-function-list=...` and `-finstrument-functions-exclude-file-list=...` exclude when an item in the list matches as a substring in the actual symbol name or file name, respectively. This feature implementation can easily capture and exclude more functions than you intended. Use and modify with caution.
@@ -31,7 +32,7 @@ recipe.hooks.prebuild.3.pattern=bash -c "if [ ! -f {custom.flags_txt.source.path
 recipe.hooks.prebuild.4.pattern=bash -c "if [ ! -f {custom.flags_txt.build.pathname}   ]; then touch -t 170001010000 {custom.flags_txt.build.pathname}; fi;"
 recipe.hooks.prebuild.5.pattern=bash -c "if [ ! -f {custom.flags_txt.build.pathname}.h ]; then touch -t 170001010000 {custom.flags_txt.build.pathname}.h; fi;"
 ```
-### Digging A Little Deeper
+## Digging A Little Deeper
 The challenge with this approach is the overhead and tuning the excludes, to reduce overhead without losing too many of the activity tracking calls. 
 
 Reporting, we have two times that we can report a WDT reset error occurred. 
@@ -40,7 +41,7 @@ Reporting, we have two times that we can report a WDT reset error occurred.
 
 Both of these functions are predefined as _weak_ allowing for replacements.
 
-Additional code to add to a sketch for debugging a WDT reset. Add this text as file `WDTProfiler.ino` to your existing sketch directory.
+Additional code for dropping into a sketch folder to debug a WDT reset. Add this text as file `WDTProfiler.ino`.
 ```cpp
 #include <Arduino.h>
 #include <hwdt_app_entry.h>
