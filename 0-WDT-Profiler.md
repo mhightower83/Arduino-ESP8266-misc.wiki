@@ -1,16 +1,15 @@
 # WIP - Staging Document for PR
 # WDT and GCC Profiler
 ### An Overview
-The problem that exists with both Hardware WDT and Soft WDT resets, there is no indication of where the processor is stuck.
+A problem with both Hardware WDT and Soft WDT resets, there is no indication of where the processor is stuck.
 
-This solution uses the GCC Profiler "instrument-functions" option to capture the most recent functions called. Specifically, it stores separately the last caller, callee, and Stack Pointer at each function entry and exit. GCC documentation for the "-finstrument-functions" option can be found at https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html.
+This solution uses the GCC Profiler "instrument-functions" option to capture the most recent functions called. It stores the last caller, callee, and Stack Pointer at each function entry and exit. See https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html for GCC documentation on the "-finstrument-functions" options.
 
-The overhead is very high with this option. At the core of tracking a function being executed are the functions
-`__cyg_profile_func_enter` and `__cyg_profile_func_exit`. Every function entry and exit is instrumented by the compiler with a call to the respective tracking function. This increases code size and execution time. To reduce overhead there are three ways to specify the code to exclude from the instrumentation: build options `-finstrument-functions-exclude-function-list=...` and `-finstrument-functions-exclude-file-list=...`; and function attribute `__attribute__((no_instrument_function))` For an idea of size increase a sketch with a code size of 520973 bytes, grew to 803566 bytes when recompiled with the instrument-functions option.
+The overhead is very high with this option. The functions `__cyg_profile_func_enter` and `__cyg_profile_func_exit` are used to track execution. Every function entry and exit is instrumented by the compiler with a call to the respective tracking function. This increases code size and execution time. To reduce overhead, there are three ways to specify the code to exclude from the instrumentation: build options `-finstrument-functions-exclude-function-list=...` and `-finstrument-functions-exclude-file-list=...`; and function attribute `__attribute__((no_instrument_function))` For an idea of sketch code size increase, a sketch with a code size of 520973 bytes, grew to 803566 bytes when recompiled with the instrument-functions options shown below.
 
-Both `-finstrument-functions-exclude-function-list=...` and `-finstrument-functions-exclude-file-list=...` exclude when an item in the list matches as a substring in the actual symbol name or file name, respectively.
+Both `-finstrument-functions-exclude-function-list=...` and `-finstrument-functions-exclude-file-list=...` exclude when an item in the list matches as a substring in the actual symbol name or file name, respectively. This feature implementation can easily capture and exclude more functions than you intended. Use with caution.
 
-Example contents for `build_opt.txt`. To set build options to use the profiler.
+Minimum suggested contents for file, `build_opt.txt`, (build options) to use the GCC profiler for tracking the last function called.
 ```
 -finstrument-functions
 -finstrument-functions-exclude-function-list=app_entry,get_noextra4k_g_pcont,stack_thunk_get_,ets_intr_,ets_post
@@ -19,7 +18,7 @@ Example contents for `build_opt.txt`. To set build options to use the profiler.
 
 Additional exclusions will need to be added when using functions that have critical code timing loops like I<sup>2</sup>C or high-priority interrupt routines, etc.
 
-Various efforts are under development for specifying build options for a sketch that are more flexible than this; for now (if you are running Linux) to use your `build_opt.txt` file, create a `platform.local.txt` file with these lines:
+Various efforts are already under development for specifying build options for a sketch that are more flexible than this; for now (if you are running Linux) to use your `build_opt.txt` file, create a `platform.local.txt` file with these lines:
 ```
 custom.flags_txt.source.pathname={build.source.path}/build_opt.txt
 custom.flags_txt.build.pathname={build.path}/build_opt.txt
@@ -39,9 +38,9 @@ Reporting, we have two times that we can report a WDT reset error occurred.
 1) Hardware WDT - this must be enabled from the Arduino IDE Tools->Debug Level and results are printed from `hwdt_pre_sdk_init` being called. This call is made early during the startup process before any substantial initialization occurs that would overwrite interesting information.
 2) Soft WDT - this occurs during postmortem report when `custom_crash_callback` is called`. If you already have a `custom_crash_callback` you will need to disable it for this debugging session.
 
-Both of these functions are predefined as _weak_ so that replacements can be supplied.
+Both of these functions are predefined as _weak_ allowing for replacements.
 
-Additional code to add to a sketch for debugging a WDT reset. Add this text as file `WDTProfiler.ino`, to your existing sketch directory.
+Additional code to add to a sketch for debugging a WDT reset. Add this text as file `WDTProfiler.ino` to your existing sketch directory.
 ```cpp
 #include <Arduino.h>
 #include <hwdt_app_entry.h>
@@ -75,7 +74,7 @@ extern "C" {
   /*
    * Printing from hwdt_pre_sdk_init() requires special considerations. Normal
    * "C" runtime initialization has not run at the time it is called. For
-   * printing from this context we use umm_info_safe_printf_P. It is capable of
+   * printing from this context, we use umm_info_safe_printf_P. It is capable of
    * handling this situation and is a function included in umm_malloc.
    */
   int umm_info_safe_printf_P(const char *fmt, ...);
@@ -188,4 +187,4 @@ extern "C" {
   }
 };
 ```
-After a WDT reset two or more lines starting with "epc1=0x40..." will appear. The Exception Decoder will only process the first one in the list. The exception decoder will show the results as the 1st line of the decode with "PC: 0x...". If the result is not meaningful, you can get the decoder to go to the next line by deleting the "e" in "epc1=0x40..." and press return. The decode results will update. Repeat the process as needed.
+After a WDT reset, two or more lines starting with "epc1=0x40..." will appear after the stack dump. When you copy-paste this block into the Exception Decoder, it will only process the first one in the list. The Exception Decoder result of the first "epc1=0x40..." will show as the 1st line of the decode starting with "PC: 0x...". If the results are not meaningful, you can get the decoder to use the next line by deleting the first "epc1=0x40..." line and press return. The decode results will update. Repeat the process as needed.
