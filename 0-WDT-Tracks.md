@@ -42,7 +42,7 @@ Reporting, we have two times that we can report a WDT reset error occurred.
 
 Both of these functions are predefined as _weak_ allowing for replacements.
 
-Additional code for dropping into a sketch folder to debug a WDT reset. Add this text as file `WDTProfiler.ino`.
+Additional code for dropping into a sketch folder to debug a WDT reset. Add this text as file `WDTracks.ino`.
 ```cpp
 #include <Arduino.h>
 #include <hwdt_app_entry.h>
@@ -50,7 +50,7 @@ Additional code for dropping into a sketch folder to debug a WDT reset. Add this
 
 extern "C" {
 
-  struct WDTProfilerLastAct {
+  struct WDTracksLastCall {
     struct {
       void *this_fn;
       void *call_site;
@@ -65,11 +65,11 @@ extern "C" {
 
     bool in;
   };
-  struct WDTProfilerLastAct wdt_last;
+  struct WDTracksLastCall wdt_last;
 
   IRAM_ATTR void __cyg_profile_func_enter(void *this_fn, void *call_site) __attribute__((no_instrument_function));
   IRAM_ATTR void __cyg_profile_func_exit(void *this_fn, void *call_site) __attribute__((no_instrument_function));
-  void print_profile(void) __attribute__((no_instrument_function));
+  void print_wdtracks(void) __attribute__((no_instrument_function));
 
   void custom_crash_callback(struct rst_info * rst_info, uint32_t stack, uint32_t stack_end) __attribute__((no_instrument_function));
 
@@ -95,7 +95,7 @@ extern "C" {
         has not been started. The "C" runtime code that will zero the structure
         does not run until later when the SDK calls user_init().
       */
-      print_profile();
+      print_wdtracks();
     }
   }
 #endif
@@ -106,7 +106,7 @@ extern "C" {
     (void)stack;
     (void)stack_end;
     if (REASON_SOFT_WDT_RST == rst_info->reason) {
-      print_profile();
+      print_wdtracks();
     }
   }
 
@@ -121,7 +121,7 @@ extern "C" {
     asm volatile (
         "s32i a1, %[wdt_last], %[enter_sp]\n\t"
         : // No output constraints
-        : [wdt_last]"a"(&wdt_last), [enter_sp]"I"(offsetof(struct WDTProfilerLastAct, enter.sp))
+        : [wdt_last]"a"(&wdt_last), [enter_sp]"I"(offsetof(struct WDTracksLastCall, enter.sp))
         :);
     wdt_last.in = true;
   }
@@ -138,12 +138,12 @@ extern "C" {
     asm volatile (
         "s32i a1, %[wdt_last], %[exit_sp]\n\t"
         : // No output constraints
-        : [wdt_last]"a"(&wdt_last), [exit_sp]"I"(offsetof(struct WDTProfilerLastAct, exit.sp))
+        : [wdt_last]"a"(&wdt_last), [exit_sp]"I"(offsetof(struct WDTracksLastCall, exit.sp))
         :);
     wdt_last.in = false;
   }
 
-  void print_profile(void)
+  void print_wdtracks(void)
   {
       if (NULL == wdt_last.enter.this_fn)  {
         // Compiler flags -finstrument-functions, etc. are most likely missing.
