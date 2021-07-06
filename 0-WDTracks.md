@@ -1,5 +1,5 @@
 # WIP - Staging Document for PR
-# WDT and GCC Program Instrumentation Options
+# Watch Dog Tracks
 ## An Overview
 A problem with both Hardware WDT and Soft WDT resets, there is no indication of where the processor is stuck.
 
