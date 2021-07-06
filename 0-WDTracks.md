@@ -20,7 +20,8 @@ Minimum suggested contents for file, `build_opt.txt`, (build options) to use the
 
 Additional exclusions will need to be added when using functions that have critical code timing loops like I<sup>2</sup>C or high-priority interrupt routines, etc.
 
-Various efforts are already under development for specifying build options for a sketch that are more flexible than this; for now (if you are running Linux) to use your `build_opt.txt` file, create a `platform.local.txt` file with these lines:
+Various efforts are already under development for specifying build options for a sketch in an IDE and OS flexible manner. Until those are available, this temporary method which is limited to Arduino IDE and Linux OS is available for using your `build_opt.txt` file.
+Create a `platform.local.txt` file with these lines:
 ```
 custom.flags_txt.source.pathname={build.source.path}/build_opt.txt
 custom.flags_txt.build.pathname={build.path}/build_opt.txt
