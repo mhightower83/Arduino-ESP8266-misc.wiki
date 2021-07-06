@@ -58,6 +58,9 @@ recipe.hooks.prebuild.5.pattern=bash -c "if [ ! -f {custom.flags_txt.build.pathn
 ### `WDTracks.cpp`
 Copy `WDTracks.cpp` from this example to your sketch folder.
 
+<details>
+  <summary>WDTracks.cpp contents</summary>
+
 ```cpp
 #include <Arduino.h>
 #include <hwdt_app_entry.h>
@@ -204,3 +207,4 @@ extern "C" {
   }
 };
 ```
+</details>
