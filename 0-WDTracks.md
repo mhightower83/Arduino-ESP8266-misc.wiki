@@ -78,7 +78,7 @@ extern "C" {
 
     bool in;
   };
-  struct WDTracksLastCall wdt_last;
+  struct WDTracksLastCall wd_tracks;
 
   IRAM_ATTR void __cyg_profile_func_enter(void *this_fn, void *call_site) __attribute__((no_instrument_function));
   IRAM_ATTR void __cyg_profile_func_exit(void *this_fn, void *call_site) __attribute__((no_instrument_function));
@@ -103,7 +103,7 @@ extern "C" {
   void hwdt_pre_sdk_init(void) {
     if (REASON_WDT_RST == hwdt_info.reset_reason) {
       /*
-        Note, we rely on the previous values of the wdt_last structure, still
+        Note, we rely on the previous values of the wd_tracks structure, still
         being set from before the crash. At the time we are called here, the SDK
         has not been started. The "C" runtime code that will zero the structure
         does not run until later when the SDK calls user_init().
@@ -129,14 +129,14 @@ extern "C" {
   */
   void __cyg_profile_func_enter(void *this_fn, void *call_site)
   {
-    wdt_last.enter.this_fn = this_fn;       // The address of the function called
-    wdt_last.enter.call_site = call_site;   // The saved return address "a0" of the callee
+    wd_tracks.enter.this_fn = this_fn;       // The address of the function called
+    wd_tracks.enter.call_site = call_site;   // The saved return address "a0" of the callee
     asm volatile (
-        "s32i a1, %[wdt_last], %[enter_sp]\n\t"
+        "s32i a1, %[wd_tracks], %[enter_sp]\n\t"
         : // No output constraints
-        : [wdt_last]"a"(&wdt_last), [enter_sp]"I"(offsetof(struct WDTracksLastCall, enter.sp))
+        : [wd_tracks]"a"(&wd_tracks), [enter_sp]"I"(offsetof(struct WDTracksLastCall, enter.sp))
         :);
-    wdt_last.in = true;
+    wd_tracks.in = true;
   }
 
 
@@ -146,58 +146,58 @@ extern "C" {
   */
   void __cyg_profile_func_exit(void *this_fn, void *call_site)
   {
-    wdt_last.exit.this_fn = this_fn;      // The address of the function called
-    wdt_last.exit.call_site = call_site;  // The saved return address "a0" of the callee
+    wd_tracks.exit.this_fn = this_fn;      // The address of the function called
+    wd_tracks.exit.call_site = call_site;  // The saved return address "a0" of the callee
     asm volatile (
-        "s32i a1, %[wdt_last], %[exit_sp]\n\t"
+        "s32i a1, %[wd_tracks], %[exit_sp]\n\t"
         : // No output constraints
-        : [wdt_last]"a"(&wdt_last), [exit_sp]"I"(offsetof(struct WDTracksLastCall, exit.sp))
+        : [wd_tracks]"a"(&wd_tracks), [exit_sp]"I"(offsetof(struct WDTracksLastCall, exit.sp))
         :);
-    wdt_last.in = false;
+    wd_tracks.in = false;
   }
 
   void print_wdtracks(void)
   {
-      if (NULL == wdt_last.enter.this_fn)  {
+      if (NULL == wd_tracks.enter.this_fn)  {
         // Compiler flags -finstrument-functions, etc. are most likely missing.
         return;
       }
-      if (wdt_last.in) {
+      if (wd_tracks.in) {
         ETS_PRINTF("\nepc1=%p\nepc1=%p\n",
-                   wdt_last.enter.this_fn, wdt_last.enter.call_site);
+                   wd_tracks.enter.this_fn, wd_tracks.enter.call_site);
 
-        if (wdt_last.exit.this_fn != wdt_last.enter.this_fn &&
-            wdt_last.exit.this_fn != wdt_last.enter.call_site)
-          ETS_PRINTF("epc1=%p\n", wdt_last.exit.this_fn);
-        if (wdt_last.exit.call_site != wdt_last.enter.this_fn &&
-            wdt_last.exit.call_site != wdt_last.enter.call_site)
-          ETS_PRINTF("epc1=%p\n",  wdt_last.exit.call_site);
+        if (wd_tracks.exit.this_fn != wd_tracks.enter.this_fn &&
+            wd_tracks.exit.this_fn != wd_tracks.enter.call_site)
+          ETS_PRINTF("epc1=%p\n", wd_tracks.exit.this_fn);
+        if (wd_tracks.exit.call_site != wd_tracks.enter.this_fn &&
+            wd_tracks.exit.call_site != wd_tracks.enter.call_site)
+          ETS_PRINTF("epc1=%p\n",  wd_tracks.exit.call_site);
 
       } else {
         ETS_PRINTF("\nepc1=%p\nepc1=%p\n",
-                   wdt_last.exit.this_fn, wdt_last.exit.call_site);
+                   wd_tracks.exit.this_fn, wd_tracks.exit.call_site);
 
-        if (wdt_last.enter.this_fn != wdt_last.exit.this_fn &&
-            wdt_last.enter.this_fn != wdt_last.exit.call_site)
-          ETS_PRINTF("epc1=%p\n", wdt_last.enter.this_fn);
-        if (wdt_last.enter.call_site != wdt_last.exit.this_fn &&
-            wdt_last.enter.call_site != wdt_last.exit.call_site)
-          ETS_PRINTF("epc1=%p\n",  wdt_last.enter.call_site);
+        if (wd_tracks.enter.this_fn != wd_tracks.exit.this_fn &&
+            wd_tracks.enter.this_fn != wd_tracks.exit.call_site)
+          ETS_PRINTF("epc1=%p\n", wd_tracks.enter.this_fn);
+        if (wd_tracks.enter.call_site != wd_tracks.exit.this_fn &&
+            wd_tracks.enter.call_site != wd_tracks.exit.call_site)
+          ETS_PRINTF("epc1=%p\n",  wd_tracks.enter.call_site);
       }
       ETS_PRINTF("\n--------- OR FOR WDT, CUT HERE FOR EXCEPTION DECODER ---------\n");
 
-      if (wdt_last.in) {
+      if (wd_tracks.in) {
         ETS_PRINTF("\nLast function entered:\n"
                    "  called function: %p\n"
                    "  callee return:   %p\n"
                    "  SP:              %p\n",
-                   wdt_last.enter.this_fn, wdt_last.enter.call_site, wdt_last.enter.sp);
+                   wd_tracks.enter.this_fn, wd_tracks.enter.call_site, wd_tracks.enter.sp);
       } else {
         ETS_PRINTF("\nLast function exited:\n"
                    "  called function: %p\n"
                    "  callee return:   %p\n"
                    "  SP:              %p\n",
-                   wdt_last.exit.this_fn, wdt_last.exit.call_site, wdt_last.exit.sp);
+                   wd_tracks.exit.this_fn, wd_tracks.exit.call_site, wd_tracks.exit.sp);
       }
   }
 };
