@@ -56,4 +56,4 @@ recipe.hooks.prebuild.5.pattern=bash -c "if [ ! -f {custom.flags_txt.build.pathn
 ```
 
 ### `WDTracks.cpp`
-Copy `WDTracks.cpp` from the example to your sketch folder.
+Copy `WDTracks.cpp` from this example to your sketch folder.
