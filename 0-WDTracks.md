@@ -16,18 +16,29 @@ Files needed:
 ## Implementation
 The overhead is very high with this option. The functions `__cyg_profile_func_enter` and `__cyg_profile_func_exit` are used to track execution. Every function entry and exit is instrumented by the compiler with a call to the respective tracking function. This increases code size and execution time. To reduce overhead, there are three ways to specify the code to exclude from the instrumentation: build options `-finstrument-functions-exclude-function-list=...` and `-finstrument-functions-exclude-file-list=...`; and function attribute `__attribute__((no_instrument_function))`. Note, if we limit the coverage too much, we may miss the event that caused the WDT. For an idea of sketch code size increase, a sketch with a code size of 520973 bytes, grew to 803566 bytes when recompiled with the instrument-functions options shown below.  
 
+Both `-finstrument-functions-exclude-function-list=...` and `-finstrument-functions-exclude-file-list=...` exclude when an item in the list matches as a substring in the actual symbol name or file name, respectively. This feature implementation can easily capture and exclude more functions than you intended. A challenge with this approach is the overhead and tuning the excludes, to reduce overhead without losing too many of the activity tracking calls. Use and modify with caution.
 
-Both `-finstrument-functions-exclude-function-list=...` and `-finstrument-functions-exclude-file-list=...` exclude when an item in the list matches as a substring in the actual symbol name or file name, respectively. This feature implementation can easily capture and exclude more functions than you intended. Use and modify with caution.
+For reporting, we have two times that we can report a WDT reset error occurred. 
+1) Hardware WDT - this must be enabled from the Arduino IDE Tools->Debug Level and newly added tracking results are printed by function `hwdt_pre_sdk_init`. This call is made early during the startup process before any substantial initialization occurs that would overwrite interesting information.
+2) Soft WDT - this occurs during postmortem report when `custom_crash_callback` is called. If you already have a `custom_crash_callback` you will need to disable it for this debugging session.
 
+Both of these functions are predefined as _weak_ allowing for replacements.
+
+After a WDT reset, two or more lines starting with "epc1=0x40..." will appear after the stack dump. When you copy-paste this block into the Exception Decoder, it will only process the first one in the list. The Exception Decoder result of the first "epc1=0x40..." will show as the 1st line of the decode starting with "PC: 0x40...". If the results are not meaningful, you can get the decoder to use the next line by deleting the first "epc1=0x40..." line and press return. The decode results will update. Repeat the process as needed.
+
+## Files Needed
+### `build_opt.txt`
 Minimum suggested contents for file, `build_opt.txt`, (build options) to use the "-finstrument-functions" option.
 ```
 -finstrument-functions
--finstrument-functions-exclude-function-list=app_entry,get_noextra4k_g_pcont,stack_thunk_get_,ets_intr_,ets_post
+-finstrument-functions-exclude-function-list=app_entry,get_noextra4k_g_pcont,stack_thunk_get_,ets_intr_,ets_post,Cache_Read_Enable
 -finstrument-functions-exclude-file-list=umm_malloc,hwdt_app_entry,core_esp8266_postmortem
 ```
+Additional exclusions may be needed when using functions that have critical code timing loops, like I<sup>2</sup>C or high-priority interrupt routines, etc. 
 
-Additional exclusions may be needed when using functions that have critical code timing loops, like I<sup>2</sup>C or high-priority interrupt routines, etc.
 
+
+### `platform.local.txt`
 Various efforts are already under development for specifying build options for a sketch in an IDE and OS flexible manner.
 For now, under Arduino IDE and Linux OS, I have been using a `platform.local.txt` file with these lines to utilize my sketch `build_opt.txt` file.  
 ```
@@ -42,15 +53,8 @@ recipe.hooks.prebuild.3.pattern=bash -c "if [ ! -f {custom.flags_txt.source.path
 recipe.hooks.prebuild.4.pattern=bash -c "if [ ! -f {custom.flags_txt.build.pathname}   ]; then touch -t 170001010000 {custom.flags_txt.build.pathname}; fi;"
 recipe.hooks.prebuild.5.pattern=bash -c "if [ ! -f {custom.flags_txt.build.pathname}.h ]; then touch -t 170001010000 {custom.flags_txt.build.pathname}.h; fi;"
 ```
-## Digging A Little Deeper
-The challenge with this approach is the overhead and tuning the excludes, to reduce overhead without losing too many of the activity tracking calls. 
 
-Reporting, we have two times that we can report a WDT reset error occurred. 
-1) Hardware WDT - this must be enabled from the Arduino IDE Tools->Debug Level and newly added tracking results are printed by function `hwdt_pre_sdk_init`. This call is made early during the startup process before any substantial initialization occurs that would overwrite interesting information.
-2) Soft WDT - this occurs during postmortem report when `custom_crash_callback` is called. If you already have a `custom_crash_callback` you will need to disable it for this debugging session.
-
-Both of these functions are predefined as _weak_ allowing for replacements.
-
+### `WDTracks.ino`
 Additional code for dropping into a sketch folder to debug a WDT reset. Add this text as file `WDTracks.ino`.
 ```cpp
 #include <Arduino.h>
@@ -198,4 +202,3 @@ extern "C" {
   }
 };
 ```
-After a WDT reset, two or more lines starting with "epc1=0x40..." will appear after the stack dump. When you copy-paste this block into the Exception Decoder, it will only process the first one in the list. The Exception Decoder result of the first "epc1=0x40..." will show as the 1st line of the decode starting with "PC: 0x40...". If the results are not meaningful, you can get the decoder to use the next line by deleting the first "epc1=0x40..." line and press return. The decode results will update. Repeat the process as needed.
