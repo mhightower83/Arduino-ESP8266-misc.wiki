@@ -1,4 +1,7 @@
 # WIP - Staging Document for PR
+# Missing
+A general way of specifying build options for a sketch. There are other active PRs pursuing this effort. This PR needs to be held back and updated after one of those is finalized. For testing this PR, a limited method for the Arduino IDE/Linux OS environment is provided.
+
 # Watch Dog Tracks
 ## An Overview
 A problem with both Hardware WDT and Soft WDT resets, there is no indication of where the processor is stuck.
