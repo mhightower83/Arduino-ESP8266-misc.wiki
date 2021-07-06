@@ -8,8 +8,13 @@ A problem with both Hardware WDT and Soft WDT resets, there is no indication of 
 
 This solution uses the GCC _Program Instrumentation Option_ "instrument-functions" to call our tracking functions to capture the most recent functions called. It stores the last caller, callee, and Stack Pointer at each function entry and exit. For additional option details see [GCC Program Instrumentation Options](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html).
 
+Files needed: 
+* `build_opt.txt` - compiler "instrument-functions" options file in the sketch folder
+* `platform.local.txt` - (temporary) causes the compiler to use the sketch's `build_opt.txt` file 
+* `WDTracks.ino` - Added to the sketch folder. Handles tracking and printing/reporting.
+
 ## Implementation
-The overhead is very high with this option. The functions `__cyg_profile_func_enter` and `__cyg_profile_func_exit` are used to track execution. Every function entry and exit is instrumented by the compiler with a call to the respective tracking function. This increases code size and execution time. To reduce overhead, there are three ways to specify the code to exclude from the instrumentation: build options `-finstrument-functions-exclude-function-list=...` and `-finstrument-functions-exclude-file-list=...`; and function attribute `__attribute__((no_instrument_function))`. At the same time, if we limit the coverage too much, we may miss the event that caused the WDT. For an idea of sketch code size increase, a sketch with a code size of 520973 bytes, grew to 803566 bytes when recompiled with the instrument-functions options shown below.  
+The overhead is very high with this option. The functions `__cyg_profile_func_enter` and `__cyg_profile_func_exit` are used to track execution. Every function entry and exit is instrumented by the compiler with a call to the respective tracking function. This increases code size and execution time. To reduce overhead, there are three ways to specify the code to exclude from the instrumentation: build options `-finstrument-functions-exclude-function-list=...` and `-finstrument-functions-exclude-file-list=...`; and function attribute `__attribute__((no_instrument_function))`. Note, if we limit the coverage too much, we may miss the event that caused the WDT. For an idea of sketch code size increase, a sketch with a code size of 520973 bytes, grew to 803566 bytes when recompiled with the instrument-functions options shown below.  
 
 
 Both `-finstrument-functions-exclude-function-list=...` and `-finstrument-functions-exclude-file-list=...` exclude when an item in the list matches as a substring in the actual symbol name or file name, respectively. This feature implementation can easily capture and exclude more functions than you intended. Use and modify with caution.
@@ -21,7 +26,7 @@ Minimum suggested contents for file, `build_opt.txt`, (build options) to use the
 -finstrument-functions-exclude-file-list=umm_malloc,hwdt_app_entry,core_esp8266_postmortem
 ```
 
-Additional exclusions will need to be added when using functions that have critical code timing loops like I<sup>2</sup>C or high-priority interrupt routines, etc.
+Additional exclusions may be needed when using functions that have critical code timing loops, like I<sup>2</sup>C or high-priority interrupt routines, etc.
 
 Various efforts are already under development for specifying build options for a sketch in an IDE and OS flexible manner.
 For now, under Arduino IDE and Linux OS, I have been using a `platform.local.txt` file with these lines to utilize my sketch `build_opt.txt` file.  
