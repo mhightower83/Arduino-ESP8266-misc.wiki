@@ -121,7 +121,7 @@ The compiler only knows what you tell it about your inline assembly. What it kno
   * When finished with an input register, don't use it as a scratch register. Add a scratch register to the output list instead, as in the above example.
     * I had problems with an HWDT crash when I did and combined it with compiler optimizations O2, O3, or Ofast.
     * And yet (maybe a newer compiler version) I have seen the compiler ignore values previously loaded into input registers and reload the values.
-        * If you want an input variable that you do not modify to be available later, use it as an output register (+a) and don't change it.
+        * If you want a register held value that your ASM only reads to not be reloaded later for "C" code references, use it as an output register (+a) and only read it. This may not always have a minimizing effect on size. If the register pool runs empty, it could force the compiler to save the register value on the stack for later. I am finding it is always a good idea to look at what the compiler did to your diligently written Extended ASM and the surrounding code.
     * Do not modify the contents of input registers. If you need to, move the register to the output list as a read/write register, `uint32_t val=42; ASM("... \n\t" : "+&ar"(val) : "r"(val_in):);`. 
 
 * Tell it if you call a function that might modify the scratch registers `a0`,`a2`-`a11`.
