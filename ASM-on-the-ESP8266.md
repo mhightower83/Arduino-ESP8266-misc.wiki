@@ -120,6 +120,8 @@ The compiler only knows what you tell it about your inline assembly. What it kno
 ```
   * When finished with an input register, don't use it as a scratch register. Add a scratch register to the output list instead, as in the above example.
     * I had problems with an HWDT crash when I did and combined it with compiler optimizations O2, O3, or Ofast.
+    * And yet (maybe a newer compiler version) I have seen the compiler ignore values previously loaded into input registers and reload the values.
+        * If you want an input variable that you do not modify to be available later, use it as an output register (+a) and don't change it.
     * Do not modify the contents of input registers. If you need to, move the register to the output list as a read/write register, `uint32_t val=42; ASM("... \n\t" : "+&ar"(val) : "r"(val_in):);`. 
 
 * Tell it if you call a function that might modify the scratch registers `a0`,`a2`-`a11`.
