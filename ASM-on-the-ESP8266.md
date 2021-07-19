@@ -103,7 +103,7 @@ I find Extended ASM to be tricky. You read the docs you think you understand wha
 I have found with the newer GNU v10 compiler this has only gotten worse. You really need to unassemble functions with Extended ASM to be sure the compiler did not corrupt the result. Make sure it doesn't trash registers that are needed later. 
 
 The compiler only knows what you tell it about your inline assembly. What it knows is conveyed after the `:` markers.
-* Tell it about the registers you use.
+* Tell it about the registers you clobber/overwrite.
   * eg. `ASM VOLATILE ("movi a2, 0\n\tmovi a3, 0\n\t" ::: "a2", "a3");`
   * The example below has no _clobber list_ and lets the compiler pick the scratch register
     * CAUTION, if you make calls from your ASM the registers the compiler has chosen will most likely be overwritten by the function called. If so, don't use this technique.
