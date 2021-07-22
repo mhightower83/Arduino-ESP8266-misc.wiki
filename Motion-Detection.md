@@ -1,1 +1,1 @@
-Doppler Radar Microwave Motion Sensor Module [RCWL-05160](https://github.com/jdesbonnet/RCWL-05160)
+Doppler Radar Microwave Motion Sensor Module [RCWL-05160](https://github.com/jdesbonnet/RCWL-0516)
