@@ -23,7 +23,7 @@
 <details open>
 <summary>Misc.</summary>
 
-* [Overflow or Underflow detection, ftrapv](ftrapv)
+* [Overflow/Underflow, ftrapv](ftrapv)
 * [Hints for Smaller Code](Hints-for-Smaller-Code)
 * [Memory Fences](Memory-Fences)
 * [Critical Sections on the ESP8266](Critical-Sections-on-the-ESP8266)
