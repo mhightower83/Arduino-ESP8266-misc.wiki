@@ -1,0 +1,14 @@
+# `-ftrapv`
+### From [3.17 Options for Code Generation Conventions](https://gcc.gnu.org/onlinedocs/gcc/Code-Gen-Options.html)
+>-ftrapv
+>
+> This option generates traps for signed overflow on addition, subtraction, multiplication operations. The options -ftrapv and -fwrapv override each other, so using -ftrapv -fwrapv on the command-line results in -fwrapv being effective. Note that only active options override, so using -ftrapv -fwrapv -fno-wrapv on the command-line results in -ftrapv being effective.
+
+My 1st programming language was FORTRAN. Exceptions occurring on overflow or underflow were guaranteed as a feature of the language. When I learned "C" I was shocked to learn that the compiled code behavior for overflow or underflow was _undefined_.
+
+It looks like `-ftrapv` can create this situation for "C" progams. It looks like trap is not an exception trap, but a system crash exception. Which isn't too unlike that FORTRAN would have done. 
+
+References:
+https://stackoverflow.com/questions/38960763/ftrapv-and-fwrapv-which-is-better-for-efficiency
+
+Something to look at later.
