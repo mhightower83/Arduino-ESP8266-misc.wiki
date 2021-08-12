@@ -119,8 +119,6 @@ While these always inlined functions, will bypass the need for the exception han
 
 These are an alternative to the `pgm_read` macros for reading from IRAM. When compiled with 'Debug Level: core' range checks are performed on the pointer value to make sure you are reading from the address range of IRAM, DRAM, or ICACHE.
 
-With the Version 10.3 GCC compiler, the improved optimization relies more on strict aliasing than previously. The `-fstrict-aliasing option` is enabled at optimization levels -O2, -O3, -Os. For our inline functions to operate reliably you will need to add `#pragma GCC optimize("no-strict-aliasing")` to the modules, that call on them. If you need a deeper understanding of strict aliasing, do an Internet search on "gcc no-strict-aliasing" for more discussions.
-
 ```cpp
 uint8_t mmu_get_uint8(const void *p8);
 uint16_t mmu_get_uint16(const uint16_t *p16);
@@ -134,10 +132,10 @@ uint8_t mmu_set_uint8(void *p8, const uint8_t val);
 uint16_t mmu_set_uint16(uint16_t *p16, const uint16_t val);
 int16_t mmu_set_int16(int16_t *p16, const int16_t val);
 ```
-
+With the newer GCC compiler, Version 10.3, the improved optimization relies more on strict aliasing than previously. The `-fstrict-aliasing option` is enabled at optimization levels -O2, -O3, -Os. For our inline functions to operate reliably you will need to add `#pragma GCC optimize("no-strict-aliasing")` to the modules, that call on them. If you need a deeper understanding of strict aliasing, do an Internet search on "gcc no-strict-aliasing" for more discussions.
 
 ```
-Convert with:
+Convert to .RST with:
 
 This one is now broken:
 pandoc mmu.md --from markdown --to rst -s -o mmu.rst
