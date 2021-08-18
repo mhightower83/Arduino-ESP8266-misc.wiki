@@ -6,7 +6,7 @@
 
 My 1st programming language was FORTRAN. Exceptions occurring on overflow or underflow were guaranteed as a feature of the language. When I learned "C" I was shocked to learn that the compiled code behavior for overflow or underflow was _undefined_.
 
-It looks like `-ftrapv` can create this situation for "C" progams. It looks like trap is not an exception trap, but a system crash exception. Which isn't too unlike that FORTRAN would have done. 
+It looks like `-ftrapv` can create this situation for "C" progams. It looks like trap is not an exception trap, but a system crash exception. Which isn't too unlike what FORTRAN would have done. 
 
 References:
 https://stackoverflow.com/questions/38960763/ftrapv-and-fwrapv-which-is-better-for-efficiency
