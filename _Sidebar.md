@@ -27,6 +27,7 @@
 * [Hints for Smaller Code](Hints-for-Smaller-Code)
 * [Memory Fences](Memory-Fences)
 * [Critical Sections on the ESP8266](Critical-Sections-on-the-ESP8266)
+* [Atomic Operators](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Atomic-Operators)
 * [ASM on the ESP8266](ASM-on-the-ESP8266)</li>
 </details>
 
