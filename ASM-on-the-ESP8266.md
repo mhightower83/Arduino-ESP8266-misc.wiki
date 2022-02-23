@@ -289,3 +289,4 @@ References:
  * [GCC How to Use Inline Assembly Language in C Code](https://gcc.gnu.org/onlinedocs/gcc/Using-Assembly-Language-with-C.html#Using-Assembly-Language-with-C)
  * [constraints for Xtensa - config/xtensa/constraints.md](https://github.com/gcc-mirror/gcc/blob/master/gcc/config/xtensa/constraints.md)
  * [How to Use Inline Assembly Language in C Code](https://dmalcolm.fedorapeople.org/gcc/2015-08-31/rst-experiment/how-to-use-inline-assembly-language-in-c-code.html)
+ * [How to Use Inline Assembly Language in C Code](https://splichal.eu/gccsphinx-final/html/gcc/extensions-to-the-c-language-family/how-to-use-inline-assembly-language-in-c-code.html)
