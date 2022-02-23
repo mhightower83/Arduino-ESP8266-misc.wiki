@@ -253,7 +253,7 @@ Example file contents for: [`ide_globals.h`](https://raw.githubusercontent.com/m
 
 # Credits, Inspirations, and Footnotes
 This method contains inspirations from the following:
-1. <small><a id="f1">[Arduino IDE 1.5 3rd party Hardware specification](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification) - Has the specifics for creating a `platform.local.txt` file.
+1. <small><a id="f1">[Arduino IDE 1.5 3rd party Hardware specification](https://arduino.github.io/arduino-cli/0.21/platform-specification/), [Old link}(https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification) - Has the specifics for creating a `platform.local.txt` file.
 </a></small><a href="#a1" title="Back">↩</a>
 2. <small id="f2">[Include global UserSettings.h file  #15](https://github.com/arduino/arduino-builder/issues/15)</small>↩
 3. <small id="f3">[HOWTO: Store Project Settings](<https://forum.pjrc.com/threads/38533-HOWTO-Store-Projects-settings-(like-F_CPU-USB-Keyboard-layout?p=172835&viewfull=1#post172835>)</small>↩
