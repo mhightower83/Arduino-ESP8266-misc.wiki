@@ -7,7 +7,7 @@ The script comments describe how to use it. I'll update this WiKi later. Note so
 # Sketch Specific Build Properties
 This method of Global Defines appears to be working again with Arduino IDE 1.8.13, Arduino ESP8266 Core v3, and GNU C++ compiler v10. Specifically, it was dependencies that broke some time ago as tools changed (no idea which one) and I just now see they are working again.
 
-~**Something changed in either the Arduino IDE or Arduino ESP8266 core, build dependency no longer works for the Global defines. You will need to restart the IDE for edits to take effect.**~
+~Something changed in either the Arduino IDE or Arduino ESP8266 core, build dependency no longer works for the Global defines. You will need to restart the IDE for edits to take effect.~ This was probably a variation on **Overzealous Caching of `core.a`** see above.
 
 # Note, This an advanced user topic
 Editorial Note: While I think the setup and use of this, is easy and straightforward.
