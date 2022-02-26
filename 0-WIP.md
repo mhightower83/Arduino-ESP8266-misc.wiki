@@ -8,7 +8,7 @@ compiler.cache_core=true
 It is responsible for caching the compiled archived `core.a` on the 1st build.
 And, reusing the cached copy for every subsequent Sketch built.
 
-1ST build show:
+1ST build shows:
 ```
 Archiving built core (caching) in: /tmp/arduino_cache_435098/core/core_62c943b4b5d2e650148140921e4af2c7.a
 ```
