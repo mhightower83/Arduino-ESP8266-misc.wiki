@@ -17,6 +17,7 @@
 
 * [Global Defines](Global-Defines)
 * [ELF-map](ELF-map)
+* [Overzealous Caching core.a](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Overzealous-Caching)
 <!--* [Old and outdated ESPurna Build Aids](ESPurna-Build-Aids)-->
 </details>
 
