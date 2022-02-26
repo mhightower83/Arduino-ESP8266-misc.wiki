@@ -5,10 +5,10 @@ See `~/.arduino15/preferences.txt`
 ```
 compiler.cache_core=true
 ```
-It is responsible for caching the compiled archived `core.a` on the 1st build.
+It is responsible for caching the compiled archive `core.a` on the 1<sup>ST</sup> build.
 And, reusing the cached copy for every subsequent Sketch built.
 
-1ST build shows:
+1<sup>ST</sup> build shows:
 ```
 Archiving built core (caching) in: /tmp/arduino_cache_435098/core/core_62c943b4b5d2e650148140921e4af2c7.a
 ```
@@ -19,9 +19,9 @@ Using precompiled core: /tmp/arduino_cache_435098/core/core_62c943b4b5d2e6501481
 ```
 When a `Tools` board setting is changed, a forced rebuild of `core.a` will occur. And the cached copy is updated. This all works fine and saves a lot of time.
 
-However, when you introduce `build.opt` into the mix, things get complicated. `build.opt` can contain defines that require `core.a` to be recompiled. When multiple Sketches are open, they can no longer reliably share one cached `core.a`. To use `build.opt` reliably you need to set `compiler.cache_core=false`. Then each sketch will compile its own copy of `core.a`.
+However, when you introduce `build.opt` into the mix, things get complicated. `build.opt` can contain defines that require `core.a` to be recompiled. When multiple Sketches are open, they can no longer reliably share one cached `core.a`. To use `build.opt` reliably you need to set `compiler.cache_core=false`. Then each sketch will compile its own copy of `core.a`. 
 
 References:
 * https://forum.arduino.cc/t/avoid-unnecessary-compiling/453862/2
 * https://forum.arduino.cc/t/no-aggressively-cache-compiled-core-in-ide-1-8-15/878954/2
-^ https://github.com/arduino/Arduino/pull/8638#issuecomment-471691278
+* https://github.com/arduino/Arduino/pull/8638#issuecomment-471691278
