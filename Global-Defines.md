@@ -1,6 +1,8 @@
 # Update
 This python script may be a better way to do this https://gist.github.com/mhightower83/0a26fcbf4683aee4b67c87ba56829366
 The script comments describe how to use it. I'll update this WiKi later. Note somewhere, there is supposed to be support for `build.opt`. I never had any luck in finding the specifics to make it work, everything I found was still doing `build_opt.h`.
+* Of concern: [Overzealous Caching of `core.a`](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Overzealous-Caching-core.a)
+
 
 # Sketch Specific Build Properties
 This method of Global Defines appears to be working again with Arduino IDE 1.8.13, Arduino ESP8266 Core v3, and GNU C++ compiler v10. Specifically, it was dependencies that broke some time ago as tools changed (no idea which one) and I just now see they are working again.
