@@ -24,3 +24,4 @@ However, when you introduce `build.opt` into the mix, things get complicated. `b
 References:
 * https://forum.arduino.cc/t/avoid-unnecessary-compiling/453862/2
 * https://forum.arduino.cc/t/no-aggressively-cache-compiled-core-in-ide-1-8-15/878954/2
+^ https://github.com/arduino/Arduino/pull/8638#issuecomment-471691278
