@@ -1,5 +1,5 @@
 ## Aggressively cache compiled core
-This feature is now on by default. 
+This feature is now on by default. It is a problem for any Sketch builds that use build option files that alter the built contents of `core`.
 
 See `~/.arduino15/preferences.txt`
 ```
