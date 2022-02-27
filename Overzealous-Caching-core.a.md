@@ -19,7 +19,7 @@ Using precompiled core: /tmp/arduino_cache_435098/core/core_62c943b4b5d2e6501481
 ```
 When a `Tools` board setting is changed, a forced rebuild of `core.a` will occur. And the cached copy is updated. This all works fine and saves a lot of time.
 
-However, when you introduce `build.opt` into the mix, things get complicated. `build.opt` can contain defines that require `core.a` to be recompiled. When multiple Sketches are open, they can no longer reliably share one cached `core.a`. To use `build.opt` reliably you need to set `compiler.cache_core=false`. Then each sketch will compile its _own_ copy of `core.a`. The alternative when using `build.opt`, is to close all Arduino IDE sketch windows and start and run only one copy of the Sketch using `build.opt`.
+However, when you introduce `build.opt` into the mix, things get complicated. `build.opt` can contain defines that require `core.a` to be recompiled. When multiple Sketches are open, they can no longer reliably share one cached `core.a`. To use `build.opt` reliably you need to set `compiler.cache_core=false`. Then each sketch will compile its _own_ copy of `core.a`. The alternative when using `build.opt`, is to close all Arduino IDE sketch windows. Start and run _only_ one instance of the IDE, while building a Sketch that uses `build.opt`.
 
 References:
 * https://forum.arduino.cc/t/avoid-unnecessary-compiling/453862/2
