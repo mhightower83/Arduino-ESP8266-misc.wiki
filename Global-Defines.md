@@ -1,9 +1,16 @@
 # Update
-This python script may be a better way to do this https://gist.github.com/mhightower83/0a26fcbf4683aee4b67c87ba56829366
-The script comments describe how to use it. I'll update this WiKi later. Note somewhere, there is supposed to be support for `build.opt`. I never had any luck in finding the specifics to make it work, everything I found was still doing `build_opt.h`.
+This python script may be a better way to do this [gist mhightower83/prebuild-v2.py](https://gist.github.com/mhightower83/0a26fcbf4683aee4b67c87ba56829366)
+The script comments describe how to use it. I'll update this Wiki later. 
 * Of concern: [Overzealous Caching of `core.a`](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Overzealous-Caching-core.a)
 
+## Another alternative
+Support for adding compiler command-line options to a Sketch has been added to some boards. A sketch file `build_opt.h` is used to hold the command-line options. It must not contain any "C" code and must not be referenced by any `#include` statements. 
+There are no dependencies to cause a rebuild. If you change `build_opt.h`, you may need to restart the Arduino IDE to get your sketch built correctly. Also, you may want to address the issue of [Overzealous Caching of `core.a`](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Overzealous-Caching-core.a)
 
+While having non "C" code in a `.h` is a bit odd, the file having a `.h` extension allows you to edit it with the Arduino-IDE. Personally I would prefer encapsualting the command in a "C" block comment.
+#
+#
+#
 # Sketch Specific Build Properties
 This method of Global Defines appears to be working again with Arduino IDE 1.8.13, Arduino ESP8266 Core v3, and GNU C++ compiler v10. Specifically, it was dependencies that broke some time ago as tools changed (no idea which one) and I just now see they are working again.
 
