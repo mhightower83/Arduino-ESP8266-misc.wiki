@@ -54,7 +54,7 @@ compiler.cpreprocessor.flags=-D__ets__ -DICACHE_FLASH -U__STRICT_ANSI__ -D_GNU_S
 
 ## Global Defines Specific to a Sketch
 To create global defines for your Sketch, you simply create a file by the name
-`SketchName.ino.globals.h` in your Sketch's directory and place your defines in it. Note `SketchName` should be replaced with the real name of the Sketch.
+`SketchName.ino.globals.h` in your Sketch's directory and place your defines in it. Note `SketchName` must be replaced with the real name of the Sketch.
 
 This `.h` also supports embedding compiler command-line options in a block comment.
 
