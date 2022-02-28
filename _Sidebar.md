@@ -16,8 +16,8 @@
 <summary>Arduino IDE specific</summary>
 
 * [Global Defines](Global-Defines)
-* [ELF-map](ELF-map)
 * [build.opt vs caching core.a](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Overzealous-Caching-core.a)
+* [ELF-map](ELF-map)
 <!--* [Old and outdated ESPurna Build Aids](ESPurna-Build-Aids)-->
 </details>
 
