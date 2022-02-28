@@ -1,4 +1,4 @@
-# Handle Globals Using prebuild-V2.py
+# Handle Globals Using prebuild-v2.py
 # Setup/Install
 0. Prerequisites:
 * A current version of the Arduino IDE.
