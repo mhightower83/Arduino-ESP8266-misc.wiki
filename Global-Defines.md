@@ -58,8 +58,8 @@ build_opt.proxy.path={build.path}/custom/PROXY.build_opt.h
 globals.h.name={build.project_name}.globals.h
 
 sketchbook.globals.h.path=
-# If a sketchbook global inlcude is desired it can be added through
-# platform.local.txt Specify full path from home directory
+# If a sketchbook global include is desired, use `sketchbook.globals.h.path` to
+# specify a relative path from the home directory.
 # Example: sketchbook.globals.h.path=Arduino/include/ide_globals.h
 
 recipe.hooks.prebuild.2.pattern="{runtime.tools.python3.path}/python3" "{runtime.tools.prebuild}" "{build.opt.source.path}" "{build.opt.path}" "{build_opt.proxy.path}" "{globals.h.name}" "{sketchbook.globals.h.path}"
@@ -67,3 +67,76 @@ recipe.hooks.prebuild.2.pattern="{runtime.tools.python3.path}/python3" "{runtime
 compiler.cpreprocessor.flags=-D__ets__ -DICACHE_FLASH -U__STRICT_ANSI__ -D_GNU_SOURCE @{build.opt.path} "-I{compiler.sdk.path}/include" "-I{compiler.sdk.path}/{build.lwip_include}" "-I{compiler.libc.path}/include" "-I{build.path}/core"
 ```
 3. When used with compiler command-line option in `build.opt`, the **Aggressively cache compiled core** feature will eventually lead to bad builds. To turn this off, you need to find the location of `preferences.txt`. Using the Arduino IDE, go to _File->Preferences_. Make note of the path to `prefereces.txt`. You cannot edit the file while the Arduino IDE is running. Close all Arduino IDE windows and edit the file `preferences.txt`. Change `compiler.cache_core=true` to `compiler.cache_core=false` and save. For a longer description of the issue see [Overzealous Caching core.a](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Overzealous-Caching-core.a)
+
+# Using features:
+
+## Global Defines  Specific to a Sketch
+To create global defines for your Sketch, you simply create a file by the name
+`SketchName.ino.globals.h` in your Sketch's directory and place your defines in it. Note `SketchName` is actually the real name of you Sketch.
+
+An example of `SketchName.ino.globals.h`:
+```cpp
+/*@create-file:build.opt@
+// This comment block is an alternative to using `build_opt.h`
+// If `build_opt.h` is in your sketch folder, it takes priority over this block.
+-DMYDEFINE="\"Chimichangas do not exist\""
+-O3
+-fanalyzer
+-DUMM_STATS=2
+*/
+
+#ifndef SKETCH_INO_GLOBALS_H
+#define SKETCH_INO_GLOBALS_H
+#if defined(__cplusplus)
+// Defines kept private to .cpp modules
+#pragma message("__cplusplus has been seen")
+#endif
+#if !defined(__cplusplus) && !defined(__ASSEMBLER__)
+// Defines kept private to .c modules
+#endif
+#if defined(__ASSEMBLER__)
+// Defines kept private to assembler modules
+#endif
+#endif
+```
+## Sketch Specific - Compiler command-line options
+To add compiler command-line options to a Sketch, create the file
+`build_opt.h`, in the sketch directory holding the required 
+compiler command-line options.
+
+While having non "C" code in a `.h` is a bit odd, the file having a `.h` extension allows you to edit it with the Arduino-IDE. Never reference this `build_opt.h` from your source code files. Only put compiler command-line options in it. Personally, I prefer encapsulating the compiler options in a "C" block comment as shown above.
+
+An example of `build_opt.h`:
+```
+-DMYDEFINE="\"Chimichangas do not exist\""
+-O3
+-fanalyzer
+-DUMM_STATS=2
+```
+
+## Sketchbook Global Defines
+Global global defines for all sketches: 
+If a sketchbook global include is desired, use `sketchbook.globals.h.path=` in `platform.local.txt` to specify a relative path from the home directory. Example: `sketchbook.globals.h.path=Arduino/include/ide_globals.h`
+
+To complete this create a folder, `include`, inside your Arduino *Sketchbook* folder. Then inside the `include` folder create the file `ide_globals.h` and place Sketchbook global defines in it.
+
+
+>The *Sketchbook* directory is commonly named `Arduino` and is
+located in the user's home directory, at least on Linux. On Windows maybe in the Document folder.
+>To locate your *Sketchbook* folder:
+* Start the Arduino IDE
+* Select *File->Preferences*
+* Look for "Sketchbook location:"; it will appear as the first item in the Settings tab on the *Preferences* window.
+
+
+An example of `ide_globals.h`:
+```cpp
+#ifndef IDE_GLOBALS_H
+#define IDE_GLOBALS_H
+
+#define STASSID "Bobiverse"
+#define STAPSK  "DeltaPavonis"
+
+#endif
+
+```
