@@ -1,22 +1,4 @@
-If you are looking for the details of the previous method follow this link:
-[Old Global Defines](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Old-Global-Defines)
-
-# WIP - Revising
-
-
-
-
-## Another alternative
-Support for adding compiler command-line options to a Sketch has been added to some boards. A sketch file `build_opt.h` is used to hold the command-line options. It must not contain any "C" code and must not be referenced by any `#include` statements. 
-There are no dependencies to cause a rebuild. If you change `build_opt.h`, you may need to restart the Arduino IDE to get your sketch built correctly. Also, you may want to address the issue of [Overzealous Caching of `core.a`](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Overzealous-Caching-core.a)
-
-While having non "C" code in a `.h` is a bit odd, the file having a `.h` extension allows you to edit it with the Arduino-IDE. Personally, I would prefer encapsulating the command in a "C" block comment.
-
-# prebuild.py
-This python script may be a better way to do this [GitHub Gist mhightower83/prebuild-v2.py](https://gist.github.com/mhightower83/0a26fcbf4683aee4b67c87ba56829366)
-The script comments describe how to use it. I'll update this Wiki later. 
-* Of concern: [Overzealous Caching of `core.a`](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Overzealous-Caching-core.a)
-
+# Handle Globals Using prebuild-V2.py
 # Setup/Install
 0. Prerequisites:
 * A current version of the Arduino IDE.
@@ -70,9 +52,11 @@ compiler.cpreprocessor.flags=-D__ets__ -DICACHE_FLASH -U__STRICT_ANSI__ -D_GNU_S
 
 # Using features:
 
-## Global Defines  Specific to a Sketch
+## Global Defines Specific to a Sketch
 To create global defines for your Sketch, you simply create a file by the name
 `SketchName.ino.globals.h` in your Sketch's directory and place your defines in it. Note `SketchName` is actually the real name of you Sketch.
+
+This `.h` also supports embedding compiler command-line options in a block comment.
 
 An example of `SketchName.ino.globals.h`:
 ```cpp
@@ -102,9 +86,12 @@ An example of `SketchName.ino.globals.h`:
 ## Sketch Specific - Compiler command-line options
 To add compiler command-line options to a Sketch, create the file
 `build_opt.h`, in the sketch directory holding the required 
-compiler command-line options.
+compiler command-line options. 
+Only put compiler command-line options in the file. 
+And, never reference this `build_opt.h` from other source code files. 
 
-While having non "C" code in a `.h` is a bit odd, the file having a `.h` extension allows you to edit it with the Arduino-IDE. Never reference this `build_opt.h` from your source code files. Only put compiler command-line options in it. Personally, I prefer encapsulating the compiler options in a "C" block comment as shown above.
+
+While having non "C" code in a `.h` is a bit odd, the file having a `.h` extension allows you to edit it with the Arduino-IDE. Personally, I prefer encapsulating the compiler options in a "C" block comment as shown above.
 
 An example of `build_opt.h`:
 ```
@@ -140,3 +127,14 @@ An example of `ide_globals.h`:
 #endif
 
 ```
+
+# Another alternative
+Support for adding compiler command-line options to a Sketch has been added to some platforms. A sketch file `build_opt.h` is used to hold the command-line options. It must not contain any "C" code and must not be referenced by any `#include` statements. 
+There are no dependencies to cause a rebuild. If you change `build_opt.h`, you may need to restart the Arduino IDE to get your sketch built correctly. Also, you may want to address the issue of [Overzealous Caching of `core.a`](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Overzealous-Caching-core.a)
+
+While having non "C" code in a `.h` is a bit odd, the file having a `.h` extension allows you to edit it with the Arduino-IDE.
+
+
+# For the old way
+If you are looking for the details of the previous method follow this link:
+[Old Global Defines](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Old-Global-Defines)
