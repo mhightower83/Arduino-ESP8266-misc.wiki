@@ -32,7 +32,7 @@ A sample of Arduino IDE *message area* text:
 
 2. Add/Create these entries to `platform.local.txt` in the platform folder.
 ```
-runtime.tools.prebuild={runtime.platform.path}/tools/prebuild-V2.py
+runtime.tools.prebuild={runtime.platform.path}/tools/prebuild-v2.py
 
 build.opt.source.path={build.source.path}/build_opt.h
 build.opt.path={build.path}/custom/build.opt
