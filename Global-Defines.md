@@ -52,7 +52,7 @@ compiler.cpreprocessor.flags=-D__ets__ -DICACHE_FLASH -U__STRICT_ANSI__ -D_GNU_S
 
 # Using features:
 
-## Global Defines Specific to a Sketch
+## Global Defines for a Sketch Build
 To create global defines for your Sketch, you simply create a file by the name
 `SketchName.ino.globals.h` in your Sketch's directory and place your defines in it. Note `SketchName` must be replaced with the real name of the Sketch.
 
@@ -101,7 +101,7 @@ An example of `build_opt.h`:
 -DUMM_STATS=2
 ```
 
-## Sketchbook Global Defines
+## Global Defines for all Sketches in Sketchbook 
 Global global defines for all sketches: 
 If a sketchbook global include is desired, use `sketchbook.globals.h.path=` in `platform.local.txt` to specify a relative path from the home directory. Example: `sketchbook.globals.h.path=Arduino/include/ide_globals.h`
 
