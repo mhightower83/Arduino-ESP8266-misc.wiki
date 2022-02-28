@@ -1,0 +1,1 @@
+[Old Global Defines](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Old-Global-Defines)
