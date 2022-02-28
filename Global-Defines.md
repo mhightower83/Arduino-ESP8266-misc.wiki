@@ -18,7 +18,7 @@ The script comments describe how to use it. I'll update this Wiki later.
 * Of concern: [Overzealous Caching of `core.a`](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Overzealous-Caching-core.a)
 
 # Setup/Install
-Prerequisites:
+0. Prerequisites:
 * A current version of the Arduino IDE.
 * ESP8266 3rd Party Board support installed.
 
