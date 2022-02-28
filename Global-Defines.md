@@ -12,14 +12,46 @@ There are no dependencies to cause a rebuild. If you change `build_opt.h`, you m
 While having non "C" code in a `.h` is a bit odd, the file having a `.h` extension allows you to edit it with the Arduino-IDE. Personally I would prefer encapsulating the command in a "C" block comment.
 
 # prebuild.py
-This python script may be a better way to do this [gist mhightower83/prebuild-v2.py](https://gist.github.com/mhightower83/0a26fcbf4683aee4b67c87ba56829366)
+This python script may be a better way to do this [GitHub Gist mhightower83/prebuild-v2.py](https://gist.github.com/mhightower83/0a26fcbf4683aee4b67c87ba56829366)
 The script comments describe how to use it. I'll update this Wiki later. 
 * Of concern: [Overzealous Caching of `core.a`](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Overzealous-Caching-core.a)
 
-# Installing
-Save [gist mhightower83/prebuild-v2.py](https://gist.github.com/mhightower83/0a26fcbf4683aee4b67c87ba56829366) in the ??/tools directory.
+# Setup/Install
+Prerequisites:
+* A current version of the Arduino IDE.
+* ESP8266 3rd Party Board support installed.
 
-Add these entries to `platform.local.txt`
+To get started you need to find the _platform_ folder to save `platform.local.txt` in.
+You can locate that folder by doing the following steps.
+* Select a board from the ESP8266 list.
+* Set *Preferences* for a verbose compile,
+   * From the Arduino IDE select *Edit->File->Preferences*.
+   * Find the selection: *"Show verbose output during: [] compilation [] upload"*
+   * Check the box for *"compilation"*
+* Open a new sketch.
+* Run *Verify*, (*Sketch->Verify/Compile*).
+* Scroll up to the top of the Arduino IDE *message area*.
+* Look for the text "Using core 'esp8266' from platform in folder"
+and make note of the path. This line will be near the top, before "Detecting libraries used...".
+This is the location you need to remember for saving `platform.local.txt`.
+
+A sample of Arduino IDE *message area* text:
+```
+  C:\Program Files (x86)\Arduino\arduino-builder -dump-prefs ...
+  C:\Program Files (x86)\Arduino\arduino-builder -compile -logger=machine ...
+  Using board 'generic' from platform in folder: /home/mhightower83/Arduino/hardware/esp8266com/esp8266
+> Using core 'esp8266' from platform in folder: /home/mhightower83/Arduino/hardware/esp8266com/esp8266
+  Detecting libraries used...
+  ...
+```
+
+
+
+
+
+Using the platform folder you found above, save [GitHub Gist mhightower83/prebuild-v2.py](https://gist.github.com/mhightower83/0a26fcbf4683aee4b67c87ba56829366) to the platform path/tools/ directory.
+
+Add/Create these entries to `platform.local.txt` in the platform folder.
 ```
 runtime.tools.prebuild={runtime.platform.path}/tools/prebuild-V2.py
 
