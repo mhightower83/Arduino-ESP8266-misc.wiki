@@ -58,7 +58,7 @@ The kit includes one pair of transmitter and receiver modules and one pair of sp
 2 x 433MHz spring antenna (2.7cm)
 
 ## RF-5V Pinout
-![](https://components101.com/asset/sites/default/files/component_pin/433-MHz-RF-Receiver-Module-Pinout_0.jpg)
+![](https://components101.com/sites/default/files/component_pin/433-MHz-RF-Receiver-Module-Pinout_0.jpg)
 | Pin | Label | Function/Description |
 |:----:|:----------- |:----------- |
 | 1 | VCC | Vcc 5V, supply 4.75~5.25V DC power.<br/>Also, connect a 10.0&micro;F and 0.1&micro;F capacitor to the ground. |
