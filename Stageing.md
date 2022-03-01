@@ -1,13 +1,110 @@
 # DRAFT
-Looks like my Dyslexia/ADHC and the unexpected were getting in the of following the changes described. 
+It looks like the topic of providing more advanced build options in the Arduino IDE was ongoing long before I started using it 4 years ago and after an initial search, made my own solution to handle global defines. 
+So 3.5 years later I search again. Maybe it is the Dyslexia/ADHD, I could not get a clear picture of what is what and where things are going or if they really are going anywhere.
 
-1. The sketch folder optionally has a `build_opt.h` file. At build time this file is copied to the build sketch folder as **`build.opt`**. 
-2. There are no global dependencies to trigger a complete rebuild, when `build.opt` is changed.
-3. 
-Support for adding compiler command-line options to a Sketch has been added to some platforms. A sketch file `build_opt.h` is used to hold the command-line options. It must not contain any "C" code and must not be referenced by any `#include` statements. 
-There are no dependencies to cause a rebuild. If you change `build_opt.h`, you may need to restart the Arduino IDE to get your sketch built correctly. Also, you may want to address the issue of [Overzealous Caching of `core.a`](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Overzealous-Caching-core.a)
+I have updated your script and expanded on the thoughts in https://github.com/stm32duino/Arduino_Core_STM32/pull/1442#issue-942145032 and adds dependency support.
 
-While having non "C" code in a `.h` is a bit odd, the file having a `.h` extension allows you to edit it with the Arduino-IDE.
+Observations of `build_opt.h` in PR#1442
+* To hold the command-line options, the sketch folder optionally contains the `build_opt.h` file.
+* It must not contain any "C" code and must not be referenced by any `#include` statements. 
+* At build time, `build_opt.h` in the source sketch folder is copied to the build sketch folder as **`build.opt`**. 
+* There are no global dependencies to respond to `build_opt.h` changes.
+* If you change `build_opt.h`, you may need to restart the Arduino IDE to get a good build.
+* When global dependencies are addressed, need to address the issue of the default, "Aggressively cache compiled core".
+* While having non "C" code in a `.h` is a bit odd, the file having a `.h` extension allows you to edit it with the Arduino-IDE.
+
+An easy solution for a global dependency is to create a proxy .h file to use with @d-a-v's `-include ...` suggestion. The proxy file is updated each time a new version of `build.opt` is written.
+
+Revised script:
+```python
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+#
+# prebuild.py — This script manages updates to build.opt in the build directory
+# with changes from build_opt.h in the Sketch directory.
+#
+# Copy build_opt.h from the source sketch folder to build.opt in the build
+# sketch folder. If source sketch folder does not have a build_opt.h file,
+# create am empty build_opt.h files in the build sketch folder.
+#
+# For dependencies to work, maintain timestamp on a proxy .h file for build.opt.
+#
+# Written by brainelectronics, 2021.
+#
+# Update by M Hightower, 2022.
+#
+"""
+"Aggressively cache compiled core" must be turned off for a reliable build process.
+In ~/.arduino15/Preferences.txt, to disable the feature:
+  compiler.cache_core=false
+
+Reference:
+https://forum.arduino.cc/t/no-aggressively-cache-compiled-core-in-ide-1-8-15/878954/2
+"""
+
+"""
+# Updates or Additions for platform.txt or platform.local.txt
+
+runtime.tools.prebuild={runtime.platform.path}/tools/prebuild.py
+
+build.opt.source.path={build.source.path}/build_opt.h
+build.opt.path={build.path}/sketch/build.opt
+build_opt.proxy.path={build.path}/sketch/PROXY.build_opt.h
+
+recipe.hooks.prebuild.2.pattern="{runtime.tools.python3.path}/python3" "{runtime.tools.prebuild}" "{build.opt.source.path}" "{build.opt.path}" "{build_opt.proxy.path}"
+
+compiler.cpreprocessor.flags=-D__ets__ -DICACHE_FLASH -U__STRICT_ANSI__ -D_GNU_SOURCE @{build.opt.path} -include "{build_opt.proxy.path}" "-I{compiler.sdk.path}/include" "-I{compiler.sdk.path}/{build.lwip_include}" "-I{compiler.libc.path}/include" "-I{build.path}/core"
+"""
+import os
+import sys
+from shutil import copyfile
+
+def main():
+    if len(sys.argv) == 4:
+        src_build_opt_path = sys.argv[1]
+        dst_build_opt_path = sys.argv[2]
+        dst_build_opt_proxy_path = sys.argv[3]
+
+        build_path_sketch, not_used = os.path.split(dst_build_opt_path)
+
+        if not os.path.exists(build_path_sketch):
+            os.makedirs(build_path_sketch)
+
+        # Conditionally copy a newer build_opt.h from source directory to the
+        # build/sketch directory as build.opt. When build_opt.h does not exist
+        # in the source  directory, create an empty build.opt file in the
+        # build/sketch directory.
+        if os.path.exists(src_build_opt_path):
+            if (os.path.exists(dst_build_opt_path)) and \
+            (os.path.getmtime(dst_build_opt_path) >= os.path.getmtime(src_build_opt_path)):
+                # only copy newer file - do nothing, all is good
+                print("Using sketch compiler command-line options in " + dst_build_opt_path)
+            else:
+                # The new copy gets stamped with the current time, just as other
+                # files copied by `arduino-builder`.
+                copyfile(src_build_opt_path, dst_build_opt_path)
+                open(dst_build_opt_proxy_path, 'w').close()
+                print("Updated sketch compiler command-line options in " + dst_build_opt_path)
+        else: # The Sketch currently does not have a build_opt.h.
+            if os.path.exists(dst_build_opt_path) and \
+            os.path.getsize(dst_build_opt_path) == 0:
+                # All done, the Sketch has not changed.
+                pass
+            else:
+                # Place holder - Create an empty `build.opt` to satisfy the
+                # `@file` parameter. Create proxy .h to track changes to
+                # `build.opt`. This will help trigger dependency builds.
+                open(dst_build_opt_path, 'w').close()
+                open(dst_build_opt_proxy_path, 'w').close()
+
+    else:
+        print("Wrong argument count")
+        print("  All files FQFN. Source path build_opt.h, Build path build.opt, Build path PROXY.build_opt.h")
+        sys.exit(1)
+
+if __name__ == '__main__':
+    sys.exit(main())
+```
 
 ##
 A compiler command-line option file and the **Aggressively cache compiled core** feature does not work well together.
