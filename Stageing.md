@@ -8,7 +8,7 @@ Observations of `build_opt.h` in PR#1442
 * At build time, `build_opt.h` in the source sketch folder is copied to the build sketch folder as **`build.opt`**. 
 * There are no global dependencies to respond to `build_opt.h` changes.
 * If you change `build_opt.h`, you may need to restart the Arduino IDE to get a good build.
-* When global dependencies are addressed, need to address the issue of the default, "Aggressively cache compiled core".
+* After global dependencies are addressed, need to address the issue of the default, "Aggressively cache compiled core".
 * While having non "C" code in a `.h` is a bit odd, the file having a `.h` extension allows you to edit it with the Arduino-IDE.
 
 An easy solution for a global dependency is to create a proxy .h file to use with @d-a-v's `-include ...` suggestion. The proxy file is updated each time a new version of `build.opt` is written.
