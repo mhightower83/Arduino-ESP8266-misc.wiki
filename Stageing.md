@@ -6,7 +6,7 @@ Observations of `build_opt.h` in PR#1442
 * To hold the command-line options, the sketch folder optionally contains the `build_opt.h` file.
 * It must not contain any "C" code and must not be referenced by any `#include` statements. 
 * At build time, `build_opt.h` in the source sketch folder is copied to the build sketch folder as **`build.opt`**. 
-* There are no global dependencies to respond to `build_opt.h` changes.
+* There is no global dependency to respond to `build_opt.h` changes.
 * If you change `build_opt.h`, you may need to restart the Arduino IDE to get a good build.
 * After global dependencies are addressed, need to address the issue of the default, "Aggressively cache compiled core".
 * While having non "C" code in a `.h` is a bit odd, the file having a `.h` extension allows you to edit it with the Arduino-IDE.
