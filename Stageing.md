@@ -9,3 +9,9 @@ There are no dependencies to cause a rebuild. If you change `build_opt.h`, you m
 
 While having non "C" code in a `.h` is a bit odd, the file having a `.h` extension allows you to edit it with the Arduino-IDE.
 
+##
+Using a compiler command-line option file and the **Aggressively cache compiled core** feature will eventually lead to bad builds. 
+
+For the case of `build.opt` in the build sketch folder, `build.opt` can contain defines that require `core.a` to be recompiled. When multiple Sketches are open, they can no longer reliably share one cached `core.a`. (Looks like) The 1st Sketch to be built has its version of `core.a` cached. Other sketches will get this cached version for their builds.
+
+To use a compiler command-line option file reliably, you need to set `compiler.cache_core=false`. Then each sketch will maintain its _own_ copy of `core.a`. The alternative when using `compiler.cache_core=true`, is to close all Arduino IDE sketch windows. Start and run _only_ one instance of the IDE, while building a Sketch that uses `build.opt`.
