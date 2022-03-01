@@ -1,8 +1,6 @@
 # DRAFT
 It looks like the topic of providing more advanced build options in the Arduino IDE was ongoing long before I started using it 4 years ago and after an initial search, made my own solution to handle global defines. 
-So 3.5 years later I search again. Maybe it is the Dyslexia/ADHD, I could not get a clear picture of what is what and where things are going or if they really are going anywhere.
-
-I have updated your script and expanded on the thoughts in https://github.com/stm32duino/Arduino_Core_STM32/pull/1442#issue-942145032 and adds dependency support.
+So 3.5 years later I search again. Maybe it is the Dyslexia/ADHD, I could not get a clear picture of what is what and where things are going or if they really are going anywhere. With that, I limited this comment to the contents of https://github.com/stm32duino/Arduino_Core_STM32/pull/1442#issue-942145032
 
 Observations of `build_opt.h` in PR#1442
 * To hold the command-line options, the sketch folder optionally contains the `build_opt.h` file.
@@ -15,7 +13,11 @@ Observations of `build_opt.h` in PR#1442
 
 An easy solution for a global dependency is to create a proxy .h file to use with @d-a-v's `-include ...` suggestion. The proxy file is updated each time a new version of `build.opt` is written.
 
-Revised script:
+I have updated your script and expanded on the thoughts in PR#1442 and added dependency support.
+
+<details>
+  <summary>Revised script:</summary>
+
 ```python
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
@@ -105,6 +107,7 @@ def main():
 if __name__ == '__main__':
     sys.exit(main())
 ```
+</details>
 
 ##
 A compiler command-line option file and the **Aggressively cache compiled core** feature does not work well together.
