@@ -133,7 +133,15 @@ There are no dependencies to cause a rebuild. If you change `build_opt.h`, you m
 
 While having non "C" code in a `.h` is a bit odd, the file having a `.h` extension allows you to edit it with the Arduino-IDE.
 
+## Closing Observation/Frustration
+It has been 3.5 years since I did my 1st version of a global include. 
+I searched trying to get a better picture of where things are going? What has been done, etc? 
+There appear to have been many PRs and Issues discussing the need for user build options. 
+This discussion was already going on when I did my global include work and continues to this day.
+There appear to be many concerns that I will not try and repeat here.
+Maybe it is the Dyslexia/ADHD I could not get a clear chronological picture from the various threads. Or, see where things are going.
+So this update seems to be time well spent. I don't expect to see anything that will supersede it any time soon.
 
-# For the old way
+### For the old way
 If you are looking for the details of the previous method follow this link:
 [Old Global Defines](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Old-Global-Defines)
