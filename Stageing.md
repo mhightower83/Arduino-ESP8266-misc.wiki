@@ -110,7 +110,7 @@ if __name__ == '__main__':
 </details>
 
 ## Aggressive Caching of `core.a`
-A compiler command-line option file and the **Aggressively cache compiled core** feature does not work well together.
+A compiler command-line option file and the **Aggressively cache compiled core** feature do not work well together.
 For the case of `build.opt` in the build sketch folder, `build.opt` can contain defines that require `core.a` to be recompiled. When multiple Sketches are open, they can no longer reliably share one cached `core.a`. (Looks like) The 1st Sketch to be built has its version of `core.a` cached. Other sketches will get this cached version for their builds.
 
 To see the issue:
