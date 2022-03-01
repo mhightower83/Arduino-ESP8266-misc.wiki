@@ -1,4 +1,4 @@
-# DRAFT
+## Focus on PR#1442
 It looks like the topic of providing more advanced build options in the Arduino IDE was ongoing long before I started using it 4 years ago and after an initial search, made my own solution to handle global defines. 
 So 3.5 years later I search again. Maybe it is the Dyslexia/ADHD, I could not get a clear picture of what is what and where things are going or if they really are going anywhere. With that, I limited this comment to the contents of https://github.com/stm32duino/Arduino_Core_STM32/pull/1442#issue-942145032
 
@@ -109,7 +109,7 @@ if __name__ == '__main__':
 ```
 </details>
 
-##
+## Aggressive Caching of `core.a`
 A compiler command-line option file and the **Aggressively cache compiled core** feature does not work well together.
 For the case of `build.opt` in the build sketch folder, `build.opt` can contain defines that require `core.a` to be recompiled. When multiple Sketches are open, they can no longer reliably share one cached `core.a`. (Looks like) The 1st Sketch to be built has its version of `core.a` cached. Other sketches will get this cached version for their builds.
 
