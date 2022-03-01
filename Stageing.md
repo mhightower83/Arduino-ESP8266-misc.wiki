@@ -1,7 +1,7 @@
-DRAFT
+# DRAFT
 Looks like my Dyslexia/ADHC and the unexpected were getting in the of following the changes described. 
 
-1. The sketch folder optionally has a `build_opt.the file. At build time this file is copied to the build sketch folder as **`build.opt`**. 
+1. The sketch folder optionally has a `build_opt.h` file. At build time this file is copied to the build sketch folder as **`build.opt`**. 
 2. There are no global dependencies to trigger a complete rebuild, when `build.opt` is changed.
 3. 
 Support for adding compiler command-line options to a Sketch has been added to some platforms. A sketch file `build_opt.h` is used to hold the command-line options. It must not contain any "C" code and must not be referenced by any `#include` statements. 
