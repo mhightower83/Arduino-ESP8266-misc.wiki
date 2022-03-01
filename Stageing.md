@@ -37,7 +37,7 @@ To confirm the ideas expressed above work, I updated your script and expanded on
 #
 """
 "Aggressively cache compiled core" must be turned off for a reliable build process.
-In ~/.arduino15/Preferences.txt, to disable the feature:
+In ~/.arduino15/preferences.txt, to disable the feature:
   compiler.cache_core=false
 
 Reference:
