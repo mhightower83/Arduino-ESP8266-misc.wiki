@@ -1,6 +1,6 @@
 ## Focusing on PR#1442
 There are a lot of additional thoughts and discussions out there concerning expanding support for build options on the Arduino IDE; however, those discussions have been ongoing for many years. My guess is they will continue for many more. Ignoring those discussions, 
-this comment only considers the immediate contents of https://github.com/stm32duino/Arduino_Core_STM32/pull/1442#issue-942145032.
+this is my interpretation of the immediate contents of https://github.com/stm32duino/Arduino_Core_STM32/pull/1442#issue-942145032.
 
 Observations of `build_opt.h` in PR#1442
 * To hold the command-line options, the sketch folder optionally contains the `build_opt.h` file.
