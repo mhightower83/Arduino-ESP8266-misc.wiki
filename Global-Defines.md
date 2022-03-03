@@ -1,3 +1,26 @@
+# What is this for?
+This *tweak* enables a Sketch to have a unique set of build properties,
+that apply to all library and core modules built. This is implemented by adding
+some lines to `platform.local.txt` in the *platform* folder and saving [GitHub Gist mhightower83/prebuild-v2.py](https://gist.github.com/mhightower83/0a26fcbf4683aee4b67c87ba56829366) to the *platform*/tools folder.
+
+
+
+# Implementation Objectives
+* Allows you to keep a `.h` file in your Sketch directory, that will be used
+to store global defines. This file will be implicitly included with every
+module built for your Sketch. Do not directly include it in any of your sketch files or
+in any other source files. 
+This file should be named `SketchName.ino.globals.h`, where `SketchName` is the real name of the Sketch.
+* Allows you to keep, project-specific compiler command-line options, in a file in your
+Sketch directory. This can be done by embedding the options in a special "C" block comment.
+An alternative to this method is to create the file `build_opt.h` in the sketch directory.
+* Allows for global-global defines that are applied to all
+Arduino IDE Sketches. The default path/file for this is `Arduino/include/ide_globals.h`
+in the *Sketchbook* directory. This file will be implicitly included with every module built.
+Also, it should not be directly specified in any of the source files.
+* All these features are optional.
+No need to create empty/dummy files, when not used.
+
 # Handle Globals Using prebuild-v2.py
 # Setup/Install
 0. Prerequisites:
@@ -66,28 +89,33 @@ An example of `SketchName.ino.globals.h`:
 -DMYDEFINE="\"Chimichangas do not exist\""
 -O3
 -fanalyzer
--DUMM_STATS=2
+-DUMM_STATS_FULL=1
 */
 
 #ifndef SKETCH_INO_GLOBALS_H
 #define SKETCH_INO_GLOBALS_H
+
 #if defined(__cplusplus)
 // Defines kept private to .cpp modules
 #pragma message("__cplusplus has been seen")
 #endif
+
 #if !defined(__cplusplus) && !defined(__ASSEMBLER__)
 // Defines kept private to .c modules
 #endif
+
 #if defined(__ASSEMBLER__)
 // Defines kept private to assembler modules
 #endif
+
 #endif
 ```
 ## Sketch Specific - Compiler command-line options
-To add compiler command-line options to a Sketch, create the file
+An alternate way to add compiler command-line options to a Sketch, create the file
 `build_opt.h`, in the sketch directory. Place the compiler command-line options in the file.
 Only put compiler command-line options in the file. 
 And, never reference this `build_opt.h` from other source code files. 
+If both `build_opt.h` and an embedded comment block in `SketchName.ino.globals.h` exist, `build_opt.h` is used.
 
 
 While having non "C" code in a `.h` is a bit odd, the file having a `.h` extension allows you to edit it with the Arduino-IDE. Personally, I prefer encapsulating the compiler options in a "C" block comment as shown above.
