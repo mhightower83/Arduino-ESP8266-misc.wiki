@@ -112,7 +112,8 @@ An example of `SketchName.ino.globals.h`:
 ```
 ## Sketch Specific - Compiler command-line options
 An alternate way to add compiler command-line options to a Sketch, create the file
-`build_opt.h`, in the sketch directory. Place the compiler command-line options in the file.
+`build_opt.h`, in the sketch directory. 
+Place the compiler command-line options in the file as you would have created a file for the GCC @file command option.
 Only put compiler command-line options in the file. 
 And, never reference this `build_opt.h` from other source code files. 
 If both `build_opt.h` and an embedded comment block in `SketchName.ino.globals.h` exist, `build_opt.h` is used.
