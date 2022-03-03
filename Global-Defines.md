@@ -53,19 +53,20 @@ A sample of Arduino IDE *message area* text:
 
 1. Using the platform folder you found above, save [GitHub Gist mhightower83/prebuild-v2.py](https://gist.github.com/mhightower83/0a26fcbf4683aee4b67c87ba56829366) to the _platform path_/tools/ directory.
 
-2. Add/Create these entries to `platform.local.txt` in the platform folder.
+2. Add/Create these entries to `platform.local.txt` in the platform folder. This is the same folder that holds the file `platform.txt` it supplements.
 ```
 runtime.tools.prebuild={runtime.platform.path}/tools/prebuild-v2.py
 
 build.opt.source.path={build.source.path}/build_opt.h
-build.opt.path={build.path}/custom/build.opt
-build_opt.proxy.path={build.path}/custom/PROXY.build_opt.h
+build.opt.path={build.path}/core/build.opt
+build_opt.proxy.path={build.path}/core/PROXY.build_opt.h
 globals.h.name={build.project_name}.globals.h
 
 sketchbook.globals.h.path=
 # If a sketchbook global include is desired, use `sketchbook.globals.h.path` to
-# specify a relative path from the home directory.
-# Example: sketchbook.globals.h.path=Arduino/include/ide_globals.h
+# specify a relative path from the home directory. An example assuming the 
+# Arduino Sketchbook path is `~/Arduino`:
+#   sketchbook.globals.h.path=Arduino/include/ide_globals.h
 
 recipe.hooks.prebuild.2.pattern="{runtime.tools.python3.path}/python3" "{runtime.tools.prebuild}" "{build.opt.source.path}" "{build.opt.path}" "{build_opt.proxy.path}" "{globals.h.name}" "{sketchbook.globals.h.path}"
 
@@ -131,8 +132,12 @@ An example of `build_opt.h`:
 
 ## Global Defines for all Sketches in Sketchbook 
 Global global defines for all sketches: 
-If a sketchbook global include is desired, use `sketchbook.globals.h.path=` in `platform.local.txt` to specify a relative path from the home directory. Example: `sketchbook.globals.h.path=Arduino/include/ide_globals.h`
+If a sketchbook global include is desired, use `sketchbook.globals.h.path=` in `platform.local.txt` to specify a relative path from the home directory. 
 
+An example assuming the Arduino Sketchbook path is `~/Arduino`:
+```
+sketchbook.globals.h.path=Arduino/include/ide_globals.h
+```
 To complete this create a folder, `include`, inside your Arduino *Sketchbook* folder. Then inside the `include` folder create the file `ide_globals.h` and place Sketchbook global defines in it.
 
 
