@@ -1,9 +1,12 @@
 # What is this for?
 This *tweak* enables a Sketch to have a unique set of build properties,
 that apply to all library and core modules built. This is implemented by adding
-some lines to `platform.local.txt` in the *platform* folder and saving [GitHub Gist mhightower83/prebuild-v2.py](https://gist.github.com/mhightower83/0a26fcbf4683aee4b67c87ba56829366) to the *platform*/tools folder.
+some lines to `platform.local.txt` and saving [GitHub Gist mhightower83/prebuild-v2.py](https://gist.github.com/mhightower83/0a26fcbf4683aee4b67c87ba56829366) to the tools folder.
 
-
+Supported Options:
+* `SketchName.ino.globals.h` - Sketch global defines and optional embedded compiler command-line options.
+* `build_opt.h` - Raw (not encapsulated) compiler command-line options, an alternative to embedded.
+* Sketchbook Global defines
 
 # Implementation Objectives
 * Allows you to keep a `.h` file in your Sketch directory, that will be used
@@ -21,7 +24,6 @@ Also, it should not be directly specified in any of the source files.
 * All these features are optional.
 No need to create empty/dummy files, when not used.
 
-# Handle Globals Using prebuild-v2.py
 # Setup/Install
 0. Prerequisites:
 * A current version of the Arduino IDE.
