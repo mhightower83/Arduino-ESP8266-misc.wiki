@@ -17,7 +17,7 @@ Every build after shows:
 Compiling core...
 Using precompiled core: /tmp/arduino_cache_435098/core/core_62c943b4b5d2e650148140921e4af2c7.a
 ```
-When an item under the "Tools" pull-down menu is changed, a forced rebuild of `core.a` will occur. And the cached copy is updated. This all works fine and saves a lot of time.
+When an item under the "Tools" pull-down menu is changed, a forced rebuild of `core.a` will occur. And the cached copy is updated. This sketch is now the new owner of the cached `core.a`. Its version is now shared with all the other sketches. This all works fine and saves a lot of time. (These are my observations there is always room for error.)
 
 However, when you introduce `build.opt` into the mix, things get complicated. `build.opt` can contain defines that require `core.a` to be recompiled. When multiple Sketches are open, they can no longer reliably share one cached `core.a`. To use `build.opt` reliably you need to set `compiler.cache_core=false`. Then each sketch will compile its _own_ copy of `core.a`. The alternative when using `compiler.cache_core=true`, is to close all Arduino IDE sketch windows. Start and run _only_ one instance of the IDE, while building a Sketch that uses `build.opt`.
 
