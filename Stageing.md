@@ -1,4 +1,4 @@
-## Global Defines and options for a Build
+## Specify Global Defines and Build Options
 
 To create global defines for a Sketch, in the Sketch folder create a file with a name based on your sketch's file name, followed by `.globals.h`. 
 For example, if the main Sketch file is called `LowWatermark.ino`, its global defines file would be `LowWatermark.ino.globals.h`.
@@ -62,3 +62,6 @@ Global `.h` file: `LowWatermark.ino.globals.h`
 
 #endif
 ```
+## Some things that may confuse
+1. Renaming files does not change the last modified timestamp, possibly causing issues when repacing files by renaming and rebuilding.<br/>A good example of this problem would be to have then fixed a typo in file name `LowWatermark.ino.globals.h`. You need to touch (update timestamp) the file so a "rebuild all" is performed.
+2. When a `.h` file is renamed, a copy of the old file remains in the build sketch folder. This can create confusion if you missed an edit in updating an include in one or more of your modules. That module will continue to use the stale version of the `.h`, until you restart the IDE or other major changes that would cause the IDE to delete and recopy the contents from the source Sketch directory.
