@@ -11,7 +11,7 @@ Actions taken in processing comment block to create `build.opt`
 * for each line, white space is trimmed 
 * blank lines are skipped
 * lines starting with `*`, `//`, or `#` are skipped
-* the results are written to build tree`/core/build.opt`
+* the remaining results are written to build tree`/core/build.opt`
 * `build.opt` is finished with a `-include ...` command, which references the global .h its contents were extracted from.
 
 Example Sketch: `LowWatermark.ino`
@@ -70,11 +70,11 @@ Global `.h` file: `LowWatermark.ino.globals.h`
 #endif
 ```
 # Aggressive Caching of `core.a`
-When used with global defines or compiler command-line options, the **Aggressively cache compiled core** feature will eventually lead to bad builds. When defines, require `core.a` to be recompiled and multiple Sketches are open, they can no longer reliably share one cached `core.a`. In a simple case: The 1st Sketch to be built has its version of `core.a` cached. Other sketches will get this cached version for their builds.
+When used with global defines or compiler command-line options, the **Aggressively cache compiled core** feature will eventually lead to bad builds. When `#define` changes, require `core.a` to be recompiled and multiple Sketches are open, they can no longer reliably share one cached `core.a`. In a simple case: The 1st Sketch to be built has its version of `core.a` cached. Other sketches will get this cached version for their builds.
 
-To turn this off, you need to find the location of `preferences.txt`. Using the Arduino IDE, go to _File->Preferences_. Make note of the path to `prefereces.txt`. You cannot edit the file while the Arduino IDE is running. Close all Arduino IDE windows and edit the file `preferences.txt`. Change `compiler.cache_core=true` to `compiler.cache_core=false` and save. Then each sketch will maintain its _own_ copy of `core.a`. The alternative when using `compiler.cache_core=true`, is to close all Arduino IDE sketch windows. Start and run _only_ one instance of the IDE, while building a Sketch that uses global defines.
+To turn this off, you need to find the location of `preferences.txt`. Using the Arduino IDE, go to _File->Preferences_. Make note of the path to `prefereces.txt`. You cannot edit the file while the Arduino IDE is running. Close all Arduino IDE windows and edit the file `preferences.txt`. Change `compiler.cache_core=true` to `compiler.cache_core=false` and save. Then each sketch will maintain its _own_ copy of `core.a`. The alternative when using `compiler.cache_core=true`, is to close all Arduino IDE sketch windows. Start and run _only_ one instance of the IDE, while building a Sketch that uses global defines. 
 
 
 # Other things that may create build confusion 
 1. Renaming files does not change the last modified timestamp, possibly causing issues when repacing files by renaming and rebuilding. A good example of this problem would be to have then fixed a typo in file name `LowWatermark.ino.globals.h`. You need to touch (update timestamp) the file so a "rebuild all" is performed.
-2. When a `.h` file is renamed, a copy of the old file remains in the build sketch folder. This can create confusion if you missed an edit in updating an include in one or more of your modules. That module will continue to use the stale version of the `.h`, until you restart the IDE or other major changes that would cause the IDE to delete and recopy the contents from the source Sketch directory. Changes on the IDE Tools selection may cause a complete rebuild, clearing the problem.
+2. When a `.h` file is renamed in the sketch folder, a copy of the old file remains in the build sketch folder. This can create confusion if you missed an edit in updating an `#include` in one or more of your modules. That module will continue to use the stale version of the `.h` until you restart the IDE or other major changes that would cause the IDE to delete and recopy the contents from the source Sketch directory. Changes on the IDE Tools selection may cause a complete rebuild, clearing the problem. This may be the culprit for "What! It built fine last night!"
