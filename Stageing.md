@@ -1,44 +1,63 @@
 ## Global Defines and options for a Build
-To create global defines for a Sketch, create a file with a name based on your sketch's file name, followed by `.globals.h`.
+
+To create global defines for a Sketch, in the Sketch folder create a file with a name based on your sketch's file name, followed by `.globals.h`. 
 For example, if the main Sketch file is called `LowWatermark.ino`, its global defines file would be `LowWatermark.ino.globals.h`.
-Any defines placed in this file will be present in all modules built.
+This file will be implicitly included with every module built for your Sketch. Do not directly include it in any of your sketch files or
+in any other source files. There is no need to create empty/dummy files, when not used.
 
-SketchName.ino.globals.h
-    A global h file in the Source Sketch directory. The string SketchName is
-    the actual name of the sketch. A matching copy is kept in the build path/core
-    directory. The file is empty when it does not exist in the source directory.
+This global defines `.h` also supports embedding compiler command-line options in a "C" block comment. Compiler options are placed in a "C" block comment that starts with `/*@create-file:build.opt@`. This signature line must be alone on a single line. The block comment ending `*/` should also be alone on a single line. Inbetween place your builds compiler command-line options. Just as you would have included in a file for the GCC @file command option. 
 
+Example Sketch: `LowWatermark.ino`
+```cpp
+#include <umm_malloc/umm_malloc.h>  // has prototype for umm_free_heap_size_min()
 
-To create global defines for your Sketch, you simply create a file by the name
-`SketchName.ino.globals.h` in your Sketch's directory and place your defines in it. Note `SketchName` must be replaced with the real name of the Sketch.
+void setup() {
+  Serial.begin(115200);
+  delay(200);
+#ifdef MYTITLE1
+  Serial.printf("\r\n" MYTITLE1 MYTITLE2 "\r\n");
+#else
+  Serial.println("ERROR:  MYTITLE1 not present");
+#endif
+  Serial.printf("Heap Low Watermark %u\r\n", umm_free_heap_size_min());
+}
 
-This `.h` also supports embedding compiler command-line options in a block comment.
-
-An example of `SketchName.ino.globals.h`:
+void loop() {}
+```
+Global `.h` file: `LowWatermark.ino.globals.h`
 ```cpp
 /*@create-file:build.opt@
-// This comment block is an alternative to using `build_opt.h`
-// If `build_opt.h` is in your sketch folder, it takes priority over this block.
--DMYDEFINE="\"Chimichangas do not exist\""
+// An embedded build.opt file using a "C" block comment. The starting signature
+// must be on a line by itself. The closing block comment pattern should be on a
+// line by itself. Each line within the block comment will be space trimmed and
+// written to build.opt, skipping blank lines and lines starting with '//', '*'
+// or '#'.
+
+ * ignored
+ # ignored
+-DMYTITLE1="\"Running on \""
 -O3
--fanalyzer
+//-fanalyzer
 -DUMM_STATS_FULL=1
 */
 
-#ifndef SKETCH_INO_GLOBALS_H
-#define SKETCH_INO_GLOBALS_H
+#ifndef LOWWATERMARK_INO_GLOBALS_H
+#define LOWWATERMARK_INO_GLOBALS_H
 
 #if defined(__cplusplus)
 // Defines kept private to .cpp modules
-#pragma message("__cplusplus has been seen")
+//#pragma message("__cplusplus has been seen")
+#define MYTITLE2 "Empty"
 #endif
 
 #if !defined(__cplusplus) && !defined(__ASSEMBLER__)
 // Defines kept private to .c modules
+#define MYTITLE2 "Full"
 #endif
 
 #if defined(__ASSEMBLER__)
 // Defines kept private to assembler modules
+//.err
 #endif
 
 #endif
