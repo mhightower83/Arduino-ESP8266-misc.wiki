@@ -1,11 +1,18 @@
 # How to specify global build defines and options?
 
 To create global defines for a Sketch, in the Sketch folder create a file with a name based on your sketch's file name, followed by `.globals.h`. 
-For example, if the main Sketch file is called `LowWatermark.ino`, its global defines file would be `LowWatermark.ino.globals.h`.
+For example, if the main Sketch's main file is named `LowWatermark.ino`, its global defines file would be `LowWatermark.ino.globals.h`.
 This file will be implicitly included with every module built for your Sketch. Do not directly include it in any of your sketch files or
 in any other source files. There is no need to create empty/dummy files, when not used.
 
-This global defines `.h` also supports embedding compiler command-line options in a "C" block comment. Compiler options are placed in a "C" block comment that starts with `/*@create-file:build.opt@`. This signature line must be alone on a single line. The block comment ending `*/` should also be alone on a single line. Inbetween place your builds compiler command-line options. Just as you would have included in a file for the GCC @file command option. 
+This global defines `.h` also supports embedding compiler command-line options in a special "C" block comment. Compiler options are placed in a "C" block comment that starts with `/*@create-file:build.opt@`. This signature line must be alone on a single line. The block comment ending `*/` should also be alone on a single line. In between place your compiler command-line options. Just as you would have for the GCC @file command option. 
+
+Actions taken in processing comment block to create `build.opt`
+* for each line, white space is trimmed 
+* blank lines are skipped
+* lines starting with `*`, `//`, or `#` are skipped
+* the results are written to build tree`/core/build.opt`
+* `build.opt` is finished with a `-include ...` command, which references the global .h its contents were extracted from.
 
 Example Sketch: `LowWatermark.ino`
 ```cpp
@@ -33,10 +40,10 @@ Global `.h` file: `LowWatermark.ino.globals.h`
 // written to build.opt, skipping blank lines and lines starting with '//', '*'
 // or '#'.
 
- * ignored
- # ignored
+ * this line is ignored
+ # this line is ignored
 -DMYTITLE1="\"Running on \""
--O3
+  -O3
 //-fanalyzer
 -DUMM_STATS_FULL=1
 */
