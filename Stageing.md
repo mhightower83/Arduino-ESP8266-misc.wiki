@@ -71,7 +71,7 @@ Global `.h` file: `LowWatermark.ino.globals.h`
 ```
 # Aggressive Caching of `core.a`
 Using global defines or compiler command-line options will lead to bad builds when the **Aggressively cache compiled core** feature is enabled.
-When `#define` changes require `core.a` to be recompiled, and multiple Sketches are open, they can no longer reliably share one cached `core.a`. In a simple case: The 1st Sketch to be built has its version of `core.a` cached. Other sketches will get this cached version for their builds.
+When `#define` changes require `core.a` to be recompiled, and multiple Sketches are open, they can no longer reliably share one cached `core.a`. In a simple case: The 1st Sketch to be built has its version of `core.a` cached. Other sketches will use this cached version for their builds.
 
 
 To turn this off, you need to find the location of `preferences.txt`. Using the Arduino IDE, go to _File->Preferences_. Make note of the path to `prefereces.txt`. You cannot edit the file while the Arduino IDE is running. Close all Arduino IDE windows and edit the file `preferences.txt`. Change `compiler.cache_core=true` to `compiler.cache_core=false` and save. Then each sketch will maintain its _own_ copy of `core.a`. The alternative when using `compiler.cache_core=true`, is to close all Arduino IDE sketch windows. Start and run _only_ one instance of the IDE, while building a Sketch that uses global defines. 
