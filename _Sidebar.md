@@ -29,7 +29,7 @@
 * [Memory Fences](Memory-Fences)
 * [Critical Sections on the ESP8266](Critical-Sections-on-the-ESP8266)
 * [Atomic Operators](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Atomic-Operators)
-* [ASM on the ESP8266](ASM-on-the-ESP8266)</li>
+* [ASM on the ESP8266](ASM-on-the-ESP8266)
 </details>
 
 [ESP8266 References](ESP8266-References-and-Notes)
