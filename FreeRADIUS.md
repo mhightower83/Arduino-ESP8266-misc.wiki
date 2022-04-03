@@ -1,6 +1,7 @@
 # WIP
 # FreeRADIUS
-This description is based on search results and observations of FreeRADIUS running on _pfsense_.
+Notes for FreeRADIUS running on pfsense and the WiFi Enterprise option on the ESP8266.
+This description is based on search results and observations.
 
 On pfSense->Services->FreeRADIUS->EAP there are 7 config blocks.
 * EAP
