@@ -7,7 +7,7 @@ On pfSense->Services->FreeRADIUS->EAP there are 7 config blocks.
 * Certificates for TLS
 * EAP-TLS
 * EAP-TLS Cache
-* EAP-TLS with OCSP support
+* EAP-TLS with [OCSP](https://en.wikipedia.org/wiki/OCSP_stapling) support
 * EAP-TTLS
 * EAP-PEAP
 
