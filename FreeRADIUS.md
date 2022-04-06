@@ -21,7 +21,9 @@ While EAP is _not_ an authentication method, it can encapsulate an authenticatio
 * The client must have a certificate.
 * Deployment wise may be the most popular
 * The ESP8266 crashes on connect double free of a memory allocation.
-   - May also have memory leaks (32 bytes) on reconnects.
+   - May also have memory leaks on reconnects.
+      - The heap spaced leaked contains the string for Identity
+      - For "anonymous@espressif.com", that is about 40 bytes for the debug build. (16 bytes overhead, 8 byte aligned)
 
 ## EAP-TTLS
 ### EAP-TTLS-MD5
