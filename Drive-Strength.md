@@ -15,7 +15,7 @@ So concluding: the ESP32 can drive 50mA or so on an output pin, but this may lea
 
 [3]: For a slightly more experimental approach to understanding drive strengths, see [https://.../Raspberry/Understanding_Outputs](http://www.thebox.myzen.co.uk/Raspberry/Understanding_Outputs.html). It relates to the Raspberry Pi so the values are different and I'm not 100% sure if our pad drivers work in exactly the same way, but it may help to give you some intuition for this stuff.
 
-**My Summary Thoughts**
+## My Summary Thoughts
 
 Reflecting on the above post these are my thoughts. Since the ESP32 is the next generation after the ESP8266, I'll assume they share some of their Characteristics. The ESP8266 GPIO pins also have a 12mA maximum output current rating; however, it does not have the ability to control _Drive Strength_. I am having trouble with _Ringing_ with just about any length of wire. From that, I jump to the conclusion. The _Drive Strength_ level on the ESP8266 must be equivalent to the ESP32 at maximum. External components will need to be added to control ringing. Transistors should always be driven through resistors. SPI Bus should be using series resistors, etc. To limit cross-talk the resistors should be placed as close to the ESP8266 module (output pins) as possible.
 
