@@ -11,6 +11,7 @@
 * [Upgrading Flash Chips](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Upgrading-Flash-Chips), QIO, and DIO
 * [Dodgy Extra  2K of DRAM or CONT](Extra-2K-DRAM---Maybe#extra-2k-dram---maybe) - WIP
 * [WDTracks](0-WDTracks#watch-dog-tracks) - Print last call before WDT
+* [5V Tolerant I/O?](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/5V-tolerant-I-O%3F)
 ## Programming
 <details open>
 <summary>Arduino IDE specific</summary>
