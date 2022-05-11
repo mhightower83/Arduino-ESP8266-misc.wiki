@@ -1,9 +1,10 @@
-Good discussion here:
+### Good discussion here:
 * [Is ESP8266 I/O really 5V tolerant?](https://ba0sh1.com/2016/08/03/is-esp8266-io-really-5v-tolerant/)
 
 If you consider the issue of ringing, I prefer to play it safe and incorporate the level conversion in the resistor selection when addressing [ringing](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Drive-Strength/#my-summary-thoughts).
 
-Research References:
+### Research References:
+Find a FET for those level translator circuits
 * [What can I replace a BSS138 N-Channel MOSFET with?](https://electronics.stackexchange.com/q/242424)
   * [Picking FET for level translator circuit](https://electronics.stackexchange.com/a/242445)
     * [For easy soldering TN0702 looks promissing](https://ww1.microchip.com/downloads/en/DeviceDoc/TN0702%20C080813.pdf)
