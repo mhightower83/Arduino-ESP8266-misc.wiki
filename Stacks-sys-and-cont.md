@@ -5,9 +5,9 @@ The Boot ROM functions that support WPS and `aes_unwrap()` have buffers toward t
 
 To use WPS, the user stack needs to be moved out of this 8K space, allowing the system stack to move up closer to `0x40000000` out of the way of the WPS hardcoded buffers. Placing a call to `disable_extra4k_at_link_time()` anywhere in your sketch does this. In this configuration, the system stack is about 6K bytes. If you are not using WPS, you get the whole 8K for the system stack. This comes at the expense of 4K of heap space. The user stack is defined in lower user data memory. The heap size is the resulting unused memory below `0x3FFFC000`.
 
-When the system stack grows down below `0x3FFFE000`, maybe an HWDT or other weird crashes.
+When the system stack grows down below `0x3FFFE000`, you may see an HWDT or other weird crashes.
 
-When WPS is used without `disable_extra4k_at_link_time()`, maybe an HWDT or other weird crashes.
+When WPS is used without `disable_extra4k_at_link_time()`, you may see an HWDT or other weird crashes.
 
 
 
