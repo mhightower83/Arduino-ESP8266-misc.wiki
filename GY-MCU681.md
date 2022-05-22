@@ -8,7 +8,7 @@ Part list of GY-MCU681
 * [SHTC3](https://sensirion.com/media/documents/643F9C8E/6164081E/Sensirion_Humidity_Sensors_SHTC3_Datasheet.pdf) - temperature and humidity sensor
 * ??, Unknown processor with markings scratched out. Smaller pin count, 20, than STM32F05186 (32) used on GY-MCU680V1.
 * Marking 01V KU, Maybe [BMP280](https://cdn-shop.adafruit.com/datasheets/BST-BMP280-DS001-11.pdf), barometric pressure sensor
-* Marking 4B2X, 5 to 3.3 volt regulator
+* Marking [4B2X](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Power%2C-LDO-Regulators#torex-semiconductor-xc6204-marked-4a2x-and-4b2x), LDO Volt Regulator 3.3V
 
 Part list of GY-MCU680V1
 * BME680 
