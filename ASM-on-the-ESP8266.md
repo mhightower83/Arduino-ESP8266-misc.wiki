@@ -125,7 +125,7 @@ The compiler only knows what you tell it about your inline assembly. What it kno
     * Do not modify the contents of input registers. If you need to, move the register to the output list as a read/write register, `uint32_t val=42; ASM("... \n\t" : "+&ar"(val) : "r"(val_in):);`. 
 
 * Tell it if you call a function that might modify the scratch registers `a0`,`a2`-`a11`.
-  * eg `ASM VOLATILE ("callx0 %0\n\t" :: "r"(Cache_Read_Disable): "memory");`
+  * eg `ASM VOLATILE ("callx0 %0\n\t" :: "r"(Cache_Read_Disable): "a0", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11", "memory");`
 
 * Things get confusing when saving to a global variable or other memory block address:
   * When you need to save to a global variable you are saving to a memory location.
