@@ -124,13 +124,13 @@ The compiler only knows what you tell it about your inline assembly. What it kno
         * If you want a register held value that your ASM only reads to not be reloaded later for "C" code references, use it as an output register (+a) and only read it. This may not always have a minimizing effect on size. If the register pool runs empty, it could force the compiler to save the register value on the stack for later. I am finding it is always a good idea to look at what the compiler did to your diligently written Extended ASM and the surrounding code.
     * Do not modify the contents of input registers. If you need to, move the register to the output list as a read/write register, `uint32_t val=42; ASM("... \n\t" : "+&ar"(val) : "r"(val_in):);`. 
 
-* Tell it if you call a function that might modify the scratch registers `a0`,`a2`-`a11`.
+* When calling a function remember to list the modified scratch registers `a0`,`a2`-`a11`. After the clobbered registers, include "memory" to prevent the optimizer from moving the line. This is often needed when used in a loop without any local variable references.
   * eg `ASM VOLATILE ("callx0 %0\n\t" :: "r"(Cache_Read_Disable): "a0", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11", "memory");`
 
 * Things get confusing when saving to a global variable or other memory block address:
   * When you need to save to a global variable you are saving to a memory location.
-  * ~I was unable to use an output registers to save to a global variable.~
-  * When output is a memory location, you use a base register to reference it. That base register is an input. TODO: Needs better thought organization/cleanup.
+  * ~I was unable to use an output register to save to a global variable.~
+  * When the output is a memory location, you use a base register to reference it. That base register is an input. TODO: Needs better thought organization/cleanup.
     * I had to pass the global variable address via an input register instead.
     * Then, use that register as a base register to an `s32i.n` instruction to save/output.
   * The example below saves the address location of `data` to the memory location of `save_here`
