@@ -1,3 +1,14 @@
+# Status
+A PR adding this feature to Arduino ESP8266 has been merged. See [arduino-esp8266.readthedocs](https://arduino-esp8266.readthedocs.io/en/latest/faq/a06-global-build-options.html?highlight=build.opt#how-to-specify-global-build-defines-and-options) for details.
+
+The features this page will add, is support for 
+* Option for an Arduino IDE-wide `globals.h` file. This was omitted from the PR due to concerns of set and forget confusion it could cause. If you share this concern, you can omit the setting.
+* Option to split `build.opt` options into two block "C" comments, one for production and one for debugging. This one is currently in PR [Add debug support for build.opt #8637](https://github.com/esp8266/Arduino/pull/8637).
+
+[GitHub Gist mhightower83/prebuild-v2.py](https://gist.github.com/mhightower83/0a26fcbf4683aee4b67c87ba56829366) has these two features added.
+
+# The remainder of this page is stale and will be updated later
+
 # What is this for?
 This *tweak* enables a Sketch to have a unique set of build properties,
 that apply to all library and core modules built. This is implemented by adding
