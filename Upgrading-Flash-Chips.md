@@ -47,3 +47,13 @@ Just to prove the `--non-volatile` option can work. With this line the setting o
 esptool.py --chip esp8266 write_flash_status  0x600200 --bytes 3 --non-volatile
 ```
 And persist after a power cycle as you would expect.
+# Tangent 
+In Arduino ESP8266, the current core has QIO disabled. An empty `user_spi_flash_dio_to_qio_pre_init()` can be found in `core_esp8266_phy.cpp`
+   
+https://github.com/espressif/ESP8266_NONOS_SDK/issues/8#issuecomment-302009367
+
+5. Reduce iRAM usage by transferring some functions to flash；
+    * add weak function void user_spi_flash_dio_to_qio_pre_init(void). If the dio to qio flash mode is not used, users can add an empty user_spi_flash_dio_to_qio_pre_init on the application side to reduce iRAM usage;
+
+```
+```
