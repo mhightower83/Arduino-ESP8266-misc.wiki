@@ -55,5 +55,10 @@ https://github.com/espressif/ESP8266_NONOS_SDK/issues/8#issuecomment-302009367
 5. Reduce iRAM usage by transferring some functions to flash；
     * add weak function void user_spi_flash_dio_to_qio_pre_init(void). If the dio to qio flash mode is not used, users can add an empty user_spi_flash_dio_to_qio_pre_init on the application side to reduce iRAM usage;
 
+
+## `flashchip->deviceId` not updated by NONOS SDK
+`flashchip->deviceId` is preset by the Boot ROM and the NONOS SDK does _not_ update to match the actual Flash Chip ID. This failure is not affected by the presence or absence of an empty `user_spi_flash_dio_to_qio_pre_init()`.
+`spi_flash_get_id()` or `ESP.getFlashChipId()` return the correct Flash Chip ID. 
 ```
+extern uint32_t spi_flash_get_id (void); // <user_interface.h>
 ```
