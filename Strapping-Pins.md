@@ -1,0 +1,19 @@
+# Strapping Pins
+Adapted text from https://www.esp32.com/viewtopic.php?t=5970 for the ESP8266
+
+ESP8266 has 3 strapping pins:
+* GPIO0:  internal pull-up
+* GPIO2:  internal pull-up
+* GPIO15: internal pull-up, usually has board-level 12K pull-down
+
+RO Register 0x60000318 holds GPIO_IN_DATA [15:0] and GPIO_IN GPIO_STRAPPING [31:16]. 
+The values of the lower three pins of GPIO_STRAPPING are matched up with the above list.
+During the chip power-on reset, the latches of the strapping pins sample the voltage level as strapping bits of ”0”
+or ”1”, and hold these bits until the chip is powered down or shut down. The strapping bits configure the device
+boot mode, ~the operating voltage of VDD_SDIO, and other system initial settings (don't know if this is true for ESP8266)~.
+Each strapping pin is connected with its internal pull-up/pull-down during the chip reset. Consequently, if a strapping
+pin is unconnected or the connected external circuit is high-impendence, the internal weak pull-up/pull-down
+will determine the default input level of the strapping pins.
+To change the strapping bit values, users can apply the external pull-down/pull-up resistances, or use the host
+MCU’s GPIOs to control the voltage level of these pins when powering on ESP32.
+After reset, the strapping pins work as the normal functions pins.
