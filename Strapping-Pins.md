@@ -2,9 +2,10 @@
 Adapted text from https://www.esp32.com/viewtopic.php?t=5970 for the ESP8266
 
 ESP8266 has 3 strapping pins:
-* GPIO0:  internal pull-up
 * GPIO2:  internal pull-up
+* GPIO0:  internal pull-up
 * GPIO15: internal pull-up, usually has board-level 12K pull-down
+* At the moment I am assuming these are in this order in the GPIO_STRAPPING field as least to highest bit order.
 
 RO Register 0x60000318 holds GPIO_IN_DATA [15:0] and GPIO_IN GPIO_STRAPPING [31:16]. 
 The values of the lower three pins of GPIO_STRAPPING are matched up with the above list.
