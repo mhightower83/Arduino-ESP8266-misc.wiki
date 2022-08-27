@@ -14,6 +14,6 @@ boot mode, ~the operating voltage of VDD_SDIO, and other system initial settings
 Each strapping pin is connected with its internal pull-up/pull-down during the chip reset. Consequently, if a strapping
 pin is unconnected or the connected external circuit is high-impendence, the internal weak pull-up/pull-down
 will determine the default input level of the strapping pins.
-To change the strapping bit values, users can apply the external pull-down/pull-up resistances, or use the host
-MCU’s GPIOs to control the voltage level of these pins when powering on ESP32.
-After reset, the strapping pins work as the normal functions pins.
+To change the strapping bit values, users can apply the external pull-down/pull-up resistances, or if paired with an MCU, the host
+MCU’s GPIOs control the voltage level of these pins when powering on ESP8266.
+After reset, the strapping pins work as the normal function pins.
