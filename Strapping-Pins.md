@@ -7,7 +7,12 @@ ESP8266 has 3 strapping pins:
 * GPIO2:  internal pull-up
 * GPIO0:  internal pull-up
 * GPIO15: internal pull-up, usually has board-level 10-12K pull-down
-* At the moment I am assuming these are in this order in the GPIO_STRAPPING field as least to highest bit order.
+
+The above pins are listed in the order of least to highest bit in the GPIO_STRAPPING field.
+On reset, these bits are shown in the boot message as `boot mode:(GPIO_STAPPING, ?)`.
+```
+ ets Jan  8 2013,rst cause:2, boot mode:(1,6)
+```
 
 RO Register GPIO_IN, 0x60000318, holds GPIO_IN_DATA [15:0] and GPIO_STRAPPING [31:16]. 
 The values of the lower three pins of GPIO_STRAPPING are matched up with the above list.
