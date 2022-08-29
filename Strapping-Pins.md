@@ -9,7 +9,7 @@ ESP8266 has 3 strapping pins:
 * GPIO15: internal pull-up, usually has board-level 10-12K pull-down
 * At the moment I am assuming these are in this order in the GPIO_STRAPPING field as least to highest bit order.
 
-RO Register 0x60000318 holds GPIO_IN_DATA [15:0] and GPIO_STRAPPING [31:16]. 
+RO Register GPIO_IN, 0x60000318, holds GPIO_IN_DATA [15:0] and GPIO_STRAPPING [31:16]. 
 The values of the lower three pins of GPIO_STRAPPING are matched up with the above list.
 During the chip power-on reset, the latches of the strapping pins sample the voltage level as strapping bits of ”0”
 or ”1”, and hold these bits until the chip is powered down or shut down. The strapping bits configure the device
