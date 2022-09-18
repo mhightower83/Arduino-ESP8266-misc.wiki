@@ -63,3 +63,16 @@ https://github.com/espressif/ESP8266_NONOS_SDK/issues/8#issuecomment-302009367
 extern uint32_t spi_flash_get_id (void); // <user_interface.h>
 ```
 However, the NONOS SDK does set `flashchip->chip_size` to the configured size of Flash Chip as supplied by the [Firmware Image Header](https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/firmware-image-format.html#file-header). Byte 3, _SPI Flash Info_, at the beginning of the flashed image.
+
+Booting from blank flash
+```
+└─▶ pyserial-miniterm  /dev/ttyUSB0 74880
+--- Miniterm on /dev/ttyUSB0  74880,8,N,1 ---
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---
+--- DTR inactive ---
+--- DTR active ---
+
+ ets Jan  8 2013,rst cause:2, boot mode:(3,7)
+
+ets_main.c 
+```
