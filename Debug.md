@@ -1,0 +1,22 @@
+# assert
+[C++ docs on `assert`](https://en.cppreference.com/w/cpp/error/assert)
+
+How to use the `assert` macro with a [message](https://stackoverflow.com/a/40853494).
+
+Method 1:
+```cpp
+bool testbool = false;
+assert(("this is the time", testbool));
+```
+
+Method 2:
+```cpp
+bool testbool = false;
+assert(testbool && "This is a message");
+```
+
+With method 2 newer compilers may give a warning. Alternative:
+```cpp
+bool testbool = false;
+assert(testbool && (NULL != "This is a message"));
+```
