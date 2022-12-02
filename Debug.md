@@ -1,4 +1,6 @@
-# assert
+# Debug Specifics I Forget Over Time
+
+## assert
 Performs run-time assertion checking when `NDEBUG` is not defined.
 [C++ docs on `assert`](https://en.cppreference.com/w/cpp/error/assert)
 
@@ -21,5 +23,5 @@ With method 2 newer compilers may give a warning. Alternative:
 bool testbool = false;
 assert(testbool && (NULL != "This is a message"));
 ```
-# static_assert
+## static_assert
 Performs compile-time assertion checking. [C++ docs on `static_assert`](https://en.cppreference.com/w/cpp/language/static_assert)
