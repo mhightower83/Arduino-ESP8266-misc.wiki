@@ -25,3 +25,7 @@ assert(testbool && (NULL != "This is a message"));
 ```
 ## static_assert
 Performs compile-time assertion checking. [C++ docs on `static_assert`](https://en.cppreference.com/w/cpp/language/static_assert)
+```cpp
+static_assert ( bool-constexpr , message ); //	(since C++11)
+static_assert ( bool-constexpr );           //	(since C++17)
+```
