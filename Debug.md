@@ -1,4 +1,4 @@
-# Debug Specifics I Forget Over Time
+# C++ Specifics I Forget Over Time
 
 ## assert
 Performs run-time assertion checking when `NDEBUG` is not defined.
@@ -29,3 +29,6 @@ Performs compile-time assertion checking. [C++ docs on `static_assert`](https://
 static_assert ( bool-constexpr , message ); //	(since C++11)
 static_assert ( bool-constexpr );           //	(since C++17)
 ```
+
+## C++ Operator Precedence
+[C++ Operator Precedence](https://en.cppreference.com/w/cpp/language/operator_precedence)
