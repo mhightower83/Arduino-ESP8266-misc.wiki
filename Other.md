@@ -1,4 +1,7 @@
 ## Other
+Things I may need that don't merit showing to everyone and don't need to be 100% hidden.
+
+[Debug](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Debug)
 <details>
   <summary>Project Research Notes</summary>
 
