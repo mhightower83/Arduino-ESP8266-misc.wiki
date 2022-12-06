@@ -8,7 +8,7 @@ There are a few projects out there that use the ESP8266 and ESP32 for packet sni
    * [ESP-Bug](https://github.com/AlexLynd/ESP-Bug) appear to build on FriendDetector switches on/off of Sniffer mode so it can POST to PHP server.
 * [ESP8266 Sniffer, Update to Ray Burnette's Sniffer](https://www.hackster.io/kosme/esp8266-sniffer-9e4770)
 * [ArduinoPcap](https://github.com/spacehuhn/ArduinoPcap), [Youtube](https://www.youtube.com/watch?v=3Ac6X6ZBQ0g) - Hint toward the ESP32 maybe having more complete packets. Interfaces to WireShark via serial.
-* [PacketMonitor32](https://github.com/spacehuhn/PacketMonitor32#packetmonitor32) 
+* [PacketMonitor32](https://github.com/spacehuhn/PacketMonitor32#packetmonitor32) This one may be useful for WiFi congestion monitoring. However, needs some work to find libraries to support and port to available hardware. The last update was 5 years ago. Issues and PRs appear to be ignored. :frowning_face: 
 * [esp8266-simple-sniffer](https://github.com/n0w/esp8266-simple-sniffer), [Blog](https://carvesystems.com/news/writing-a-simple-esp8266-based-sniffer/)
 * [016_wifi_sniffer](https://github.com/lpodkalicki/blog/tree/master/esp8266/016_wifi_sniffer), [Blog](https://blog.podkalicki.com/esp8266-wifi-sniffer/)
 * [esp8266-sniffer](https://github.com/kalanda/esp8266-sniffer)
