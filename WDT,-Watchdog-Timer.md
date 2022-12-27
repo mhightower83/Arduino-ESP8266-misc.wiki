@@ -1,4 +1,8 @@
-The watchdog timer hardware supports a level-1 interrupt and/or a hardware reset (EXT_RST). NON-OS SDK does not supply an ISR handler for the WDT level-1 interrupt. The event is ignored; however, the elapsed time is added to the total time for a WDT Reset to occur. The SDK builds a separate Soft WDT using a timer with NMI support. These det
+My notes and extrapolations from the source code found [here](https://github.com/espressif/ESP8266_RTOS_SDK/blob/d48c4c17068f584d47523bab0d4c94259724ba56/components/esp8266/source/task_wdt.c#L131).
+
+The watchdog timer hardware supports a level-1 interrupt and can generate a hardware reset. NON-OS SDK does not supply an ISR handler for the WDT level-1 interrupt. The event is ignored; however, the elapsed time is added to the total time for a WDT Reset to occur. The SDK builds a separate Soft WDT using a timer with NMI support. 
+
+Some defines:
 
 ```cpp
 #define REG_WRITE(_r, _v)       (*(volatile uint32_t *)(_r)) = (_v)
@@ -56,6 +60,7 @@ The watchdog timer hardware supports a level-1 interrupt and/or a hardware reset
     SET_PERI_REG_BITS(PERIPHS_WDT_BASEADDR + WDT_CTL_ADDRESS, WDT_CTL_RSTLEN_MASK, 7 << WDT_CTL_RSTLEN_LSB, 0);
 ```
     
+`WDT_CTL_RSPMOD_MASK` allows the selection of either a level-1 interrupt or hardware reset after the timer, defined at `WDT_OP_ADDRESS`, elapses. Or you can use both. In this scenario, `WDT_OP_ADDRESS` holds the level-1 interrupt timer value and `WDT_OP_ND_ADDRESS` holds the timer value for the hardware reset. The two timers work in cascade. First, the level-1 interrupt timer has to expire then the hardware reset timer must expire before the ESP8266 reboots.
 
 Values for `WDT_CTL_RSPMOD_MASK`:
  * BIT1 0x02 - 0 Hardware Reset enabled
@@ -64,7 +69,7 @@ Values for `WDT_CTL_RSPMOD_MASK`:
 If an ISR is not attached, then the two counter values are summed for the duration before HWDT Reset.
 NON-OS SDK implements an NMI Timer-based Soft WDT instead of using a level-1 WDT handler.
  * 1, Disables WDT Reset. We have WDT Interrupt after the duration defined by WDT_OP_ADDRESS.
-To receive another interrupt, you must feed the dog.
+To receive another "interrupt", you must feed the dog.
  * 2, Disables WDT Interrupt. We have WDT Reset after the duration defined by WDT_OP_ADDRESS
  * 3, same as 2. You cannot disable the WDT with this option.
 
