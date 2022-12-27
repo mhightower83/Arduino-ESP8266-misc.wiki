@@ -1,4 +1,5 @@
-The watchdog timer hardware supports a level-1 interrupt and/or a hardware reset (EXT_RST)
+The watchdog timer hardware supports a level-1 interrupt and/or a hardware reset (EXT_RST). NON-OS SDK does not supply an ISR handler for the WDT level-1 interrupt. The event is ignored; however, the elapsed time is added to the total time for a WDT Reset to occur. The SDK builds a separate Soft WDT using a timer with NMI support.
+
 ```cpp
 #define REG_WRITE(_r, _v)       (*(volatile uint32_t *)(_r)) = (_v)
 #define REG_READ(_r)            (*(volatile uint32_t *)(_r))
