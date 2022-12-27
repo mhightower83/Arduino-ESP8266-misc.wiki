@@ -66,7 +66,7 @@ NON-OS SDK implements an NMI Timer-based Soft WDT instead of using a level-1 WDT
  * 1, Disables WDT Reset. We have WDT Interrupt after the duration defined by WDT_OP_ADDRESS.
 To receive another interrupt, you must feed the dog.
  * 2, Disables WDT Interrupt. We have WDT Reset after the duration defined by WDT_OP_ADDRESS
- * 3, same as 2
+ * 3, same as 2. You cannot disable the WDT with this option.
 
 ```cpp
     // interrupt then reset
