@@ -87,7 +87,8 @@ The default for the NMI Based WDT can be changed from `setup()` by adding lines 
 extern uint32_t soft_wdt_interval;
 soft_wdt_interval = 50 * 1000 * 1000; // us, about 50 secs before Soft WDT hits
 
-extern "C" void pp_soft_wdt_stop(void);
-pp_soft_wdt_stop(); // Doesn't really stop the WDT; however, it does reload `soft_wdt_interval` into the timer.
+extern "C" void pp_soft_wdt_restart(void);
+pp_soft_wdt_restart(); 
 // In a more indirect way and not immediate, `pp_soft_wdt_feed` would also work.
+// Don't use pp_soft_wdt_stop() it doesn't stop and resets the timer to a hard-coded constant.
 ```
