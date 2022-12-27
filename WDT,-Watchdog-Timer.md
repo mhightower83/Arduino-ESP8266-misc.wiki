@@ -80,3 +80,10 @@ To receive another "interrupt", you must feed the dog.
     // start task watch dog1
     SET_PERI_REG_BITS(PERIPHS_WDT_BASEADDR + WDT_CTL_ADDRESS, WDT_CTL_EN_MASK, 1 << WDT_CTL_EN_LSB, 0);
 ```
+
+## NMI Soft WDT
+The default for the NMI Based WDT can be changed from `setup()` by adding lines like these and a call to refresh the WDT. Note unless you alter the HWDT you will hit that event 1st.
+```cpp
+extern uint32_t soft_wdt_interval;
+soft_wdt_interval = 50 * 1000 * 1000; // us, about 50 secs before Soft WDT hits
+```
