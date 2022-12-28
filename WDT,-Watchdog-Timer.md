@@ -5,8 +5,8 @@
 
 My notes and explorations with WDT inspired by the source code found [here](https://github.com/espressif/ESP8266_RTOS_SDK/blob/d48c4c17068f584d47523bab0d4c94259724ba56/components/esp8266/source/task_wdt.c#L131).
 
-On the ESP8266, there are two independent Watchdog Timers one hardware and one software using NMI timers.
-The WDT hardware supports a level-1 interrupt timer and a hardware reset timer. NON-OS SDK does not supply an ISR handler for the WDT level-1 interrupt. The event is ignored; however, the elapsed time is added to the total time for a WDT Reset to occur. The SDK builds a separate Soft WDT using a timer with NMI support. 
+On the ESP8266, there are two independent Watchdog Timers one hardware and one software using an NMI timer.
+The WDT hardware supports a level-1 interrupt timer and a hardware reset timer. NON-OS SDK does not supply an ISR handler for the WDT level-1 interrupt. The event is ignored; however, the elapsed time is added to the total time for a WDT Reset to occur. The SDK has a separate software-based WDT using a timer with NMI support. 
 
 ## Hardware WDT
 Some defines:
@@ -43,7 +43,7 @@ Some defines:
 //}}
 ```
 
-
+Code to change the hardware WDT times
 ```cpp
     xt_rsil(15);
 
@@ -67,7 +67,7 @@ Some defines:
     SET_PERI_REG_BITS(PERIPHS_WDT_BASEADDR + WDT_CTL_ADDRESS, WDT_CTL_RSTLEN_MASK, 7 << WDT_CTL_RSTLEN_LSB, 0);
 ```
     
-`WDT_CTL_RSPMOD_MASK` allows the selection of either a level-1 interrupt or hardware reset after the timer, defined at `WDT_OP_ADDRESS`, elapses. Or you can use both. In this scenario, `WDT_OP_ADDRESS` holds the level-1 interrupt timer value and `WDT_OP_ND_ADDRESS` holds the timer value for the hardware reset. The two timers work in cascade. First, the level-1 interrupt timer has to expire then the hardware reset timer must expire before the ESP8266 reboots.
+`WDT_CTL_RSPMOD_MASK` allows the selection of either a level-1 interrupt or hardware reset after the timer, defined at `WDT_OP_ADDRESS`, elapses. Or you can use both. In this scenario, `WDT_OP_ADDRESS` holds the level-1 interrupt timer value and `WDT_OP_ND_ADDRESS` holds the timer value for the hardware reset. The two timers work in a cascade. First, the level-1 interrupt timer has to expire then the hardware reset timer must expire before the ESP8266 reboots.
 
 Values for `WDT_CTL_RSPMOD_MASK`:
  * BIT1 0x02 - 0 Hardware Reset enabled
