@@ -1,9 +1,9 @@
 # Watchdog Timer
 My notes and explorations with WDT inspired by the source code found [here](https://github.com/espressif/ESP8266_RTOS_SDK/blob/d48c4c17068f584d47523bab0d4c94259724ba56/components/esp8266/source/task_wdt.c#L131).
 
-[Hardware WDT](hardware-wdt)
+[Hardware WDT](#hardware-wdt)
 
-[NMI Timer Software WDT](nmi-timer-software-wdt)
+[NMI Timer Software WDT](#nmi-timer-software-wdt)
 
 On the ESP8266, there are two Watchdog Timers one hardware and one software using NMI timers.
 The WDT hardware supports a level-1 interrupt timer and a hardware reset timer. NON-OS SDK does not supply an ISR handler for the WDT level-1 interrupt. The event is ignored; however, the elapsed time is added to the total time for a WDT Reset to occur. The SDK builds a separate Soft WDT using a timer with NMI support. 
