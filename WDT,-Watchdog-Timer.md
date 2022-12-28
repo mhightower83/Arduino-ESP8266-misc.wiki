@@ -91,14 +91,13 @@ To receive another "interrupt", you must feed the dog.
 ## NMI Timer Software WDT
 In SDK v3.0.5, a 64-bit counter is used to generate an NMI every 3 seconds. Without calls to feed the Watchdog, the NMI handler code calls `system_restart_local()` on the second interrupt. This function is wrapped by the Arduino ESP8266 Postmortem and presents a stack trace before allowing the SDK to continue. Calls to `system_soft_wdt_feed()`, `system_soft_wdt_stop()`, or `system_soft_wdt_restart()` will all feed both the hardware Watchdog and the NMI Software Watchdog. Without feeding the Watchdog, the time it takes to get a Soft WDT event ranges from 3 to under 6 seconds. This has to do with the timing of your call to feed and the 3-second interval NMI timer.
 
-> `system_soft_wdt_stop()` - it effectively does a `system_soft_wdt_feed()` and restores the compile time 3-second interval timer.
-It does not stop anything.
-
-
-The Soft WDT NMI interval can be changed by adding lines like those below. Note unless you alter the hardware WDT you will hit its ~8.5-second and reboot without notice.
+The Soft WDT NMI interval can be changed by adding lines like those below. Note unless you alter the hardware WDT you could hit its 8.2-second timer and reboot without notice.
 ```cpp
 #include <user_interface.h>
 extern uint32_t soft_wdt_interval;
 soft_wdt_interval = 4 * 1000 * 1000; // us, about 4 - 8 secs before Soft WDT Exception.
 system_soft_wdt_restart(); 
 ```
+
+`system_soft_wdt_stop()` effectively does a `system_soft_wdt_feed()` and restores the compile time 3-second interval timer.
+It does not stop anything. This undoes the above example. For feeding the WDT, use `system_soft_wdt_feed()`.
