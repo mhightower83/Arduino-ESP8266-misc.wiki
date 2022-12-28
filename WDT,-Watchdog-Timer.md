@@ -1,9 +1,9 @@
 # Watchdog Timer
-My notes and explorations with WDT inspired by the source code found [here](https://github.com/espressif/ESP8266_RTOS_SDK/blob/d48c4c17068f584d47523bab0d4c94259724ba56/components/esp8266/source/task_wdt.c#L131).
-
 [Hardware WDT](#hardware-wdt)
 
 [NMI Timer Software WDT](#nmi-timer-software-wdt)
+
+My notes and explorations with WDT inspired by the source code found [here](https://github.com/espressif/ESP8266_RTOS_SDK/blob/d48c4c17068f584d47523bab0d4c94259724ba56/components/esp8266/source/task_wdt.c#L131).
 
 On the ESP8266, there are two Watchdog Timers one hardware and one software using NMI timers.
 The WDT hardware supports a level-1 interrupt timer and a hardware reset timer. NON-OS SDK does not supply an ISR handler for the WDT level-1 interrupt. The event is ignored; however, the elapsed time is added to the total time for a WDT Reset to occur. The SDK builds a separate Soft WDT using a timer with NMI support. 
@@ -95,10 +95,10 @@ In SDK v3.0.5, a 64-bit counter is used to generate an NMI every 3 seconds. With
 It does not stop anything.
 
 
-The Soft WDT NMI interval can be changed by adding lines like those below. Note unless you alter the hardware WDT you will hit its ~8-second and reboot without notice.
+The Soft WDT NMI interval can be changed by adding lines like those below. Note unless you alter the hardware WDT you will hit its ~8.5-second and reboot without notice.
 ```cpp
 #include <user_interface.h>
 extern uint32_t soft_wdt_interval;
-soft_wdt_interval = 4 * 1000 * 1000; // us, about 4 - 8 secs before Soft WDT Interrupt.
+soft_wdt_interval = 4 * 1000 * 1000; // us, about 4 - 8 secs before Soft WDT Exception.
 system_soft_wdt_restart(); 
 ```
