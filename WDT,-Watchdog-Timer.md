@@ -85,7 +85,8 @@ To receive another "interrupt", you must feed the dog.
 The default for the NMI Based WDT can be changed from `setup()` by adding lines like these and a call to refresh the WDT. Note unless you alter the HWDT you will hit that event 1st.
 ```cpp
 extern uint32_t soft_wdt_interval;
-soft_wdt_interval = 50 * 1000 * 1000; // us, about 50 secs before Soft WDT hits
+soft_wdt_interval = 3 * 1000 * 1000; // us, about 3 secs before Soft WDT Interrupt.
+// Soft WDT exception happens on the second strike without feeding.
 
 extern "C" void pp_soft_wdt_restart(void);
 pp_soft_wdt_restart(); 
