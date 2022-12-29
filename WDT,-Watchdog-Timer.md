@@ -56,11 +56,11 @@ Code to change the hardware WDT times
     // The sum of these two is the time before HWDT
     // Note these appear to be reversed in the RTOS SDK examples
 
-    // Duration of "Not Feed Interrupt" before WDT Interrupt is generated.
+    // Duration of "Not Fed Interrupt" before WDT Interrupt is asserted.
     WDT_REG_WRITE(WDT_OP_ADDRESS, panic_time_param);    // 2^n * 0.8ms, mask 0xf, n = 11 -> (2^11 = 2048) * 0.8 * 0.001 = 1.6384
 
 
-    // Duration after the "Not Feed Interrupt" before the Hardware WDT reset is generated.
+    // Duration after the "Not Fed Interrupt" before the Hardware WDT reset is asserted.
     WDT_REG_WRITE(WDT_OP_ND_ADDRESS, 13);               // 2^n * 0.8ms, mask 0xf, n = 13 -> (2^13 = 8192) * 0.8 * 0.001 = 6.5536
 
 
@@ -89,7 +89,7 @@ To receive another "interrupt", you must feed the dog.
 ```
 
 ## NMI Timer Software WDT
-In SDK v3.0.5, a 64-bit counter is used to generate an NMI every 3 seconds. Without calls to feed the Watchdog, the NMI handler code calls `system_restart_local()` on the second interrupt. This function is wrapped by the Arduino ESP8266 Postmortem and presents a stack trace before allowing the SDK to continue. Calls to `system_soft_wdt_feed()`, `system_soft_wdt_stop()`, or `system_soft_wdt_restart()` will all feed both the hardware Watchdog and the NMI Software Watchdog. Without feeding the Watchdog, the time it takes to get a Soft WDT event ranges from 3 to under 6 seconds. This has to do with the timing of your call to feed and the 3-second interval NMI timer.
+In SDK v3.0.5, a 64-bit counter creates an NMI every 3 seconds. Without calls to feed the Watchdog, the NMI handler code calls `system_restart_local()` on the second interrupt. This function is wrapped by the Arduino ESP8266 Postmortem and presents a stack trace before allowing the SDK to continue. Calls to `system_soft_wdt_feed()`, `system_soft_wdt_stop()`, or `system_soft_wdt_restart()` will all feed both the hardware Watchdog and the NMI Software Watchdog. Without feeding the Watchdog, the time it takes to get a Soft WDT event ranges from 3 to under 6 seconds. This has to do with the timing of your call to feed and the 3-second interval NMI timer.
 
 The Soft WDT NMI interval can be changed by adding lines like those below. Note unless you alter the hardware WDT you could hit its 8.2-second timer and reboot without notice.
 ```cpp
