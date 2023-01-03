@@ -4,11 +4,11 @@
 Clippings from Gitter:
 > StanJ @Tech-TX Feb 24 16:02, February 22, 2021 2:51 AM
 >
-> IF and only if the module/flash is wired for it AND you've programmed the flash in DIO mode, you might be able to use GPIO10? for an input. It's very rare that anyone gets it to work. There's also the possibility that you can use that Flash SPI port in 'Overlap Mode' with LCDs, but again it's rare that people get it to work.
+> IF and only if the module/flash is wired for it AND you've programmed the flash in DIO mode, you might be able to use GPIO10? for input. It's very rare that anyone gets it to work. There's also the possibility that you can use that Flash SPI port in 'Overlap Mode' with LCDs, but again it's rare that people get it to work.
 >
 > Develo @devyte Feb 24 17:05
 >
-> On the esp12 gpio 9 and 10 are hard wired to the flash. Whether they are usable or not depends on several things, including the flash brand. Attempting to use them blindly can crash the esp, damage the esp, damage the flash, all of the previous, or none of the previous. There is no guide that provides specifics. If using them is a necessity, there is only one safe solution: you need to open the shield and cut the two pcb tracks that lead to the flash, leaving the esp tracks connected, then change to DIO mode. QIO is then obviously no longer viable. That assumes that your flash supports DIO.
+> On the esp12 gpio 9 and 10 are hard-wired to the flash. Whether they are usable or not depends on several things, including the flash brand. Attempting to use them blindly can crash the esp, damage the esp, damage the flash, all of the previous, or none of the previous. There is no guide that provides specifics. If using them is a necessity, there is only one safe solution: you need to open the shield and cut the two PCB tracks that lead to the flash, leaving the esp tracks connected, then change to DIO mode. QIO is then obviously no longer viable. That assumes that your flash supports DIO.
 The other pins on that edge are not usable for gpio afaik.
 
 These comments leave me wondering about some of the ESP8266 Modules I have seen, with silkscreen marks DIO or QIO on the back of the antenna area. The ones marked with DIO had flash chips that appeared to support QIO based on the claims in the datasheets; however, they only worked when using DIO.
@@ -18,7 +18,7 @@ Make sure _QIO_ is enabled before buying
 * Winbond W25Q128JVSIQ - This has the status flag QE preset. This is the one to get.
 * Winbond W25Q128FVSG - This does not have QE set
 
-From my read of the datasheets, you should be able to modify the non-volatile flash QE status bit for the W25Q128FVSG. I would expect the `esptool.py` to able to set _non-volatile_ status register bits; however, for the QE bit, it does not appear to survive past a reset or power cycle.
+From my reading of the datasheets, you should be able to modify the non-volatile flash QE status bit for the W25Q128FVSG. I would expect the `esptool.py` to able to set _non-volatile_ status register bits; however, for the QE bit, it does not appear to survive past a reset or power cycle.
 
 This should work, but does not stick:
 ```
@@ -48,12 +48,15 @@ esptool.py --chip esp8266 write_flash_status  0x600200 --bytes 3 --non-volatile
 ```
 And persist after a power cycle as you would expect.
 # Tangent 
-In Arduino ESP8266, the current core has QIO disabled. An empty `user_spi_flash_dio_to_qio_pre_init()` can be found in `core_esp8266_phy.cpp`
-   
 https://github.com/espressif/ESP8266_NONOS_SDK/issues/8#issuecomment-302009367
 
 5. Reduce iRAM usage by transferring some functions to flash；
-    * add weak function void user_spi_flash_dio_to_qio_pre_init(void). If the dio to qio flash mode is not used, users can add an empty user_spi_flash_dio_to_qio_pre_init on the application side to reduce iRAM usage;
+    * add weak function void user_spi_flash_dio_to_qio_pre_init(void). If the DIO to QIO flash mode is not used, users can add an empty user_spi_flash_dio_to_qio_pre_init on the application side to reduce iRAM usage;
+
+In the current GIT for Arduino ESP8266, an empty `user_spi_flash_dio_to_qio_pre_init()` can be found in `core_esp8266_phy.cpp`
+Does this mean QIO is disabled or is this an alternative method to that of setting QIO in the Boot Header? I cannot find a clear discussion on this. The old way to use `user_spi_flash_dio_to_qio_pre_init()` required setting some bits in `blank.bin` when flashing. In NON-OS SDK version 3.0.5 the bits are reset after the first boot. (?) With v2.2.1, this does not happen. 
+
+TODO: write low-level code to read the flash register for operating state/mode.
 
 
 ## `flashchip->deviceId` not updated by NONOS SDK
