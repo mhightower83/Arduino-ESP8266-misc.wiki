@@ -33,3 +33,5 @@ Something to look at later.
 The behavior is undefined and I think with Xtensa op-codes a large shift left looks like a circular shift.
 
 This has some good stuff: https://codeforces.com/blog/entry/15547
+
+Hmm, these appear to default. See [GCC Warning Options](https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html)
