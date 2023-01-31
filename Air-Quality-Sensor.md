@@ -3,6 +3,7 @@ Initial search results for IKEA Air Quality Sensor
 * [IKEA Vindriktning air quality sensor running Tasmota](https://blakadder.com/vindriktning-tasmota/)
 * [IKEA Vindriktning air quality sensor manual](https://www.ikea.com/us/en/manuals/vindriktning-air-quality-sensor__AA-2289325-1.pdf)
 * [Connect IKEA Air Quality Sensor to Apache NuttX OS in lupyuen.github.io](https://lupyuen.github.io/articles/ikea)
+* [PM1006K datasheet](https://en.gassensor.com.cn/Product_files/Specifications/LED%20Particle%20Sensor%20PM1006K%20Specification.pdf)
 
 Other Air Quality sensors/projects
 * [Module GY-MCU681](GY-MCU681)
