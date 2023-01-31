@@ -28,3 +28,8 @@ References:
 https://stackoverflow.com/questions/38960763/ftrapv-and-fwrapv-which-is-better-for-efficiency
 
 Something to look at later.
+
+# -Wshift-count-negative and -Wshift-count-overflow
+The behavior is undefined and I think with Xtensa op-codes a large shift left looks like a circular shift.
+
+This has some good stuff: https://codeforces.com/blog/entry/15547
