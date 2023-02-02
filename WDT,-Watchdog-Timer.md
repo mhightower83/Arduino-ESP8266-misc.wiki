@@ -1,12 +1,12 @@
 # Watchdog Timer
 [Hardware WDT](#hardware-wdt)
 
-[NMI Timer Software WDT](#nmi-timer-software-wdt)
+[Software WDT](#interrupt-timer-software-wdt)
 
 My notes and explorations with WDT inspired by the source code found [here](https://github.com/espressif/ESP8266_RTOS_SDK/blob/d48c4c17068f584d47523bab0d4c94259724ba56/components/esp8266/source/task_wdt.c#L131).
 
 On the ESP8266, there are two independent Watchdog Timers one hardware and one software using an NMI timer.
-The WDT hardware supports a level-1 interrupt timer and a hardware reset timer. NON-OS SDK does not supply an ISR handler for the WDT level-1 interrupt. The event is ignored; however, the elapsed time is added to the total time for a WDT Reset to occur. The SDK has a separate software-based WDT using a timer with NMI support. 
+The WDT hardware supports a level-1 interrupt timer and a hardware reset timer. NON-OS SDK does not supply an ISR handler for the WDT level-1 interrupt. The event is ignored; however, the elapsed time is added to the total time for a WDT Reset to occur. ~The SDK has a separate software-based WDT using a timer with NMI support.~
 
 ## Hardware WDT
 Some defines:
@@ -88,10 +88,11 @@ To receive another "interrupt", you must feed the dog.
     SET_PERI_REG_BITS(PERIPHS_WDT_BASEADDR + WDT_CTL_ADDRESS, WDT_CTL_EN_MASK, 1 << WDT_CTL_EN_LSB, 0);
 ```
 
-## NMI Timer Software WDT
-In SDK v3.0.5, a 64-bit counter creates an NMI every 3 seconds. Without calls to feed the Watchdog, the NMI handler code calls `system_restart_local()` on the second interrupt. This function is wrapped by the Arduino ESP8266 Postmortem and presents a stack trace before allowing the SDK to continue. Calls to `system_soft_wdt_feed()`, `system_soft_wdt_stop()`, or `system_soft_wdt_restart()` will all feed both the hardware Watchdog and the NMI Software Watchdog. Without feeding the Watchdog, the time it takes to get a Soft WDT event ranges from 3 to under 6 seconds. This has to do with the timing of your call to feed and the 3-second interval NMI timer.
+## Software WDT
+> I have some of this mixed up. NON-OS SDK appears to use level-1 interrupts to implement the Soft WDT. RTOS-SDK (need to recheck) is using NMI
+In SDK v3.0.5, a 64-bit counter creates an ~NMI~ interrupt every 3 seconds. Without calls to feed the Watchdog, the ~NMI~ interrupt handler code calls `system_restart_local()` on the second interrupt. This function is wrapped by the Arduino ESP8266 Postmortem and presents a stack trace before allowing the SDK to continue. Calls to `system_soft_wdt_feed()`, `system_soft_wdt_stop()`, or `system_soft_wdt_restart()` will all feed both the hardware Watchdog and the ~NMI~ Interrupt-based Software Watchdog. Without feeding the Watchdog, the time it takes to get a Soft WDT event ranges from 3 to under 6 seconds. This has to do with the timing of your call to feed and the 3-second interval ~NMI~ interrupt timer.
 
-The Soft WDT NMI interval can be changed by adding lines like those below. Note unless you alter the hardware WDT you could hit its 8.2-second timer and reboot without notice.
+The Soft WDT ~NMI~ interrupt interval can be changed by adding lines like those below. Note unless you alter the hardware WDT you could hit its 8.2-second timer and reboot without notice.
 ```cpp
 #include <user_interface.h>
 extern uint32_t soft_wdt_interval;
