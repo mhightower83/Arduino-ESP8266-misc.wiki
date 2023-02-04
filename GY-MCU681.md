@@ -6,12 +6,12 @@ These are marketed as being compatible. I question this, they may be compatible 
 Part list of GY-MCU681
 * [SGP40](https://sensirion.com/media/documents/296373BB/6203C5DF/Sensirion_Gas_Sensors_Datasheet_SGP40.pdf) - VOC sensor 
 * [SHTC3](https://sensirion.com/media/documents/643F9C8E/63A5A436/Datasheet_SHTC3.pdf) - temperature and humidity sensor
-* ??, Unknown processor with markings scratched out. Smaller pin count, 20, than STM32F05186 (32) used on GY-MCU680V1.
-* Marked 01V KU, [BMP280](https://cdn-shop.adafruit.com/datasheets/BST-BMP280-DS001-11.pdf), barometric pressure sensor
+* [BMP280](https://cdn-shop.adafruit.com/datasheets/BST-BMP280-DS001-11.pdf) Marked 01V KU, barometric pressure sensor
   * https://www.instructables.com/Library-for-BMP280/
   * https://github.com/farmerkeith/I2CScanner
 * XC6204, Marked [4B2X](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Power%2C-LDO-Regulators#torex-semiconductor-xc6204-marked-4a2x-and-4b2x), LDO Volt Regulator 3.3V
-* Selecting I<sup>2</sup>C mode was ambiguous "soldering the PS solder joint." Since there are two jumper positions _PS0_ and _PS1_. I bridged _PS0_ and it has been working.
+* ??, Unknown processor with markings scratched out. Smaller pin count, 20, than STM32F05186 (32) used on GY-MCU680V1.
+* The instructions for selecting I<sup>2</sup>C mode are ambiguous "soldering the PS solder joint." The GY-MCU681 has two jumper positions _PS0_ and _PS1_. I bridged _PS0_ and it has been working. I am able to access all three devices through I<sup>2</sup>C.
 
 Part list of GY-MCU680V1
 * BME680 
