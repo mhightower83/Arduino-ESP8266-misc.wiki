@@ -5,7 +5,9 @@ These are marketed as being compatible. I question this, they may be compatible 
 
 Part list of GY-MCU681
 * [SGP40](https://sensirion.com/media/documents/296373BB/6203C5DF/Sensirion_Gas_Sensors_Datasheet_SGP40.pdf) - VOC sensor 
+  * https://github.com/DFRobot/DFRobot_SGP40
 * [SHTC3](https://sensirion.com/media/documents/643F9C8E/63A5A436/Datasheet_SHTC3.pdf) - temperature and humidity sensor
+  * http://librarymanager/All#SparkFun_SHTC3
 * [BMP280](https://cdn-shop.adafruit.com/datasheets/BST-BMP280-DS001-11.pdf) Marked 01V KU, barometric pressure sensor
   * https://www.instructables.com/Library-for-BMP280/
   * https://github.com/farmerkeith/I2CScanner
