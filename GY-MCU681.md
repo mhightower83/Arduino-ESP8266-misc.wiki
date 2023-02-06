@@ -10,11 +10,12 @@ Part list of GY-MCU681
   * https://github.com/sparkfun/SparkFun_SHTC3_Arduino_Library
 * [BMP280](https://cdn-shop.adafruit.com/datasheets/BST-BMP280-DS001-11.pdf) Marked 01V KU, barometric pressure sensor
   * https://github.com/Erriez/ErriezBMX280 - Library builds without warnings and works!
-* I<sup>2</sup>C interface on board termination: Resistance from pins SDA and SCL to ground, each read 10K.
-  * https://github.com/farmerkeith/I2CScanner
+* I<sup>2</sup>C interface:
+  * Onboard termination: Resistance from pins SDA and SCL to ground, each read 10K.
+  * The instructions for selecting I<sup>2</sup>C mode are ambiguous "soldering the PS solder joint." The GY-MCU681 has two jumper positions _PS0_ and _PS1_. I bridged _PS0_ and it has been working. I am able to access all three devices through I<sup>2</sup>C.
+  * Useful bus scanner https://github.com/farmerkeith/I2CScanner
 * XC6204, Marked [4B2X](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Power%2C-LDO-Regulators#torex-semiconductor-xc6204-marked-4a2x-and-4b2x), LDO Volt Regulator 3.3V
 * ??, Unknown processor with markings scratched out. Smaller pin count, 20, than STM32F05186 (32) used on GY-MCU680V1.
-* The instructions for selecting I<sup>2</sup>C mode are ambiguous "soldering the PS solder joint." The GY-MCU681 has two jumper positions _PS0_ and _PS1_. I bridged _PS0_ and it has been working. I am able to access all three devices through I<sup>2</sup>C.
 
 Part list of GY-MCU680V1
 * BME680 
