@@ -8,7 +8,7 @@ Part list of GY-MCU681 and the drivers that I used with the I<sup>2</sup>C inter
   * https://github.com/DFRobot/DFRobot_SGP40
 * [SHTC3](https://sensirion.com/media/documents/643F9C8E/63A5A436/Datasheet_SHTC3.pdf) - temperature and humidity sensor
   * https://github.com/sparkfun/SparkFun_SHTC3_Arduino_Library
-* [BMP280](https://cdn-shop.adafruit.com/datasheets/BST-BMP280-DS001-11.pdf) Marked 01V KU, barometric pressure sensor
+* [BMP280](https://cdn-shop.adafruit.com/datasheets/BST-BMP280-DS001-11.pdf) Marked 01V (lot number) KU (K identifies BMP280), barometric pressure sensor
   * https://github.com/Erriez/ErriezBMX280 - Library builds without warnings and works!
 * I<sup>2</sup>C interface:
   * Onboard termination: Resistance from pins SDA and SCL to ground, each read 10K&Omega;.
