@@ -1,9 +1,9 @@
-Documentation for GY-MCU681 is the same as for GY-MCU680V1. I downloaded it from [here](http://myosuploads3.banggood.com/products/20210823/20210823034835GYMPU680.rar).
+As far as I can find, documentation for GY-MCU681 is the same as for GY-MCU680V1. I downloaded it from [here](http://myosuploads3.banggood.com/products/20210823/20210823034835GYMPU680.rar).
 
 #### GY-MCU681 vs. GY-MCU680V1
-These are marketed as being compatible. I question this, they may be compatible at the serial UART interface; however, I think they differ at the I<sup>2</sup>C interface.
+These are marketed as being compatible. I question this, they may be compatible at the serial UART interface; however, by this parts list they clearly differ at the I<sup>2</sup>C interface.
 
-Part list of GY-MCU681
+Part list of GY-MCU681 and the drivers that I used with the I<sup>2</sup>C interface.
 * [SGP40](https://sensirion.com/media/documents/296373BB/6203C5DF/Sensirion_Gas_Sensors_Datasheet_SGP40.pdf) - VOC sensor 
   * https://github.com/DFRobot/DFRobot_SGP40
 * [SHTC3](https://sensirion.com/media/documents/643F9C8E/63A5A436/Datasheet_SHTC3.pdf) - temperature and humidity sensor
@@ -20,7 +20,7 @@ Part list of GY-MCU681
 Part list of GY-MCU680V1
 * BME680 
 * STM32F05186, processor
-* 5 to 3.3 volt regulator
+* 5 to 3.3 Volt regulator
 
 The GY-MCU681 may be the result of a chip shortage. It appears to incorporate multiple discreet function chips to do the job of the multifunction BME680.
 
