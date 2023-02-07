@@ -1,8 +1,9 @@
 As far as I can find, documentation for GY-MCU681 is the same as for GY-MCU680V1. I downloaded it from [here](http://myosuploads3.banggood.com/products/20210823/20210823034835GYMPU680.rar).
 
-#### GY-MCU681 vs. GY-MCU680V1
+## GY-MCU681 vs. GY-MCU680V1
 These are marketed as being compatible. I question this, they may be compatible at the serial UART interface; however, by this parts list they clearly differ at the I<sup>2</sup>C interface.
 
+### GY-MCU681
 Part list of GY-MCU681 and the drivers that I used with the I<sup>2</sup>C interface.
 * [SGP40](https://sensirion.com/media/documents/296373BB/6203C5DF/Sensirion_Gas_Sensors_Datasheet_SGP40.pdf) - VOC sensor 
   * https://github.com/DFRobot/DFRobot_SGP40
@@ -24,10 +25,11 @@ Part list of GY-MCU680V1
 
 The GY-MCU681 may be the result of a chip shortage. It appears to incorporate multiple discreet function chips to do the job of the multifunction BME680.
 
-This is an example of the seller's description. It does not appear 100% accurate. I don't see a BME680 or MCU680 on my board.
+## Partial update of GY-MCU680V1 description?
+Below is an example of the seller's description. It does not appear 100% accurate. I don't see a BME680 or MCU680 on my board.
 And, You would not need the SGP40 if you had a BME680.
 
-GY-MCU681
+### Seller's description for GY-MCU681
 * GY-681 BME680 MCU680 indoor air IAQ SGP40 temperature and humidity air pressure sensor module GY-MCU680V1
 * A low-cost air detection module with a low operating voltage of 3-5v and a small size.
 * The working principle is to read the BME680 sensor data through the MCU, and obtain the algorithm, temperature and humidity, atmospheric pressure, IAQ indoor air quality, and resistance value.
