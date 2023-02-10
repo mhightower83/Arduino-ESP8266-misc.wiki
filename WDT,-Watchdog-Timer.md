@@ -3,6 +3,8 @@
 
 [Software WDT](#software-wdt)
 
+I found this site late [similar details here](https://mongoose-os.com/blog/esp8266-watchdog-timer/)
+
 My notes and explorations with WDT inspired by the source code found [here](https://github.com/espressif/ESP8266_RTOS_SDK/blob/d48c4c17068f584d47523bab0d4c94259724ba56/components/esp8266/source/task_wdt.c#L131).
 
 On the ESP8266, there are two independent Watchdog Timers one hardware and one software using an NMI timer.
