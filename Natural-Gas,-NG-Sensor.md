@@ -1,0 +1,12 @@
+# Natural Gas Sensor
+
+Research:
+* [MQ-5 circuit](https://circuitdigest.com/sites/default/files/circuitdiagram_mic/MQ5-Gas-Sensor-Circuit.jpg)
+* [MQ-5 datasheet](https://files.seeedstudio.com/wiki/Grove-Gas_Sensor-MQ5/res/MQ-5.pdf)
+* [MQ-5 Combustible Gas Sensor Interfacing with Arduino](https://circuitdigest.com/microcontroller-projects/interfacing-mq5-gas-sensor-with-arduino)
+* [Gas leakage module using the MQ-5 gas sensor](https://wisense.wordpress.com/2015/07/06/gas-leakage-module-using-the-mq-5-gas-sensor/)
+* [Misc. a range of MQ sensors](https://www.mpja.com/download/32507mp.pdf)
+* [TGS 2611C00 datasheet](https://www.figarosensor.com/product/docs/TGS%202611C00(1013).pdf)
+   * [Info](https://www.figarosensor.com/product/docs/tgs2611-c00_product%20information%28fusa%29rev01.pdf)
+* [MQ-4 Methane Natural Gas Sensor ADC121C 12-Bit ADC I2C Mini Module](https://store.ncd.io/product/mq-4-methane-natural-gas-sensor-adc121c-12-bit-adc-i2c-mini-module/)
+* Not satisfying. Nobody is applying the temperature and humidity compensation to the measured resistive results.
