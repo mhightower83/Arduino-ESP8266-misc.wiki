@@ -60,6 +60,7 @@
    * [WiFi Packet Sniffer links](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/WiFi-Packet-Sniffers)
    * [Motion Detection](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Motion-Detection)
    * [Air Quality Sensors](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Air-Quality-Sensor)
+   * [Gas Sensors](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Natural-Gas,-NG-Sensor)
 </details>
 <details>
   <summary>ESP8266 Libraries</summary>
