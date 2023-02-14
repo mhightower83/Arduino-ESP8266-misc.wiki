@@ -5,6 +5,8 @@ Research:
   * An excellent tutorial. With this, the datasheets make a lot more sense. [Understanding a Gas Sensor](https://jayconsystems.com/blog/understanding-a-gas-sensor) 
   * Missing - apply temperature and humidity compensation to the measured resistive results. However, no one else has done it either.
 * [A collection of the MQ series datasheets](https://www.mpja.com/download/32507mp.pdf)
+* Most of the search engine results that come up are for the MQ parts.
+* I found an obsolete sensor in a broken CO Alarm [TGS-203](https://pdf.dzsc.com/88888/2008617161056961.pdf). This never showed up in my previous searches. This pdf offers more insight into what is going on.
 
 Other references:
   * [MQ-5 circuit](https://circuitdigest.com/sites/default/files/circuitdiagram_mic/MQ5-Gas-Sensor-Circuit.jpg)
