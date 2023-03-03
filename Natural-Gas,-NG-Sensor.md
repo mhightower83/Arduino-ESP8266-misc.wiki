@@ -1,7 +1,8 @@
 # Natural Gas Sensor
 
 Research:
-* **There are at least two brands of MQ sensors Winsen and Hanwei with datasheet differences**. [Hackaday.io: MQ-4 Buyer Beware
+* **There are at least two brands of MQ sensors Winsen and Hanwei with datasheet differences**. 
+  * [Hackaday.io: MQ-4 Buyer Beware
 ](https://hackaday.io/project/163937-mq-4-buyer-beware)
 * [Arduino Sketches and Libraries to look through](https://github.com/miguel5612/MQSensorsLib)
   * An excellent tutorial. With this, the datasheets make a lot more sense. [Understanding a Gas Sensor](https://jayconsystems.com/blog/understanding-a-gas-sensor) 
