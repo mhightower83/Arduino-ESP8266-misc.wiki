@@ -2,9 +2,9 @@
 
 Research:
 * **There are at least two brands of MQ sensors Winsen and Hanwei with datasheet differences**. 
-  * [Hackaday.io: MQ-4 Buyer Beware
+  * [Hackaday.io: MQ-4 Buyer Beware](https://hackaday.io/project/163937-mq-4-buyer-beware)
   * Looking at an eBay seller, the data they present doesn't match either of these :(
-](https://hackaday.io/project/163937-mq-4-buyer-beware)
+  * Lacking a precision calibration environment and the sensor's sensitivity to a _group_ of gases, these sensors can only function as a general indicator of a collection of gasses present.
 * [Arduino Sketches and Libraries to look through](https://github.com/miguel5612/MQSensorsLib)
   * An excellent tutorial. With this, the datasheets make a lot more sense. [Understanding a Gas Sensor](https://jayconsystems.com/blog/understanding-a-gas-sensor) 
   * Missing - apply temperature and humidity compensation to the measured resistive results. However, no one else has done it either.
