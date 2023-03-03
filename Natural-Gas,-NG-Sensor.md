@@ -3,6 +3,7 @@
 Research:
 * **There are at least two brands of MQ sensors Winsen and Hanwei with datasheet differences**. 
   * [Hackaday.io: MQ-4 Buyer Beware](https://hackaday.io/project/163937-mq-4-buyer-beware)
+  * Strange, Zhengzhou Winsen Electronics Technology Co., Ltd. is a subsidiary of Hanwei Electronics Group Corporation. [ref](https://www.hwsensor.com/company-news/273.html)
   * Looking at an eBay seller, the data they present doesn't match either of these :(
   * Lacking a precision calibration environment and the sensor's sensitivity to a _group_ of gases, these sensors can only function as a general indicator of a collection of gasses present.
 * [Arduino Sketches and Libraries to look through](https://github.com/miguel5612/MQSensorsLib)
