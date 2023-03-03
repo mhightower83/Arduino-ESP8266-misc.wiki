@@ -7,6 +7,7 @@ Research:
   * Looking at an eBay seller, the data they present doesn't match either of these :(
   * Lacking a precision calibration environment and the sensor's sensitivity to a _group_ of gases, these sensors can only function as a general indicator of a collection of gasses present.
 * [Compute ppm of MQ sensors from datasheet graphs](https://www.onetransistor.eu/2022/12/mq-sensors-compute-gas-ppm.html)
+  * The author uses [WebPlotDigitizer](https://automeris.io/WebPlotDigitizer/) to extract numerical data from pdf datasheet.
 * [Influence of temperature and humidity on MQ gas sensors](https://www.onetransistor.eu/2023/01/mq-sensors-temperature-humidity.html)
 * [Arduino Sketches and Libraries to look through](https://github.com/miguel5612/MQSensorsLib)
   * An excellent tutorial. With this, the datasheets make a lot more sense. [Understanding a Gas Sensor](https://jayconsystems.com/blog/understanding-a-gas-sensor) 
