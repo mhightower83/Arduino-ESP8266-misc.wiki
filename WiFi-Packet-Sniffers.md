@@ -1,5 +1,6 @@
 # WiFi Packet Sniffers
 * [Building sniffer on the basis of ESP32](https://hackmag.com/security/esp32-sniffer/) - Great overview of WiFi packets
+   * [RFTool](https://github.com/Xarlan/RFtool)
 * [ESP8266 Technical Reference, 14.1. Sniffer Introduction](https://www.espressif.com/sites/default/files/documentation/esp8266-technical_reference_en.pdf#page=106)
 
 There are a few projects out there that use the ESP8266 and ESP32 for packet sniffing. These are the results of a quick search.
