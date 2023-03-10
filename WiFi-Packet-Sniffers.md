@@ -3,6 +3,7 @@
 * [ESP8266 Technical Reference, 14.1. Sniffer Introduction](https://www.espressif.com/sites/default/files/documentation/esp8266-technical_reference_en.pdf#page=106)
 
 There are a few projects out there that use the ESP8266 and ESP32 for packet sniffing. These are the results of a quick search.
+* [simple_sniffer](https://github.com/espressif/esp-idf/tree/master/examples/network/simple_sniffer) - Espressif ESP32 example. Not sure I can build it. `pcap.h` appears to be missing. Still may be a good reference.
 * [ESPProLib](https://github.com/RicardoOliveira/ESPProLib) - ESP8266 Promiscuous Library by Ricardo Oliveira
    * [FriendDetector by Ricardo Oliveira](https://github.com/RicardoOliveira/FriendDetector)
    * [FriendDetector](https://github.com/skickar/FriendDetector), [Blog - Detect When a Device Is Nearby with the ESP8266 Friend Detector](https://null-byte.wonderhowto.com/how-to/detect-when-device-is-nearby-with-esp8266-friend-detector-0188642/)
