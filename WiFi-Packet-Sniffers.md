@@ -18,3 +18,6 @@ There are a few projects out there that use the ESP8266 and ESP32 for packet sni
 * [016_wifi_sniffer](https://github.com/lpodkalicki/blog/tree/master/esp8266/016_wifi_sniffer), [Blog](https://blog.podkalicki.com/esp8266-wifi-sniffer/)
 * [esp8266-sniffer](https://github.com/kalanda/esp8266-sniffer)
 * ESP32 WiFi Sniffer - [MetalFace's Blog](https://metalfacesec.github.io/): [Part 1](https://metalfacesec.github.io/programming/security/2020/01/09/esp32-wifi-sniffer-part-1.html) and [Part 2](https://metalfacesec.github.io/programming/security/2020/01/10/esp32-wifi-sniffer-part-2.html)
+
+Other references
+* [Identifying Channel Saturation in Wi-Fi Networks via Passive Monitoring of IEEE 802.11 Beacon Jitter](https://hal.science/hal-01656170/document)
