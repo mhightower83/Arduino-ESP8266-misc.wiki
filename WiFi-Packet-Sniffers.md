@@ -22,3 +22,4 @@ There are a few projects out there that use the ESP8266 and ESP32 for packet sni
 Other references
 * [Identifying Channel Saturation in Wi-Fi Networks via Passive Monitoring of IEEE 802.11 Beacon Jitter](https://hal.science/hal-01656170/document)
 * [802.11 Beacon Frame](https://mrncciew.com/2014/10/08/802-11-mgmt-beacon-frame/)
+* [ieee802_11_defs.h](https://cs.android.com/android/platform/superproject/+/master:external/wpa_supplicant_8/src/common/ieee802_11_defs.h) from wpa_supplicant has a lot of useful defines.
