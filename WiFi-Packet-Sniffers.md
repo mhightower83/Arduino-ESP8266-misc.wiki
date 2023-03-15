@@ -11,7 +11,7 @@ There are a few projects out there that use the ESP8266 and ESP32 for packet sni
    * [FriendDetector](https://github.com/skickar/FriendDetector), [Blog - Detect When a Device Is Nearby with the ESP8266 Friend Detector](https://null-byte.wonderhowto.com/how-to/detect-when-device-is-nearby-with-esp8266-friend-detector-0188642/)
    * [ESP-Bug](https://github.com/AlexLynd/ESP-Bug) appears to build on FriendDetector switches on/off of Sniffer mode so it can POST to PHP server.
 * [ESP8266 Sniffer, Update to Ray Burnette's Sniffer](https://www.hackster.io/kosme/esp8266-sniffer-9e4770)
-* [ArduinoPcap](https://github.com/spacehuhn/ArduinoPcap), [Youtube](https://www.youtube.com/watch?v=3Ac6X6ZBQ0g) - Hint toward the ESP32 maybe having more complete packets. Interfaces to WireShark via serial.
+* Stale - [ArduinoPcap](https://github.com/spacehuhn/ArduinoPcap), [Youtube](https://www.youtube.com/watch?v=3Ac6X6ZBQ0g) - Hint toward the ESP32 maybe having more complete packets. Interfaces to WireShark via serial.
 * [PacketMonitor32](https://github.com/spacehuhn/PacketMonitor32#packetmonitor32) This one may be useful for WiFi congestion monitoring. However, this is not a pined project and the author does not appear attentive to inquiries. The hardware used may be unavailable. Needs some work to find libraries to support and port to the available hardware. The last update was 5 years ago. TODO: Look for a fork that is being maintained.
   * completed port to LilyGo T-Display
 * [esp8266-simple-sniffer](https://github.com/n0w/esp8266-simple-sniffer), [Blog](https://carvesystems.com/news/writing-a-simple-esp8266-based-sniffer/)
