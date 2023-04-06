@@ -1,10 +1,11 @@
 # WiFi Packet Sniffers
-* [WiFiPcap](https://github.com/mhightower83/WiFiPcap) Stream WiFi packets encapsulated with PCAP to Wireshark. Uses the WiFi Promiscuous feature of the ESP32-S3 to capture and stream PCAP encapsulated packets to Wireshark through the USB CDC interface. 
 * [Building sniffer on the basis of ESP32](https://hackmag.com/security/esp32-sniffer/) - Great overview of WiFi packets
    * [RFTool](https://github.com/Xarlan/RFtool)
 * [ESP8266 Technical Reference, 14.1. Sniffer Introduction](https://www.espressif.com/sites/default/files/documentation/esp8266-technical_reference_en.pdf#page=106)
 
 There are a few projects out there that use the ESP8266 and ESP32 for packet sniffing. These are the results of a quick search.
+* [WiFiPcap](https://github.com/mhightower83/WiFiPcap) Stream WiFi packets encapsulated with PCAP to Wireshark. Uses the WiFi Promiscuous feature of the ESP32-S3 to capture and stream PCAP encapsulated packets to Wireshark through the USB CDC interface. 
+  * My contribution to the list. Builds as an Arduino-ESP32 sketch. 
 * [simple_sniffer](https://github.com/espressif/esp-idf/tree/master/examples/network/simple_sniffer) - Espressif ESP32 example. Not sure I can build it. `pcap.h` appears to be missing. Still may be a good reference.
   * `pcap.h` moved to [idf-extra-components](https://github.com/espressif/idf-extra-components/tree/master/pcap)
 * [ESPProLib](https://github.com/RicardoOliveira/ESPProLib) - ESP8266 Promiscuous Library by Ricardo Oliveira
