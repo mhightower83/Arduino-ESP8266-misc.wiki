@@ -22,6 +22,7 @@ There are a few projects out there that use the ESP8266 and ESP32 for packet sni
 * ESP32 WiFi Sniffer - [MetalFace's Blog](https://metalfacesec.github.io/): [Part 1](https://metalfacesec.github.io/programming/security/2020/01/09/esp32-wifi-sniffer-part-1.html) and [Part 2](https://metalfacesec.github.io/programming/security/2020/01/10/esp32-wifi-sniffer-part-2.html)
 
 Other references
+* [Espressif's Non-OS SDK - 3.11. Sniffer Related APIs](https://www.espressif.com/sites/default/files/documentation/2c-esp8266_non_os_sdk_api_reference_en.pdf#page=103)
 * [Identifying Channel Saturation in Wi-Fi Networks via Passive Monitoring of IEEE 802.11 Beacon Jitter](https://hal.science/hal-01656170/document)
 * [802.11 Beacon Frame](https://mrncciew.com/2014/10/08/802-11-mgmt-beacon-frame/)
 * [ieee802_11_defs.h](https://cs.android.com/android/platform/superproject/+/master:external/wpa_supplicant_8/src/common/ieee802_11_defs.h) from wpa_supplicant has a lot of useful defines.
