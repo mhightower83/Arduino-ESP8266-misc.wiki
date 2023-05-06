@@ -37,6 +37,7 @@
 [ESP8266 References](ESP8266-References-and-Notes)
 
 ## ESP8266 Specific, Programming 
+* [Common Exceptions](Common-Exceptions)
 * [Stacks sys and cont](Stacks-sys-and-cont)
 * [WIP Boot ROM and SDK Notes](Boot-ROM-and-SDK-Notes)
 * [Multi-segment Boot ROM Loader, notes](Boot-ROM-Loader) 
