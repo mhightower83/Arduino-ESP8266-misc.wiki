@@ -47,7 +47,7 @@ The ICACHE is populated by using the SPI0 bus to read from Flash memory. When ex
 
 1. Reading memory with a NULL or uninitialized pointer with an invalid address value.
 
-1. When out of memory (OOM), malloc returns a NULL pointer. Be sure to verify success after malloc.
+1. When out of memory (OOM), malloc returns a NULL pointer. Be sure to verify success after malloc or other Heap allocation functions.
 
 1. A common scenario reference pointers from a previously freed heap allocation. The pointers overwritten after the reallocation of the block. To accelerate error discovery, zero pointers to freed heap allocations.
 
@@ -56,6 +56,6 @@ The ICACHE is populated by using the SPI0 bus to read from Flash memory. When ex
 
 1. Writing memory with a NULL or uninitialized pointer with an invalid address value.
 
-1. When out of memory (OOM), malloc returns a NULL pointer. Be sure to verify success after malloc.
+1. When out of memory (OOM), malloc returns a NULL pointer. Be sure to verify success after malloc or other Heap allocation functions.
 
 1. A common scenario reference pointers from a previously freed heap allocation. The pointers overwritten after the reallocation of the block. To accelerate error discovery, zero pointers to freed heap allocations.
