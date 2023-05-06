@@ -32,15 +32,13 @@ The ICACHE is populated by using the SPI0 bus to read from Flash memory. When ex
 1. To say bad data pointer would be obvious. A common scenario is to use pointers from a block of allocated memory that was previously freed. The freed allocation is reallocated and the pointer is overwritten. Zero your references to freed memory to accelerate this error discovery.
 
 # Exception 20
-"InstFetchProhibitedCause - An instruction fetch referenced a page mapped with an attribute that does not permit instruction fetch" Attempting to execute code at an address that is not instruction memory. Register `EXCVADDR` will have the invalid execution address. And, register `EPC1` will have the code address accessing.
+"InstFetchProhibitedCause - An instruction fetch referenced a page mapped with an attribute that does not permit instruction fetch" Attempting to execute code at an address that is not instruction memory. Register `EXCVADDR` will have the invalid execution address. And, register `EPC1` will have the code address accessing. Unfortunately, the SDK does not install a handler for this exception and the Boot ROM's default handler does a breakpoint that is never seen unless you build with dbg. Without dbg, this exception presents as a Hardware WDT Reset.
 
 1. Calling a NULL callback function.
 
 1. A callback function address stored in a block of allocated memory that was previously freed. The freed allocation is reallocated and the value is overwritten.
 
 1. A weak function was declared, but no function was defined in the build.
-
-1. When interrupts are disabled, this exception becomes an HWDT Reset. ??Why??
 
 # Exception 28
 "LoadProhibitedCause - A load referenced a page mapped with an attribute that does not permit loads" - Memory read with an invalid address. For us, these are commonly memory address ranges without any memory behind them on the SoC. Register `EXCVADDR` will have the invalid pointer address used in the load operation. And register `EPC1` will have the code address performing the access.
