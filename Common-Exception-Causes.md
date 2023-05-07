@@ -24,12 +24,14 @@ The ICACHE is populated by using the SPI0 bus to read from Flash memory. When ex
 
 1. This exception is common when incorrectly accessing [PROGMEM](PROGMEM.rst) storage. To access PROGMEM you need to use the supporting APIs.
 
+1. You can construct word-aligned pointers to access ICACHE/PROGMEM with some success. However, the compiler tries really hard to optimize things. And, each newer compiler does a better job of it. I have seen a word access pointer where a word was read, but only a byte was used, and the compiler changed it into a byte pointer read. This works fine for DRAM, but not with IRAM or ICACHE.
+
 # Exception 9
 "LoadStoreAlignmentCause - Load or store to an unaligned address" - Register `EXCVADDR` will have the pointer address attempting the load or store operation. And, register `EPC1` will have the code address performing the access. A common example is a 16-bit value being addressed at an odd address. Or a 32-bit value split across two 16-bit address slots.
 
 1. Can be caused by incorrectly accessing [PROGMEM](PROGMEM.rst) storage. To access PROGMEM you need to use the supporting APIs.
 
-1. To say bad data pointer would be obvious. A common scenario is to use pointers from a block of allocated memory that was previously freed. The freed allocation is reallocated and the pointer is overwritten. Zero your references to freed memory to accelerate this error discovery.
+1. To say bad data pointer would be obvious. A common scenario is to use pointers from a block of allocated memory that was previously freed. The freed allocation is reallocated and the pointer is overwritten. Zero your references to freed memory to accelerate this error discovery. 
 
 # Exception 20
 "InstFetchProhibitedCause - An instruction fetch referenced a page mapped with an attribute that does not permit instruction fetch" Attempting to execute code at an address that is not instruction memory. Register `EXCVADDR` will have the invalid execution address. And, register `EPC1` will have the code address accessing. Unfortunately, the SDK does not install a handler for this exception and the Boot ROM's default handler does a breakpoint that is never seen unless you build with gdb. Without gdb, the BP turns into a Hardware WDT Reset.
