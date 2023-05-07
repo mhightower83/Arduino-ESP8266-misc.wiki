@@ -24,7 +24,7 @@ The ICACHE is populated by using the SPI0 bus to read from Flash memory. When ex
 
 1. This exception is common when incorrectly accessing [PROGMEM](PROGMEM.rst) storage. To access PROGMEM you need to use the supporting APIs.
 
-1. You can construct word-aligned pointers to access ICACHE/PROGMEM with some success. However, the compiler tries really hard to optimize things. And, each newer compiler does a better job of it. I have seen a word access pointer where a word was read, but only a byte was used, and the compiler changed it into a byte pointer read. This works fine for DRAM, but not with IRAM or ICACHE.
+1. You can construct word-aligned pointers to access ICACHE/PROGMEM with some success. However, the compiler tries really hard to optimize things. And, each newer compiler does a better job of it. I have seen a word access pointer where a word was read, but only a byte was used. A newer compiler changed the word pointer into a byte pointer read. This works fine for DRAM, but not with IRAM or ICACHE.
 
 # Exception 9
 "LoadStoreAlignmentCause - Load or store to an unaligned address" - Register `EXCVADDR` will have the pointer address attempting the load or store operation. And, register `EPC1` will have the code address performing the access. A common example is a 16-bit value being addressed at an odd address. Or a 32-bit value split across two 16-bit address slots.
