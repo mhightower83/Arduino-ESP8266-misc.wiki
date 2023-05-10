@@ -13,14 +13,11 @@
 | 8        | PrivilegedCause                | Attempt to execute a privileged<br/>operation when CRING != 0 | MMU | No |
 | 9        | LoadStoreAlignmentCause        | Load or store to an unaligned address   | Unaligned<br/>Exception | Yes |
 | 10..11   | Reserved for Tensilica         |                                         |             |          |
-| 12       | InstrPIFDateErrorCause         | PIF data error during instruction fetch | Processor   | Yes      |
-|          |                                |                                         | Interface   |          |
-| 13       | LoadStorePIFDataErrorCause     | Synchronous PIF data error during       | Processor   | Yes      |
-|          |                                | LoadStore access                        | Interface   |          |
-| 14       | InstrPIFAddrErrorCause         | PIF address error during instruction    | Processor   | Yes      |
-|          |                                | fetch                                   | Interface   |          |
-| 15       | LoadStorePIFAddrErrorCause     | Synchronous PIF address error during    | Processor   | Yes      |
-|          |                                | LoadStore access                        | Interface   |          |
+| 12       | InstrPIFDateErrorCause         | PIF data error during instruction fetch | Processor Interface | Yes      |
+| 13       | LoadStorePIFDataErrorCause     | Synchronous PIF data error during LoadStore access | Processor Interface | Yes      |
+| 14       | InstrPIFAddrErrorCause         | PIF address error during instruction fetch | Processor Interface | Yes      |
+| 15       | LoadStorePIFAddrErrorCause     | Synchronous PIF address error during LoadStore access | Processor Interface | Yes      |
+||||||
 | 16       | InstTLBMissCause               | Error during Instruction TLB refill     | MMU         | Yes      |
 | 17       | InstTLBMultiHitCause           | Multiple instruction TLB entries        | MMU         | Yes      |
 |          |                                | matched                                 |             |          |
