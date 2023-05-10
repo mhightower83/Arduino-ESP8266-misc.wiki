@@ -11,7 +11,7 @@
 | 6        | IntegerDivideByZeroCause | QUOS, QUOU, REMS, or REMU divisor operand is zero | 32-bit Integer Divide | No |
 | 7        | Reserved for Tensilica         |                                         |             |          |
 | 8        | PrivilegedCause                | Attempt to execute a privileged operation when CRING != 0 | MMU | No |
-| 9        | LoadStoreAlignmentCause        | Load or store to an unaligned address   | Unaligned<br/>Exception | Yes |
+| 9        | LoadStoreAlignmentCause        | Load or store to an unaligned address   | Unaligned Exception | Yes |
 | 10..11   | Reserved for Tensilica         |                                         |             |          |
 | 12       | InstrPIFDateErrorCause         | PIF data error during instruction fetch | Processor Interface | Yes      |
 | 13       | LoadStorePIFDataErrorCause     | Synchronous PIF data error during LoadStore access | Processor Interface | Yes      |
@@ -20,7 +20,7 @@
 ||||||
 | 16       | InstTLBMissCause               | Error during Instruction TLB refill | MMU | Yes |
 | 17       | InstTLBMultiHitCause           | Multiple instruction TLB entries matched | MMU | Yes |
-| 18       | InstFetchPrivilegeCause        | An instruction fetch referenced a  virtual address at a ring level less than CRING | MMU | Yes |
+| 18       | InstFetchPrivilegeCause        | An instruction fetch referenced a virtual address at a ring level less than CRING | MMU | Yes |
 | 19       | Reserved for Tensilica         |                                         |             |          |
 | 20       | InstFetchProhibitedCause       | An instruction fetch referenced a page mapped with an attribute that does not permit instruction fetch | Region Protection or MMU | Yes |
 | 21..23   | Reserved for Tensilica         |                                         |             |          |
