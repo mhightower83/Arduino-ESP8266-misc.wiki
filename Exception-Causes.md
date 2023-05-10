@@ -18,34 +18,20 @@
 | 14       | InstrPIFAddrErrorCause         | PIF address error during instruction fetch | Processor Interface | Yes      |
 | 15       | LoadStorePIFAddrErrorCause     | Synchronous PIF address error during LoadStore access | Processor Interface | Yes      |
 ||||||
-| 16       | InstTLBMissCause               | Error during Instruction TLB refill     | MMU         | Yes      |
-| 17       | InstTLBMultiHitCause           | Multiple instruction TLB entries        | MMU         | Yes      |
-|          |                                | matched                                 |             |          |
-| 18       | InstFetchPrivilegeCause        | An instruction fetch referenced a       | MMU         | Yes      |
-|          |                                | virtual address at a ring level less    |             |          |
-|          |                                | than CRING                              |             |          |
+| 16       | InstTLBMissCause               | Error during Instruction TLB refill | MMU | Yes |
+| 17       | InstTLBMultiHitCause           | Multiple instruction TLB entries matched | MMU | Yes |
+| 18       | InstFetchPrivilegeCause        | An instruction fetch referenced a  virtual address at a ring level less than CRING | MMU | Yes |
 | 19       | Reserved for Tensilica         |                                         |             |          |
-| 20       | InstFetchProhibitedCause       | An instruction fetch referenced a page  | Region      | Yes      |
-|          |                                | mapped with an attribute that does not  | Protection  |          |
-|          |                                | permit instruction fetch                | or MMU      |          |
+| 20       | InstFetchProhibitedCause       | An instruction fetch referenced a page mapped with an attribute that does not permit instruction fetch | Region Protection or MMU | Yes |
 | 21..23   | Reserved for Tensilica         |                                         |             |          |
-| 24       | LoadStoreTLBMissCause          | Error during TLB refill for a load or   | MMU         | Yes      |
-|          |                                | store                                   |             |          |
-| 25       | LoadStoreTLBMultiHitCause      | Multiple TLB entries matched for a load | MMU         | Yes      |
-|          |                                | or store                                |             |          |
-| 26       | LoadStorePrivilegeCause        | A load or store referenced a virtual    | MMU         | Yes      |
-|          |                                | address at a ring level less than CRING |             |          |
+| 24       | LoadStoreTLBMissCause          | Error during TLB refill for a load or store | MMU | Yes |
+| 25       | LoadStoreTLBMultiHitCause      | Multiple TLB entries matched for a load or store | MMU | Yes |
+| 26       | LoadStorePrivilegeCause        | A load or store referenced a virtual address at a ring level less than CRING | MMU | Yes |
 | 27       | Reserved for Tensilica         |                                         |             |          |
-| 28       | LoadProhibitedCause            | A load referenced a page mapped with an | Region      | Yes      |
-|          |                                | attribute that does not permit loads    | Protection  |          |
-|          |                                |                                         | or MMU      |          |
-| 29       | StoreProhibitedCause           | A store referenced a page mapped with   | Region      | Yes      |
-|          |                                | an attribute that does not permit       | Protection  |          |
-|          |                                |                                         | or MMU      |          |
+| 28       | LoadProhibitedCause            | A load referenced a page mapped with an attribute that does not permit loads| Region Protection or MMU | Yes |
+| 29       | StoreProhibitedCause           | A store referenced a page mapped with an attribute that does not permit | Region Protection or MMU | Yes |
 | 30..31   | Reserved for Tensilica         |                                         |             |          |
-| 32..39   | CoprocessornDisabled           | Coprocessor n instruction when cpn      | Coprocessor | No       |
-|          |                                | disabled. n varies 0..7 as the cause    |             |          |
-|          |                                | varies 32..39                           |             |          |
+| 32..39   | CoprocessornDisabled           | Coprocessor n instruction when cpn disabled. n varies 0..7 as the cause varies 32..39 | Coprocessor | No |
 | 40..63   | Reserved                       |                                         |             |          |
 
 Infos from Xtensa Instruction Set Architecture (ISA) [Reference Manual](https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/ip/tensilica-ip/isa-summary.pdf#page=135)
