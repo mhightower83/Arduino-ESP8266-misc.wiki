@@ -4,13 +4,13 @@
 |:---:|:---|:---|:---|:---:|
 | 0        | IllegalInstructionCause    | Illegal instruction                     | Exception   | No       |
 | 1        | SyscallCause               | SYSCALL instruction                     | Exception   | No       |
-| 2        | InstructionFetchErrorCause | Processor internal physical address or<br/>data error during instruction fetch | Exception | Yes |
-| 3        | LoadStoreErrorCause  | Processor internal physical address or<br/>data error during load or store | Exception   | Yes      |
-| 4        | Level1InterruptCause | Level-1 interrupt as indicated by set<br/>level-1 bits in the INTERRUPT register | Interrupt | No |
-| 5        | AllocaCause                    | MOVSP instruction, if caller’s<br/>registers are not in the register file | Windowed<br/>Register | No |
-| 6        | IntegerDivideByZeroCause | QUOS, QUOU, REMS, or REMU divisor<br/>operand is zero | 32-bit<br/>Integer<br/>Divide | No |
+| 2        | InstructionFetchErrorCause | Processor internal physical address or data error during instruction fetch | Exception | Yes |
+| 3        | LoadStoreErrorCause  | Processor internal physical address or data error during load or store | Exception   | Yes      |
+| 4        | Level1InterruptCause | Level-1 interrupt as indicated by set level-1 bits in the INTERRUPT register | Interrupt | No |
+| 5        | AllocaCause                    | MOVSP instruction, if caller’s registers are not in the register file | Windowed Register | No |
+| 6        | IntegerDivideByZeroCause | QUOS, QUOU, REMS, or REMU divisor operand is zero | 32-bit Integer Divide | No |
 | 7        | Reserved for Tensilica         |                                         |             |          |
-| 8        | PrivilegedCause                | Attempt to execute a privileged<br/>operation when CRING != 0 | MMU | No |
+| 8        | PrivilegedCause                | Attempt to execute a privileged operation when CRING != 0 | MMU | No |
 | 9        | LoadStoreAlignmentCause        | Load or store to an unaligned address   | Unaligned<br/>Exception | Yes |
 | 10..11   | Reserved for Tensilica         |                                         |             |          |
 | 12       | InstrPIFDateErrorCause         | PIF data error during instruction fetch | Processor Interface | Yes      |
