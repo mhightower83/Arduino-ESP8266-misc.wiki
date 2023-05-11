@@ -12,7 +12,7 @@
 | 28       | LoadProhibitedCause            | [A load referenced a page mapped with an attribute that does not permit loads](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Common-Exception-Causes#exception-28) | Region Protection or MMU | Yes |
 | 29       | StoreProhibitedCause           | [A store referenced a page mapped with an attribute that does not permit](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Common-Exception-Causes#exception-29) | Region Protection or MMU | Yes |
 
-<sup>1</sup> No hardware support for this exception; however, the software-detected event is reported as "exccause 6" at Postmortem. `ESP.getResetInfo()` will report `exccause 0`.
+<sup>1</sup> No hardware support for this exception; however, the software-detected event is reported as "exccause 6" at Postmortem. After reboot, `ESP.getResetInfo()` will report the event as "exccause 0".
   
 ## Less (some never) seen
 | EXCCAUSE<br/>Code| Cause Name             | Cause Description                       | Required<br/>Option | EXCVADDR<br/>Loaded|
