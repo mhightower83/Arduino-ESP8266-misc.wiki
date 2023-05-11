@@ -40,7 +40,7 @@ The ICACHE is populated by using the SPI0 bus to read from Flash memory. When ex
 
 1. A callback function address stored in a block of allocated memory that was previously freed. The freed allocation is reallocated and the value is overwritten.
 
-1. A weak function was declared, but no function was defined in the build.
+1. Calling a weak function that was declared, but no function was defined in the build.
 
 # Exception 28
 "LoadProhibitedCause - A load referenced a page mapped with an attribute that does not permit loads" - Memory read with an invalid address. For us, these are commonly memory address ranges without any memory behind them on the SoC. Register `EXCVADDR` will have the invalid pointer address used in the load operation. And register `EPC1` will have the code address performing the access.
