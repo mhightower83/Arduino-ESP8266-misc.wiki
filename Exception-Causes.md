@@ -1,6 +1,6 @@
 # Exception Causes (EXCCAUSE)
 
-## Most common exceptions seen on the ESP8266
+## Common exceptions seen on the ESP8266
 | EXCCAUSE<br/>Code| Cause Name             | Cause Description                       | Required<br/>Option | EXCVADDR<br/>Loaded|
 |:---:|:---|:---|:---|:---:|
 | 0        | IllegalInstructionCause    | [Illegal instruction](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Common-Exception-Causes#exception-0) | Exception   | No       |
