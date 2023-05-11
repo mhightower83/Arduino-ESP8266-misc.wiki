@@ -2,7 +2,7 @@
 "IllegalInstructionCause - Illegal Instruction" - Behind that description, there are a few possibilities. This commonly happens when the processor tries to execute code that is zeros. There are a few scenarios that cause this:
 1. Instruction `ill` used to force an Exception 0. As expected its value is 0x000000.
 
-1. An interrupt service routine or its call tree is in the ICACHE address space. Its address should start with `0x4010xxxx` or `0x4000xxxx`(Boot ROM range). If the function reported in the decode starts with `0x402xxxxx`, it is executing from the instruction cache/flash. Use the `IRAM_ATTR` macro on the functions that require access from an ISR context.
+1. An interrupt service routine or its call tree is in the ICACHE address space. Its address should start with `0x4010xxxx` (IRAM) or `0x4000xxxx`(Boot ROM range). If the function reported in the decode starts with `0x402xxxxx`, it is executing from the instruction cache/flash. Use the `IRAM_ATTR` macro on the functions that require access from an ISR context.
 
 1. Beware when using C++ Templates. This use is complicated by the compiler not passing the `IRAM_ATTR` attribute forward.
 
