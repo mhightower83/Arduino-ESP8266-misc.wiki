@@ -25,7 +25,6 @@
 | 13       | LoadStorePIFDataErrorCause     | Synchronous PIF data error during LoadStore access | Processor Interface | Yes      |
 | 14       | InstrPIFAddrErrorCause         | PIF address error during instruction fetch | Processor Interface | Yes      |
 | 15       | LoadStorePIFAddrErrorCause     | Synchronous PIF address error during LoadStore access | Processor Interface | Yes      |
-||||||
 | 16       | InstTLBMissCause               | Error during Instruction TLB refill | MMU | Yes |
 | 17       | InstTLBMultiHitCause           | Multiple instruction TLB entries matched | MMU | Yes |
 | 18       | InstFetchPrivilegeCause        | An instruction fetch referenced a virtual address at a ring level less than CRING | MMU | Yes |
@@ -39,4 +38,4 @@
 | 32..39   | CoprocessornDisabled           | Coprocessor n instruction when cpn disabled. n varies 0..7 as the cause varies 32..39 | Coprocessor | No |
 | 40..63   | Reserved                       |                                         |             |          |
 
-Infos from Xtensa Instruction Set Architecture (ISA) [Reference Manual](https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/ip/tensilica-ip/isa-summary.pdf#page=135)
+Info from Xtensa Instruction Set Architecture (ISA) [Reference Manual](https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/ip/tensilica-ip/isa-summary.pdf#page=135)
