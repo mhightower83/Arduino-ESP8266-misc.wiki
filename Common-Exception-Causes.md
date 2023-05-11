@@ -1,23 +1,23 @@
 # Exception 0
 "IllegalInstructionCause - Illegal Instruction" - Behind that description, there are a few possibilities. This commonly happens when the processor tries to execute code that is zeros. There are a few scenarios that cause this:
-1. Instruction `ill` used to force an Exception 0. As expected its value is 0x000000.
-
 1. An interrupt service routine or its call tree is in the ICACHE address space. Its address should start with `0x4010xxxx` (IRAM) or `0x4000xxxx`(Boot ROM range). If the function reported in the decode starts with `0x402xxxxx`, it is executing from the instruction cache/flash (ICACHE). Use the `IRAM_ATTR` macro on the functions that require access from an ISR context.
 
-1. Beware when using C++ Templates. This use is complicated by the compiler not passing the `IRAM_ATTR` attribute forward.
+1. `inline` is a suggestion to the compiler. The compiler could keep the inline function as a unique function or split it between inlining and calling a unique function. When used by an ISR, the inline function needs `__attribute__((__always_inline__))` added to its definition.
 
-1. `inline` is a suggestion to the compiler. The compiler could keep the inline function as a unique function or split it between inlining and calling a unique function. When it matters use `inline __attribute__((__always_inline__))`.
+1. Instruction `ill` used to force an Exception 0. As expected its value is 0x000000.
+
+1. Beware when using C++ Templates. This use is complicated by the compiler not passing the `IRAM_ATTR` attribute forward.
 
 1. (TODO: Need more research on the concerns of class operators. I did not follow the specifics.)
 
 1. The safest path is to avoid C++ classes for ISRs. And avoid class instantiation inside an ISR.    
 
-There may be other rare situations; however, #1 is the most common. The best practice keep your ISR as short and simple as possible. Allocate any DRAM needed outside the routine and defer more detailed processing to the main loop.
+There may be other rare situations; however, #1 may be the most common. The best practice keep your ISR as short and simple as possible. Allocate any DRAM needed outside the routine and defer more detailed processing to the main loop.
 
 ### Why do ISRs need to be in IRAM?
 The first immediate answer you might think is "to keep execution fast", while true it is not the main reason for the ESP8266. The ESP8266 has three places for executing code ROM, IRAM, and ICACHE (instruction cache - instructions read from flash and saved for repeated execution).
 
-The ICACHE is populated by using the SPI0 bus to read from Flash memory. When executing from ICACHE, the instruction cache has to own access to Flash memory during this time to satisfy cache miss during execution. For other Flash read/write operations to occur, the ICACHE must give up access for a while. While offline, any attempt to access instructions in the ICACHE address range is read as zero. An ISR or its call tree running from ICACHE is always at risk of an [Exception 0](#exception-0).
+The ICACHE is populated by using the SPI0 bus to read from Flash memory. When executing from ICACHE, the instruction cache has to own access to Flash memory during this time to satisfy a cache miss during execution. For other Flash read/write operations to occur, the ICACHE must give up access for a while. While offline, any attempt to access instructions in the ICACHE address range is read as zero. An ISR or its call tree running from ICACHE is always at risk of an [Exception 0](#exception-0).
 
 # Exception 3
 "LoadStoreErrorCause - Processor internal physical address or data error during instruction fetch" - Register `EXCVADDR` will have the pointer address attempting the load or store operation. And, register `EPC1` will have the code address performing the access. The storage must be accessed as aligned 32-bit data elements. Access 8 or 16-bit elements can cause this exception. Unaligned access would fail with [Exception 9](#exception-9).
