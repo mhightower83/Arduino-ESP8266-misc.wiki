@@ -45,7 +45,7 @@ The ICACHE is populated by using the SPI0 bus to read from Flash memory. When ex
 # Exception 28
 "LoadProhibitedCause - A load referenced a page mapped with an attribute that does not permit loads" - Memory read with an invalid address. For us, these are commonly memory address ranges without any memory behind them on the SoC. Register `EXCVADDR` will have the invalid pointer address used in the load operation. And register `EPC1` will have the code address performing the access.
 
-1. Reading memory with a NULL or uninitialized pointer with an invalid address value.
+1. Reading memory with a NULL or uninitialized pointer containing an invalid address value.
 
 1. When out of memory (OOM), malloc returns a NULL pointer. Be sure to verify success after malloc or other Heap allocation functions.
 
@@ -54,7 +54,7 @@ The ICACHE is populated by using the SPI0 bus to read from Flash memory. When ex
 # Exception 29
 "StoreProhibitedCause - A store referenced a page mapped with an attribute that does not permit stores" - Memory writes to an invalid address. For us, these are commonly memory address ranges without any memory behind them on the SoC. Register `EXCVADDR` will have the invalid pointer address attempting the store operation. And register `EPC1` will have the code address performing the access.
 
-1. Writing memory with a NULL or uninitialized pointer with an invalid address value.
+1. Writing memory with a NULL or uninitialized pointer containing an invalid address value.
 
 1. When out of memory (OOM), malloc returns a NULL pointer. Be sure to verify success after malloc or other Heap allocation functions.
 
