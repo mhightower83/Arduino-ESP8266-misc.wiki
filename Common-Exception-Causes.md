@@ -36,7 +36,7 @@ The ICACHE is populated by using the SPI0 bus to read from Flash memory. When ex
 # Exception 20
 "InstFetchProhibitedCause - An instruction fetch referenced a page mapped with an attribute that does not permit instruction fetch" Attempting to execute code at an address that is not instruction memory. Register `EXCVADDR` will have the invalid execution address. And, register `EPC1` will have the code address accessing. Unfortunately, the SDK does not install a handler for this exception and the Boot ROM's default handler does a breakpoint that is never seen unless you build with gdb. Without gdb, the BP turns into a Hardware WDT Reset.
 
-1. Calling a NULL callback function.
+1. Calling a NULL callback function or an uninitialized pointer with an invalid instruction memory address value.
 
 1. A callback function address stored in a block of allocated memory that was previously freed. The freed allocation is reallocated and the value is overwritten.
 
