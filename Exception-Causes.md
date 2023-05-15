@@ -7,7 +7,7 @@
 | 3        | LoadStoreErrorCause  | [Processor internal physical address or data error during load or store](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Common-EXCCAUSEs-Explained#exception-3) | Exception   | Yes      |
 | 4        | Level1InterruptCause | Level-1 interrupt as indicated by set level-1 bits in the INTERRUPT register | Interrupt | No |
 | 6<sup>1</sup> | IntegerDivideByZeroCause | QUOS, QUOU, REMS, or REMU divisor operand is zero | 32-bit Integer Divide | No |
-| 9        | LoadStoreAlignmentCause        | [Load or store to an unaligned address](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Common-EXCCAUSEs-Explainedexception-9)   | Unaligned Exception | Yes |
+| 9        | LoadStoreAlignmentCause        | [Load or store to an unaligned address](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Common-EXCCAUSEs-Explained#exception-9)   | Unaligned Exception | Yes |
 | 20       | InstFetchProhibitedCause       | [An instruction fetch referenced a page mapped with an attribute that does not permit instruction fetch](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Common-EXCCAUSEs-Explained#exception-20) | Region Protection or MMU | Yes |
 | 28       | LoadProhibitedCause            | [A load referenced a page mapped with an attribute that does not permit loads](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Common-EXCCAUSEs-Explained#exception-28) | Region Protection or MMU | Yes |
 | 29       | StoreProhibitedCause           | [A store referenced a page mapped with an attribute that does not permit](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Common-EXCCAUSEs-Explained#exception-29) | Region Protection or MMU | Yes |
