@@ -69,6 +69,8 @@
 
    * [BacktraceLog Library](https://github.com/mhightower83/BacktraceLog)
    * [MAX31855K Library](https://github.com/mhightower83/MAX31855K/wiki)
+   * [AbendInfo Library](https://github.com/mhightower83/AbendInfo)
+   * [Stream WiFi to Wireshark](https://github.com/mhightower83/WiFiPcap)
 </details>
 
 <!--
