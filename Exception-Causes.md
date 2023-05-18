@@ -1,7 +1,7 @@
 # Exception Causes (EXCCAUSE)
 
 ## Common exceptions seen on the ESP8266
-| EXCCAUSE<br/>Code| Cause Name             | Cause Description                       | Required<br/>Option | EXCVADDR<br/>Loaded|
+| EXCCAUSE Code| Cause Name             | Cause Description                       | Required Option<sup>2</sup> | EXCVADDR Loaded |
 |:---:|:---|:---|:---|:---:|
 | 0        | IllegalInstructionCause    | [Illegal instruction](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Common-EXCCAUSEs-Explained#exception-0) | Exception   | No       |
 | 3        | LoadStoreErrorCause  | [Processor internal physical address or data error during load or store](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Common-EXCCAUSEs-Explained#exception-3) | Exception   | Yes      |
@@ -13,9 +13,10 @@
 | 29       | StoreProhibitedCause           | [A store referenced a page mapped with an attribute that does not permit](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Common-EXCCAUSEs-Explained#exception-29) | Region Protection or MMU | Yes |
 
 <sup>1</sup> No hardware support for this exception; however, the software-detected event is reported as "exccause 6" at Postmortem. After reboot, `ESP.getResetInfo()` will report the event as "exccause 0".
-  
+
+<sup>2</sup> Identifies Xtensa config option for the silicon. The question that needs answering is which of these was included in the ESP8266 silicon?  
 ## Less (some never) seen
-| EXCCAUSE<br/>Code| Cause Name             | Cause Description                       | Required<br/>Option | EXCVADDR<br/>Loaded|
+| EXCCAUSE Code| Cause Name             | Cause Description                       | Required Option<sup>2</sup> | EXCVADDR Loaded|
 |:---:|:---|:---|:---|:---:|
 | 1        | SyscallCause               | SYSCALL instruction                     | Exception   | No       |
 | 2        | InstructionFetchErrorCause | Processor internal physical address or data error during instruction fetch | Exception | Yes |
