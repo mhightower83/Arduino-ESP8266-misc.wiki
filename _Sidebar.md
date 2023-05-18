@@ -68,9 +68,9 @@
   <summary>ESP8266 Libraries</summary>
 
    * [BacktraceLog Library](https://github.com/mhightower83/BacktraceLog)
-   * [MAX31855K Library](https://github.com/mhightower83/MAX31855K/wiki)
    * [AbendInfo Library](https://github.com/mhightower83/AbendInfo)
-   * [Stream WiFi to Wireshark](https://github.com/mhightower83/WiFiPcap)
+   * [Stream WiFi to Wireshark (ESP32S3)](https://github.com/mhightower83/WiFiPcap)
+   * [MAX31855K Library](https://github.com/mhightower83/MAX31855K/wiki)
 </details>
 
 <!--
