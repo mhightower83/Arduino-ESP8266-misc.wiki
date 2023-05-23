@@ -17,7 +17,7 @@ There may be other rare situations; however, #1 may be the most common. The best
 ### Why do ISRs need to be in IRAM?
 The first immediate answer you might think is "to keep execution fast", while true it is not the main reason for the ESP8266. The ESP8266 has three places for executing code ROM, IRAM, and ICACHE (instruction cache - instructions read from flash and saved for repeated execution).
 
-The ICACHE is populated by using the SPI0 bus to read from Flash memory. When executing from ICACHE, the instruction cache has to own access to Flash memory during this time to satisfy a cache miss during execution. For other Flash read/write operations to occur, the ICACHE must give up access for a while. While offline, any attempt to access instructions in the ICACHE address range is read as zero. An ISR or its call tree running from ICACHE is always at risk of an [Exception 0](#exception-0). For more details on ISRs see [Other Causes for Crashes](faq/a02-my-esp-crashes#other-causes-for-crashes)
+The ICACHE is populated by using the SPI0 bus to read from Flash memory. When executing from ICACHE, the instruction cache has to own access to Flash memory during this time to satisfy a cache miss during execution. For other Flash read/write operations to occur, the ICACHE must give up access for a while. While offline, any attempt to access instructions in the ICACHE address range is read as zero. An ISR or its call tree running from ICACHE is always at risk of an [Exception 0](#exception-0). For more details on ISRs see [Other Causes for Crashes](faq/a02-my-esp-crashes#other-causes-for-crashes). Similarly, attempts to read strings or table entries at this time from the ICACHE address range may read zeros.
 
 # Exception 3
 "LoadStoreErrorCause - Processor internal physical address or data error during instruction fetch" - Register `EXCVADDR` will have the pointer address attempting the load or store operation. And, register `EPC1` will have the code address performing the access. The storage must be accessed as aligned 32-bit data elements. Access 8 or 16-bit elements can cause this exception. Unaligned access would fail with [Exception 9](#exception-9).
@@ -50,6 +50,8 @@ The ICACHE is populated by using the SPI0 bus to read from Flash memory. When ex
 1. When out of memory (OOM), malloc returns a NULL pointer. Be sure to verify success after malloc or other Heap allocation functions.
 
 1. Another possible cause is attempting to dereference a read pointer stowed in a previously freed heap allocation. After a subsequent reallocation of the block, the pointer is destroyed. Be sure to zero old references to freed Heap allocations. For debugging, it may also help to zero any reference pointers in a Heap allocation before free.
+
+1. Unconfirmed: There may be an issue with the VTables: "Flash" option and an ISR using any "C++" classes or methods. Try VTables: "DRAM" or VTables: "IRAM". See [Why do ISRs need to be in IRAM?](#why-do-isrs-need-to-be-in-iram).
 
 # Exception 29
 "StoreProhibitedCause - A store referenced a page mapped with an attribute that does not permit stores" - Memory writes to an invalid address. For us, these are commonly memory address ranges without any memory behind them on the SoC. Register `EXCVADDR` will have the invalid pointer address attempting the store operation. And register `EPC1` will have the code address performing the access.
