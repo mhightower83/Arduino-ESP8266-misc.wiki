@@ -51,7 +51,7 @@ The ICACHE is populated by using the SPI0 bus to read from Flash memory. When ex
 
 1. Another possible cause is attempting to dereference a read pointer stowed in a previously freed heap allocation. After a subsequent reallocation of the block, the pointer is destroyed. Be sure to zero old references to freed Heap allocations. For debugging, it may also help to zero any reference pointers in a Heap allocation before free.
 
-1. Attempts to read strings, tables, or any other elements in Flash from an ISR may read zeros. Pointers to pointers in the Flash address space are more likely to result in the exception than the other data reads. See [Why do ISRs need to be in IRAM?](#why-do-isrs-need-to-be-in-iram).
+1. Attempts to read strings, tables, or any other elements in Flash from an ISR may sometimes read zeros. Pointers to pointers in the Flash address space are more likely to result in this exception than the other data read. See [Why do ISRs need to be in IRAM?](#why-do-isrs-need-to-be-in-iram).
 
 1. There may be an issue with the VTables: "Flash" option and an ISR using any "C++" classes or methods. Try VTables: "DRAM" or VTables: "IRAM". See [Why do ISRs need to be in IRAM?](#why-do-isrs-need-to-be-in-iram).
 
