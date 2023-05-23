@@ -51,7 +51,7 @@ The ICACHE is populated by using the SPI0 bus to read from Flash memory. When ex
 
 1. Another possible cause is attempting to dereference a read pointer stowed in a previously freed heap allocation. After a subsequent reallocation of the block, the pointer is destroyed. Be sure to zero old references to freed Heap allocations. For debugging, it may also help to zero any reference pointers in a Heap allocation before free.
 
-1. Unconfirmed: There may be an issue with the VTables: "Flash" option and an ISR using any "C++" classes or methods. Try VTables: "DRAM" or VTables: "IRAM". See [Why do ISRs need to be in IRAM?](#why-do-isrs-need-to-be-in-iram).
+1. There may be an issue with the VTables: "Flash" option and an ISR using any "C++" classes or methods. Try VTables: "DRAM" or VTables: "IRAM". See [Why do ISRs need to be in IRAM?](#why-do-isrs-need-to-be-in-iram).
 
 # Exception 29
 "StoreProhibitedCause - A store referenced a page mapped with an attribute that does not permit stores" - Memory writes to an invalid address. For us, these are commonly memory address ranges without any memory behind them on the SoC. Register `EXCVADDR` will have the invalid pointer address attempting the store operation. And register `EPC1` will have the code address performing the access.
