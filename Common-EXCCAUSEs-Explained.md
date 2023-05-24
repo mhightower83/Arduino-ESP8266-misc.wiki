@@ -53,7 +53,7 @@ The ICACHE is populated by using the SPI0 bus to read from Flash memory. When ex
 
 1. Attempts to read strings, tables, or any other elements in Flash from an ISR may sometimes read zeros. Pointers to pointers in the Flash address space are more likely to result in this exception than the other data read. See [Why do ISRs need to be in IRAM?](#why-do-isrs-need-to-be-in-iram).
 
-1. There may be an issue with the VTables: "Flash" option and an ISR using any "C++" classes or methods. Try VTables: "DRAM" or VTables: "IRAM". See [Why do ISRs need to be in IRAM?](#why-do-isrs-need-to-be-in-iram).
+1. There may be an issue with the VTables: "Flash" option and an ISR using a C++ class with virtual methods. Try VTables: "DRAM" or VTables: "IRAM". Depending on how the VTables are accessed, this could also express as an Exception 0. See [Why do ISRs need to be in IRAM?](#why-do-isrs-need-to-be-in-iram).
 
 # Exception 29
 "StoreProhibitedCause - A store referenced a page mapped with an attribute that does not permit stores" - Memory writes to an invalid address. For us, these are commonly memory address ranges without any memory behind them on the SoC. Register `EXCVADDR` will have the invalid pointer address attempting the store operation. And register `EPC1` will have the code address performing the access.
