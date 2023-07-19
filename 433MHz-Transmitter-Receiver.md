@@ -23,7 +23,7 @@ Super Heterodyne 433MHz RF Receiver Modules marketed as RXB6 appear in a few for
         * SEL0 Open, SEL1 Short - DEMOD BW 3250Hz, Shortest Pulse 200&micro;s, Maximum data rate with 50% Duty Cycle 2500bps
         * CAGC = 3.6&micro;F, CTH = 0.43&micro;F this set of values does not match the datasheet table's for SEL0 and SEL1.
 * [MICRF219A](https://ww1.microchip.com/downloads/en/DeviceDoc/MICRF219A%20DS.pdf) - datasheet similar pinout - but different
-* [RSSI info / provide signal strength](https://www.letscontrolit.com/forum/viewtopic.php?t=2502) - looks like they are struggling to get RSSI working.
+* [RSSI info / provide signal strength](https://www.letscontrolit.com/forum/viewtopic.php?t=2502) - looks like they are struggling to get RSSI working. (it didn't work for me either)
 * [RFLINK project](http://www.rflink.nl/blog2/wiring) - Some other info on "Receivers and Transmitters"
 
 
