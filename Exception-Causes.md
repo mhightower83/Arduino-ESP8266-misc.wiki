@@ -15,6 +15,7 @@
 <sup>1</sup> No hardware support for this exception; however, the software-detected event is reported as "exccause 6" at Postmortem. After reboot, `ESP.getResetInfo()` will report the event as "exccause 0".
 
 <sup>2</sup> Identifies Xtensa config option for the silicon. The question that needs answering is which of these was included in the ESP8266 silicon?  
+
 ## Seldom or never seen
 | EXCCAUSE Code| Cause Name             | Cause Description                       | Required Option<sup>2</sup> | EXCVADDR Loaded|
 |:---:|:---|:---|:---|:---:|
