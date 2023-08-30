@@ -43,7 +43,7 @@ asm(
 
     // Restore and exit with result in a2
     "l32i         a12,    a1,     8\n\t"
-    "l32i         a0,     a1,     0\n\t
+    "l32i         a0,     a1,     0\n\t"
     "addi         a1,     a1,     16\n\t"
     "ret\n\t"
     ".size example_fn, .-example_fn\n\t"
