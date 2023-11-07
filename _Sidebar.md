@@ -72,6 +72,11 @@
    * [Stream WiFi to Wireshark (ESP32S3)](https://github.com/mhightower83/WiFiPcap)
    * [MAX31855K Library](https://github.com/mhightower83/MAX31855K/wiki)
 </details>
+<details>
+  <summary>Bash Scripts</summary>
+
+   * [nar.sh Network Archive Script for ESP8266](https://github.com/mhightower83/arduino-esp8266-spiffs-utils)
+</details>
 
 <!--
 Sources of formating 
