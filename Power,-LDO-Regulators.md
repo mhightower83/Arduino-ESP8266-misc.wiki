@@ -1,3 +1,10 @@
+TODO - revise view:
+* This has some useful information to integrate. https://www.eevblog.com/forum/projects/esp8266-power-supply-issues/
+* Espressif IDF doc claimed 350ma max required - I need to refind this link
+  * We have one document saying 500ma and another 350ma - I need to get the context.  
+  * I think 500ma is a recommended PS value. and 350ma is a peak demand from the part.
+  * In the context of 350ma, ME6211 doesn't look as bad; however, the ESP8266 is operating in a range under-documented by the parts datasheet.
+
 # Some LDO Regulators commonly used with the ESP8266
 # WIP - still trying to get all the specifics right
 ## Contents
