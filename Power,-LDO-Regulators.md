@@ -1,6 +1,6 @@
 TODO - revise view:
 * This has some useful information to integrate. https://www.eevblog.com/forum/projects/esp8266-power-supply-issues/
-* [Espressif FAQ](https://docs.espressif.com/projects/espressif-esp-faq/en/latest/hardware-related/hardware-design.html#what-are-the-power-supply-specifications-for-esp8266) claims Analog 350ma and Digital 200ma MAX required 
+* [Espressif FAQ](https://docs.espressif.com/projects/espressif-esp-faq/en/latest/hardware-related/hardware-design.html#what-are-the-power-supply-specifications-for-esp8266) claims Analog Peak 350ma and Digital Peak 200ma MAX required 
   * Hmm, Digital 200ma may include current to drive output pins hard. 
   * Elsewhere 500ma is the recommended PS value.
   * In the context of Analog 350ma and lightly driving digital pins, the ME6211 doesn't look as bad; however, the ESP8266 is operating in a range under-documented by the part's datasheet.
