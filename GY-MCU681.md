@@ -52,3 +52,10 @@ Parameters
 * Storage temperature: -40°~ 125°
 * Size: 12mm × 30mm
 * Using the chip: ME680+STM32
+
+# Side Topics
+# eCO2 
+ * Estimated CO<sub>2</sub>
+   * I see this often referenced as being equivalent to CO<sub>2</sub>; it is not.
+   * Most sensors are highly sensitive to one gas and have minor sensitivity to other gases, like CO2. When you assume the primary level is insignificant, you can use the measurement to estimate the CO<sub>2</sub> level.
+   * I am guessing here. The cheap meters that have one sensor and display several gases present a value for each gas which assumes none of the other gases are present.
