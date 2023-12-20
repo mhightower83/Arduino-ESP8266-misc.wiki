@@ -54,8 +54,10 @@ Parameters
 * Using the chip: ME680+STM32
 
 # Side Topics
-# eCO2 
+## eCO2 
  * Estimated CO<sub>2</sub>
    * I see this often referenced as being equivalent to CO<sub>2</sub>; it is not.
    * Most sensors are highly sensitive to one gas and have minor sensitivity to other gases, like CO<sub>2</sub>. When you assume the primary level is insignificant, you can use the measurement to estimate the CO<sub>2</sub> level.
    * I am guessing here. The cheap meters that have one sensor and display several gases present a value for each gas which assumes none of the other gases are present.
+## Don't confuse SCD-4x with SGP-4x
+ * SCD-40 and SCD-41 are for measuring CO<sub>2</sub> levels [datasheet](https://sensirion.com/media/documents/48C4B7FB/6426E14D/CD_DS_SCD40_SCD41_Datasheet_D1_052023.pdf), [Adafruit](https://www.adafruit.com/product/5190#technical-details)
