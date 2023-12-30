@@ -27,3 +27,7 @@ Other references:
      * [Info](https://www.figarosensor.com/product/docs/tgs2611-c00_product%20information%28fusa%29rev01.pdf)
   * [MQ-4 Methane Natural Gas Sensor ADC121C 12-Bit ADC I2C Mini Module](https://store.ncd.io/product/mq-4-methane-natural-gas-sensor-adc121c-12-bit-adc-i2c-mini-module/)
   * [MQ-4, DFRobot Product details](https://www.dfrobot.com/product-683.html)
+  * Interesting stuff on Davide Gironi's blog
+    * [MQ gas sensor correlation function against temperature and humidity](https://davidegironi.blogspot.com/2017/07/mq-gas-sensor-correlation-function.html)
+    * [MQ gas sensor correlation function estimation by datasheet](https://davidegironi.blogspot.com/2017/05/mq-gas-sensor-correlation-function.html)
+    * [Cheap CO2 meter using the MQ135 sensor with AVR ATmega](https://davidegironi.blogspot.com/2014/01/cheap-co2-meter-using-mq135-sensor-with.html)
