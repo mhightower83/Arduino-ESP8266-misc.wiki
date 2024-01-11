@@ -19,6 +19,13 @@ The first immediate answer you might think is "to keep execution fast", while tr
 
 The ICACHE is populated by using the SPI0 bus to read from Flash memory. When executing from ICACHE, the instruction cache has to own access to Flash memory during this time to satisfy a cache miss during execution. For other Flash read/write operations to occur, the ICACHE must give up access for a while. While offline, any attempt to access instructions in the ICACHE address range is read as zero. An ISR or its call tree running from ICACHE is always at risk of an [Exception 0](#exception-0). For more details on ISRs see [Other Causes for Crashes](faq/a02-my-esp-crashes#other-causes-for-crashes). Similarly, attempts to read strings or table entries at this time from the ICACHE address range may read zeros.
 
+# Exception 2 - WIP
+"InstructionFetchErrorCause - Processor internal physical address or data error during instruction fetch" - Registers `EXCVADDR` and `epc1`  have the address that does not point to instruction memory.
+
+This exception was reported in these issues:
+* [Exception(2) thrown after OTA update #7651](https://github.com/esp8266/Arduino/issues/7651#issue-718734796)
+* [ESP8266 Crashing During Prints randomly #9069](https://github.com/esp8266/Arduino/issues/9069#issue-2075847833)
+
 # Exception 3
 "LoadStoreErrorCause - Processor internal physical address or data error during instruction fetch" - Register `EXCVADDR` will have the pointer address attempting the load or store operation. And, register `EPC1` will have the code address performing the access. The storage must be accessed as aligned 32-bit data elements. Access 8 or 16-bit elements can cause this exception. Unaligned access would fail with [Exception 9](#exception-9).
 
