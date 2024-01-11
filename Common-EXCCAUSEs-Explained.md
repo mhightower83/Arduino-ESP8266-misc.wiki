@@ -21,9 +21,9 @@ The ICACHE is populated by using the SPI0 bus to read from Flash memory. When ex
 
 # Exception 2
 ## WIP
-"InstructionFetchErrorCause - Processor internal physical address or data error during instruction fetch" - Registers `EXCVADDR` and `epc1`  have the address that does not point to instruction memory.
+"InstructionFetchErrorCause - Processor internal physical address or data error during instruction fetch" - For a "Processor internal physical address" event, registers `EXCVADDR` and `epc1` have an address that does not point to instruction memory. I don't know how to create a "data error during instruction fetch" event.
 
-This exception was reported in these issues:
+This exception was reported in these recent issues:
 * [Exception(2) thrown after OTA update #7651](https://github.com/esp8266/Arduino/issues/7651#issue-718734796)
 * [ESP8266 Crashing During Prints randomly #9069](https://github.com/esp8266/Arduino/issues/9069#issue-2075847833)
 
