@@ -19,7 +19,8 @@ The first immediate answer you might think is "to keep execution fast", while tr
 
 The ICACHE is populated by using the SPI0 bus to read from Flash memory. When executing from ICACHE, the instruction cache has to own access to Flash memory during this time to satisfy a cache miss during execution. For other Flash read/write operations to occur, the ICACHE must give up access for a while. While offline, any attempt to access instructions in the ICACHE address range is read as zero. An ISR or its call tree running from ICACHE is always at risk of an [Exception 0](#exception-0). For more details on ISRs see [Other Causes for Crashes](faq/a02-my-esp-crashes#other-causes-for-crashes). Similarly, attempts to read strings or table entries at this time from the ICACHE address range may read zeros.
 
-# Exception 2 - WIP
+# Exception 2
+## WIP
 "InstructionFetchErrorCause - Processor internal physical address or data error during instruction fetch" - Registers `EXCVADDR` and `epc1`  have the address that does not point to instruction memory.
 
 This exception was reported in these issues:
