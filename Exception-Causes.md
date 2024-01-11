@@ -4,6 +4,7 @@
 | EXCCAUSE Code| Cause Name             | Cause Description                       | Required Option<sup>2</sup> | EXCVADDR Loaded |
 |:---:|:---|:---|:---|:---:|
 | 0        | IllegalInstructionCause    | [Illegal instruction](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Common-EXCCAUSEs-Explained#exception-0) | Exception   | No       |
+| 2        | InstructionFetchErrorCause | [Processor internal physical address or data error during instruction fetch](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Common-EXCCAUSEs-Explained#exception-2) | Exception | Yes |
 | 3        | LoadStoreErrorCause  | [Processor internal physical address or data error during load or store](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Common-EXCCAUSEs-Explained#exception-3) | Exception   | Yes      |
 | 4        | Level1InterruptCause | Level-1 interrupt as indicated by set level-1 bits in the INTERRUPT register | Interrupt | No |
 | 6<sup>1</sup> | IntegerDivideByZeroCause | QUOS, QUOU, REMS, or REMU divisor operand is zero | 32-bit Integer Divide | No |
@@ -20,7 +21,6 @@
 | EXCCAUSE Code| Cause Name             | Cause Description                       | Required Option<sup>2</sup> | EXCVADDR Loaded|
 |:---:|:---|:---|:---|:---:|
 | 1        | SyscallCause               | SYSCALL instruction                     | Exception   | No       |
-| 2        | InstructionFetchErrorCause | Processor internal physical address or data error during instruction fetch | Exception | Yes |
 | 5        | AllocaCause                    | MOVSP instruction, if caller’s registers are not in the register file | Windowed Register | No |
 | 7        | Reserved for Tensilica         |                                         |             |          |
 | 8        | PrivilegedCause                | Attempt to execute a privileged operation when CRING != 0 | MMU | No |
