@@ -10,5 +10,9 @@ All the line-powered IoT devices I have taken apart use an economy SMPS paired w
 
 * [How does a USB charger work?](https://lygte-info.dk/info/SMPS%20workings%20UK.html) - A tear-down article on what is inside a USB Adapter.
 
+## Considerations when using PC USB Ports for power
+Ref: [Powering electronics from the USB port](https://www.ti.com/lit/an/slyt118/slyt118.pdf?ts=1708887278701&ref_url=https%253A%252F%252Fwww.google.com%252F)
+* Of concern is the inrush current due to large capacitors on the +5 volt side. Suggested MAX input side capacitor of 10uf from Page 1, Table 1 of the reference.
+
 ## USB Cable and Connector Losses
 TBA
