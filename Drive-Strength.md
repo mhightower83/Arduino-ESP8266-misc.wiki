@@ -18,7 +18,7 @@ So concluding: the ESP32 can drive 50mA or so on an output pin, but this may lea
 ## From ESP8266 Hardware Design Guidelines, 1.4.3. Flash
 [ESP8266 Hardware Design Guidelines, 1.4.3. Flash](https://www.espressif.com/sites/default/files/documentation/esp8266_hardware_design_guidelines_en.pdf#page=13) reports using a 200&Omega; resistor in series with the SPI Flash Clock signal. The text says "..., which reduces the drive current and eliminates external interruption." I think their intended meaning was "lost in translation." It is easy to imagine that ringing on a clock signal could create read or write failures during a SPI bus transfer and they expressed this as an "external interruption". A high drive current with steep rise/fall times would lead to ringing and a series resistor would help resolve that. Without a series resistor, the board background noise would be increased and could contribute to making a logic level undefined.
 
-[Ringing, more info and common text](https://github.com/mhightower83/MAX31855K/wiki/Troubleshooting/_edit#erratic-readings)
+[Ringing, more info and common text](https://github.com/mhightower83/MAX31855K/wiki/Troubleshooting#erratic-readings)
 
 
 ## My Summary Thoughts
