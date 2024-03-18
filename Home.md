@@ -13,6 +13,9 @@ Generate MAP or MAP Summary information of your build. In particular get the siz
 
 [Espressif Technical Documents](https://www.espressif.com/en/support/documents/technical-documents)
 
+[ESP8266, ESP-01](https://www.microchip.ua/wireless/esp01.pdf)
+  * [ESP-01 Schematic page](https://www.microchip.ua/wireless/esp01.pdf#page=19)
+
 [ESP8266, ESP-12F Product Specification](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf), AI Thinker
   * [ESP-12F Schematic page](https://docs.ai-thinker.com/_media/esp8266/docs/esp-12f_product_specification_en.pdf#page=13)
 
