@@ -12,6 +12,8 @@ Generate MAP or MAP Summary information of your build. In particular get the siz
 [Docs for esptool.py](https://docs.espressif.com/projects/esptool/en/latest/esp8266/) - Espressif's site.
 
 [Espressif Technical Documents](https://www.espressif.com/en/support/documents/technical-documents)
+  * [ESP8266 Hardware Design Guidelines](https://www.espressif.com/sites/default/files/documentation/esp8266_hardware_design_guidelines_en.pdf)
+  * [ESP8266 Hardware Design Guidelines, 1.4.3 Flash](https://www.espressif.com/sites/default/files/documentation/esp8266_hardware_design_guidelines_en.pdf#page=13)
 
 [ESP8266, ESP-01](https://www.microchip.ua/wireless/esp01.pdf)
   * [ESP-01 Schematic page](https://www.microchip.ua/wireless/esp01.pdf#page=19)
