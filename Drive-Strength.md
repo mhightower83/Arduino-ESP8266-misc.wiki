@@ -20,6 +20,7 @@ So concluding: the ESP32 can drive 50mA or so on an output pin, but this may lea
 
 [Ringing: more info and common text](https://github.com/mhightower83/MAX31855K/wiki/Troubleshooting#erratic-readings)
 
+["Pull up resistor (47k or 10k) on the MISO pin"](https://github.com/esp8266/Arduino/issues/6007#issuecomment-705805657) This has proven to be a successful solution for many with the "ESP.deepSleep hangs after wakeup" issue. If this is from ringing caused by a strong Flash Chip output pin, a series resistor would be a better solution; however, a pullup is much easier to install on an existing board. TODO: Check DOUT for traces of ringing with an Oscilloscope. If ringing is present, this could explain a wide range of infrequent crashes like exception 28 and many others possibly due to bad ICACHE Flash reads.
 
 ## My Summary Thoughts
 
