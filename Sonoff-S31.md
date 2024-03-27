@@ -25,3 +25,18 @@ rf cal sector: 1019
 freq trace enable 0
 rf[112]
 ```
+
+# Flash Info via `esptool`
+```
+Detecting chip type... ESP8266
+Chip is ESP8266EX
+Features: WiFi
+Crystal is 26MHz
+MAC: c8:c9:a3:xx:xx:xx
+Uploading stub...
+Running stub...
+Stub running...
+Manufacturer: c8
+Device: 4016
+Detected flash size: 4MB
+```
