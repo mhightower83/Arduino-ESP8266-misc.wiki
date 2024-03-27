@@ -28,6 +28,8 @@ rf[112]
 
 # Flash Info via `esptool`
 ```
+> ./esptool.py --port /dev/ttyUSB0 flash_id
+
 Detecting chip type... ESP8266
 Chip is ESP8266EX
 Features: WiFi
