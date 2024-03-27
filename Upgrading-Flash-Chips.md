@@ -79,3 +79,13 @@ Booting from blank flash
 
 ets_main.c 
 ```
+# Backup flash notes
+Example get Flash Chip info
+```
+./esptool.py --port /dev/ttyUSB0 flash_id
+```
+Example of backing up 4MB External Flash
+```
+cd tools/esptool/
+./esptool.py --port /dev/ttyUSB0 read_flash 0x00000 0x400000 image.bin
+```
