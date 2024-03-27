@@ -13,6 +13,10 @@ That said, while this will get rid of messages like `ho 0 tail 12 room 4` in the
 In reading through some posts I found some boot message logs that did not have the `ho 0 tail 12 room 4` message and each segment was not 16 byte filled. At least for the one, I saw the sum of all the segments together was 16-bytes aligned.
 
 They added a multi-segment boot loader in the Arduino ESP8266 pre 3.0 core, so this does not appear to be an issue or real concern
+
+### References
+* [Firmware Image Format](https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/firmware-image-format.html#firmware-image-format)
+
 <!--
 ## Ignore the rest of this 
 ### Confused again
