@@ -56,6 +56,8 @@ https://github.com/espressif/ESP8266_NONOS_SDK/issues/8#issuecomment-302009367
 In the current GIT for Arduino ESP8266, an empty `user_spi_flash_dio_to_qio_pre_init()` can be found in `core_esp8266_phy.cpp`
 Does this mean QIO is disabled or is this an alternative method to that of setting QIO in the Boot Header? I cannot find a clear discussion on this. The old way to use `user_spi_flash_dio_to_qio_pre_init()` required setting some bits in `blank.bin` when flashing. In NON-OS SDK version 3.0.5 the bits are reset after the first boot. (?) With v2.2.1, this does not happen. 
 
+[Configuring Flash DIO to QIO Mode](https://www.espressif.com/sites/default/files/documentation/2a-esp8266-sdk_getting_started_guide_en.pdf#page=30)
+
 TODO: write low-level code to read the flash register for operating state/mode.
 
 
