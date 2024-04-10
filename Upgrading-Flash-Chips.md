@@ -20,7 +20,7 @@ Make sure _QIO_ is enabled before buying
 
 From my reading of the datasheets, you should be able to modify the non-volatile flash QE status bit for the W25Q128FVSG. I would expect the `esptool.py` to able to set _non-volatile_ status register bits; however, for the QE bit, it does not appear to survive past a reset or power cycle. 
 
-## Resolved see [Update - 04/10/24](update---041024)
+## Resolved see [Update - 04/10/24](#update---041024)
 
 This should work, but does not stick:
 ```
