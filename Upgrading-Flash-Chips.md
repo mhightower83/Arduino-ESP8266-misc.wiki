@@ -20,7 +20,7 @@ Make sure _QIO_ is enabled before buying
 
 From my reading of the datasheets, you should be able to modify the non-volatile flash QE status bit for the W25Q128FVSG. I would expect the `esptool.py` to able to set _non-volatile_ status register bits; however, for the QE bit, it does not appear to survive past a reset or power cycle. 
 
-## Resolved see [Update - 04/10/24](#update---041024)
+## [Resolved see Update - 04/10/24](#update---041024)
 
 This should work, but does not stick:
 ```
@@ -53,6 +53,9 @@ And persist after a power cycle as you would expect.
 # Update - 04/10/24
 The "Boot ROM" knows how to change the QE bit on the Flash chip. Functions `Enable_QMode()` and `Disable_QMode()` handle the instruction for changing it. It is very likely the Boot ROM rewrites the non-volatile status register bit QE based on the bits in the bin header for flash mode DIO vs QIO. 
 
+Rely on Arduino ESP8266 `Tools->Flash Mode` for selecting DIO, QIO, etc. 
+
+A side topic for later. While using Flash Mode DIO, GPIO9 and GPIO10 may work as output pins if you turn on the QE bit. With the QE bit set, it disables the "/WP" and "/HOLD" functions of those pins. This method may be different for each manufacturer - use with caution.
 
 # Tangent 
 https://github.com/espressif/ESP8266_NONOS_SDK/issues/8#issuecomment-302009367
