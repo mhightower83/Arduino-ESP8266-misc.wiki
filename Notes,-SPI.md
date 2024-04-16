@@ -2,4 +2,6 @@
 
 [SPI RTOS API Reference](https://docs.espressif.com/projects/esp8266-rtos-sdk/en/latest/api-reference/peripherals/spi.html)
 
+[SPI Flash](https://www.blaatschaap.be/spi-flash/) I was interested in the "Memory Type" meaning in the JEDEC ID. Unresolved, may be manufacturer depended.
+
 [~d.av.id.au blog on Wayback~](https://web.archive.org/web/20180425205107/http://d.av.id.au:80/blog/tag/hspi/) [Link to a curated version of decommissioned website d.av.id.au's blog post on ESP8266 SPI Registers](https://github.com/mhightower83/ESP8266_SPI_Driver/wiki/MetalPhreak's-post-on-ESP8266-SPI), He has some good low-level ESP8266 register SPI info also read comments in his about section via Wayback. His signal traces show really high Ringing on the SPI Bus signals. He attributes it to breadboard wiring; however, I had these as well until I added series resistors(not really a termination issue the wire length was too short). I would love to ask him about this; however, he has not accessed Github in 6 years and his blog has gone inactive. Use Wayback to access the post. Strange, his youtube account is still active.
