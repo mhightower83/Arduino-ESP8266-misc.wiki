@@ -12,4 +12,4 @@ Initial search results for IKEA Air Quality Sensor
 
 Other Air Quality sensors/projects
 * [Module GY-MCU681](GY-MCU681)
-* [Open Airgradient Kits](https://www.airgradient.com/open-airgradient/kits/)
+* ~[Open Airgradient Kits](https://www.airgradient.com/open-airgradient/kits/)~ Died after about 3 weeks :frowning_face: 
