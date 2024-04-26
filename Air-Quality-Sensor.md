@@ -6,10 +6,12 @@ Initial search results for IKEA Air Quality Sensor
 * 3ATIVE VFX Studio [How to Convert and Upgrade the IKEA Air Quality Sensor for Home Assistant](https://youtu.be/YmqtMTO5NVc?si=9j72ugSWsGaRe3aq)
   * 3ative GitHub project [IKEA Air Quality Sensor](https://github.com/3ative/IKEA-Air-Quality-Sensor)
 * [KEA AIR quality sensor Home Assistant upgrade - video](https://www.youtube.com/watch?v=h3QuWfF-MU0) - Interesting replacement board; however, shipping cost too high.
-  * [LaskaKit ESP-VINDRIKTNING ESP-32 I2C - Replacement board](https://www.laskakit.cz/laskakit-esp-vindriktning-esp-32-i2c/)
+  * [LaskaKit ESP-VINDRIKTNING ESP-32 I<sup>2</sup>C - Replacement board](https://www.laskakit.cz/laskakit-esp-vindriktning-esp-32-i2c/)
   * [LASKAKIT ESP-VINDRIKTNING - GitHub](https://github.com/LaskaKit/ESP-Vindriktning)
 * [PM1006K datasheet](https://en.gassensor.com.cn/Product_files/Specifications/LED%20Particle%20Sensor%20PM1006K%20Specification.pdf)
 
 Other Air Quality sensors/projects
 * [Module GY-MCU681](GY-MCU681)
-* ~[Open Airgradient Kits](https://www.airgradient.com/open-airgradient/kits/)~ O2 sensor died after about 3 weeks :frowning_face: 
+* ~[Open Airgradient Kits](https://www.airgradient.com/open-airgradient/kits/)~ 
+   * Bad choice - my O<sub>2</sub> sensor died after about 3 weeks :frowning_face: 
+   * No warranty on parts when purchasing kit
