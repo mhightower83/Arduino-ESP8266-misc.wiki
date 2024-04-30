@@ -13,7 +13,7 @@ Initial search results for IKEA Air Quality Sensor
 Other Air Quality sensors/projects
 * [Module GY-MCU681](GY-MCU681)
 * ~[Open Airgradient Kits](https://www.airgradient.com/open-airgradient/kits/)~ 
-   * Bad choice - my O<sub>2</sub> sensor died after about 3 weeks :frowning_face: 
+   * Bad choice - my O<sub>2</sub> sensor and particle sensor died after about 3 weeks :frowning_face: 
    * No warranty on parts when purchasing kit
    * [PMS5003 Datasheet](https://www.digikey.jp/htmldatasheets/production/2903006/0/0/1/pms5003-series-manual.html)
-   * Senseair S8 - [rough serial protocol example using RPI and java](https://joshefin.xyz/measure-co2-with-senseair-s8-raspberry-pi-java/)
+   * [Senseair S8](https://rmtplusstoragesenseair.blob.core.windows.net/docs/publicerat/PSP126.pdf) uses a [Modbus protocol](https://rmtplusstoragesenseair.blob.core.windows.net/docs/Dev/publicerat/TDE2067.pdf) - [rough serial protocol example using RPI and java](https://joshefin.xyz/measure-co2-with-senseair-s8-raspberry-pi-java/)
