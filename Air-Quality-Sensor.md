@@ -14,7 +14,7 @@ Other Air Quality sensors/projects
 * [Module GY-MCU681](GY-MCU681)
 * [Open Airgradient Kits](https://www.airgradient.com/open-airgradient/kits/)
    * No warranty on parts when purchasing kit
-   * LED Board uses 11 WS2812B-5050 LEDs black trim
+   * LED Bar uses 11, WS2812B-5050 LEDs, black trim
    * [PMS5003 Datasheet](https://www.digikey.jp/htmldatasheets/production/2903006/0/0/1/pms5003-series-manual.html)
    * [Senseair S8](https://rmtplusstoragesenseair.blob.core.windows.net/docs/publicerat/PSP126.pdf) uses a [Modbus protocol]
 (https://rmtplusstoragesenseair.blob.core.windows.net/docs/Dev/publicerat/TDE2067.pdf) - [rough serial protocol example using RPI and java](https://joshefin.xyz/measure-co2-with-senseair-s8-raspberry-pi-java/)
