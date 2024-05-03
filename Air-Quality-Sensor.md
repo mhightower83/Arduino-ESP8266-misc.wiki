@@ -16,7 +16,8 @@ Other Air Quality sensors/projects
    * No warranty on parts when purchasing kit
    * LED Bar uses 11, WS2812B-5050 LEDs, black trim
    * [PMS5003 Datasheet](https://www.digikey.jp/htmldatasheets/production/2903006/0/0/1/pms5003-series-manual.html)
-   * [Senseair S8](https://rmtplusstoragesenseair.blob.core.windows.net/docs/publicerat/PSP126.pdf) uses a [Modbus protocol]
-(https://rmtplusstoragesenseair.blob.core.windows.net/docs/Dev/publicerat/TDE2067.pdf) - [rough serial protocol example using RPI and java](https://joshefin.xyz/measure-co2-with-senseair-s8-raspberry-pi-java/)
-   * [How does an NDIR CO<sub>2</sub> Sensor Work?](https://www.co2meter.com/blogs/news/how-does-an-ndir-co2-sensor-work)
+   * [Senseair S8](https://rmtplusstoragesenseair.blob.core.windows.net/docs/publicerat/PSP126.pdf), NDIR CO<sub>2</sub> Sensor
+     * Uses an Async Serial protocol, [Modbus protocol](https://rmtplusstoragesenseair.blob.core.windows.net/docs/Dev/publicerat/TDE2067.pdf)
+     * [A rough serial protocol example using RPI and java](https://joshefin.xyz/measure-co2-with-senseair-s8-raspberry-pi-java/)
+     * [How does an NDIR CO<sub>2</sub> Sensor Work?](https://www.co2meter.com/blogs/news/how-does-an-ndir-co2-sensor-work)
    * The CO<sub>2</sub> sensor and particle sensor died after about 3 weeks :frowning_face: The LDO regulator was charred on the CO<sub>2</sub> sensor. My only thought is the QC 3.0 USB Charger, responding to wiggling USB Data lines from debug prints. Or it is defective. Is it safe to use these chargers with ESP32 DEV boards?
