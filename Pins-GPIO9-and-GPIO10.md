@@ -40,7 +40,7 @@ Code snippet:
   ETS_PRINTF("  Passed\n");
 ```
 ## Conclusion: With proper initialization, GPIO pins 9 and 10 are usable without crashing. 
-* When in default pinMode SPECIAL (BootROM and NONOS SDK default), these pins are actively driven. 
+* With the BootROM and NONOS SDK, the default pinMode is SPECIAL. These pins are actively driven. 
 * When used as an input, use a series resistor (maybe 1K) to limit virtual short circuit current at boot time. When booting, the ESP8266 must be allowed to win this conflict or the system will not boot.
 * When used as an output, take into consideration that the output will be driven high at boot time until pinMode is called. This could pose an application issue. GPIO15 has to be low for the system to boot. After boot, it can go high. This makes an ideal pin to control a master enable/disable signal for added logic to gate GPIO pins that (must) wiggle at boot time, like GPIOs 0, 1, 2, 3, 16, 9, and 10.
 
