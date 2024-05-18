@@ -1,0 +1,21 @@
+# Research Notes for NodeMCU 1.0
+
+Attempt to reclaim the use of GPIO pins 9 and 10.
+
+References:
+[Another ESP8266 NodeMCU Development Board](https://www.sigmdel.ca/michel/ha/esp8266/doit_nodemcu_v3_en.html)
+* "However, simple experiments using an LED and a tactile switch showed that SD2 cannot be used as a input or output pin. Attempts to use SD2 would freeze the device. Indeed the schematic in the DOIT [ESP-12F manual](https://github.com/SmartArduino/ESP/blob/master/UserManualForESP-F_doitV1.pdf) (page 8) shows SD2 and SD3 connected to the /HOLD and /WP pins of the flash memory chip." 
+
+This makes sense. When the Flash has QE=0 and the Flash pin /HOLD is held low, the Flash chip's SPI bus operation is put on hold (stopped) while some other activity is allowed. To reclaim GPIO9 we need the Flash chip to ignore /HOLD and /WP. From the datasheets I have read when QE=1, pins /HOLD and /WP are ignored. For QUAD operations, these pins are repurposed for data bits IO2 and IO3. Otherwise, they are ignored.
+  * To be tested. 
+    1. Build an Arduino project with Flash DIO. 2.
+    2. From `preinit()`, set the volatile copy of the QE bit to 1.
+    3. Try and use GPIO9 and GPIO10 for output
+    4. Using these pins for input or pulling the pins low - may create problems at boot.
+
+Setting the non-volatile copy of QE=1 may not always work for every flash device. The ESP8266 BootROM reads the Flash Mode from the boot image and tries to reprogram the non-volatile QE bit. With a Flash Mode of DIO, the BootROM will try and set QE=0. 
+* The BootROM expects a flash chip that supports 16-bit status register writes. 
+* Not all Flash chips support a 2nd status register. eg. EN25Q32C
+* Not all Flash chips support 16-bit status register writes. eg. QD25Q32E
+* Not all devices that support 16-bit register writes support 8-bit status register writes to status register-2. eg. ??
+* Each Flash Chip vendor of concern may need to be separately addressed.
