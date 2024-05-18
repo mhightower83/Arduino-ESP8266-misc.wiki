@@ -50,4 +50,4 @@ Setting the non-volatile copy of QE=1 may not always work for every flash device
 * Not all Flash chips support a 2nd status register. eg. EN25Q32C
 * Not all Flash chips support 16-bit status register writes. eg. QD25Q32E
 * Not all devices that support 16-bit register writes support 8-bit status register writes to status register-2. eg. ??
-* Each Flash Chip vendor of concern may need to be separately addressed.
+* Each Flash Chip vendor of interest, may need individual initialization code.
