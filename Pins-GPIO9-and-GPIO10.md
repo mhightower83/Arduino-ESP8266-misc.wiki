@@ -39,7 +39,7 @@ Code snippet:
   delay(100);
   ETS_PRINTF("  Passed\n");
 ```
-Conclusion: With proper initialization, GPIO pins 9 and 10 are usable without crashing. 
+## Conclusion: With proper initialization, GPIO pins 9 and 10 are usable without crashing. 
 * When in default pinMode SPECIAL, these pins are actively driven. 
 * When used as an input, use a series resistor (maybe 1K) to limit virtual short circuit current at boot time. When booting, the ESP8266 must be allowed to win this conflict or the system will not boot.
 * When used as an output, take into consideration that the output will be driven high at boot time until pinMode is called. This could pose an application issue. GPIO15 has to be low for the system to boot. After boot, it can go high. This makes an ideal pin to control a master enable/disable signal for added logic to gate GPIO pins that (must) wiggle at boot time, like GPIOs 0, 1, 2, 3, 16, 9, and 10.
@@ -47,7 +47,7 @@ Conclusion: With proper initialization, GPIO pins 9 and 10 are usable without cr
 ## Possible complications
 Setting the non-volatile copy of QE=1 may not always work for every flash device. The ESP8266 BootROM reads the Flash Mode from the boot image and tries to reprogram the non-volatile QE bit. With a Flash Mode of DIO, the BootROM will try and set QE=0. 
 * The BootROM expects a flash chip that supports 16-bit status register writes. 
-* Not all Flash chips support a 2nd status register. eg. EN25Q32C
+* Not all Flash chips support a 2nd status register. For example, the EN25Q32C does not have the QE bit as defined by other vendors. It does not have the /HOLD signal. And /WP is disabled by status register-1 BIT6.
 * Not all Flash chips support 16-bit status register writes. eg. QD25Q32E
 * Not all devices that support 16-bit register writes support 8-bit status register writes to status register-2. eg. ??
 * Each Flash Chip vendor of interest, may need individual initialization code.
