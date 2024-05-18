@@ -39,10 +39,10 @@ Code snippet:
   delay(100);
   ETS_PRINTF("  Passed\n");
 ```
-Conclusion: GPIO pins 9 and 10 are usable without crashing. 
+Conclusion: With proper initialization, GPIO pins 9 and 10 are usable without crashing. 
 * When in default pinMode SPECIAL, these pins are actively driven. 
-* When used as an input, consider using a series resistor to limit virtual short circuit current at boot time.
-* When used as an output, take into consideration that the output will be driven high at boot time until pinMode is called. This could pose an application issue. GPIO15 has to be low for the system to boot. After boot, it can go high. This makes an ideal pin to control a master enable/disable signal for added logic to gate GPIO pins that wiggle at boot time, like GPIOs 0, 1, 2, 3, 16, 9, and 10.
+* When used as an input, use a series resistor (maybe 1K) to limit virtual short circuit current at boot time. When booting, the ESP8266 must be allowed to win this conflict or the system will not boot.
+* When used as an output, take into consideration that the output will be driven high at boot time until pinMode is called. This could pose an application issue. GPIO15 has to be low for the system to boot. After boot, it can go high. This makes an ideal pin to control a master enable/disable signal for added logic to gate GPIO pins that (must) wiggle at boot time, like GPIOs 0, 1, 2, 3, 16, 9, and 10.
 
 ## Possible complications
 Setting the non-volatile copy of QE=1 may not always work for every flash device. The ESP8266 BootROM reads the Flash Mode from the boot image and tries to reprogram the non-volatile QE bit. With a Flash Mode of DIO, the BootROM will try and set QE=0. 
