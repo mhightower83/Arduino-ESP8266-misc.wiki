@@ -10,9 +10,41 @@ This makes sense. When the Flash has QE=0 and the Flash pin /HOLD is held low, t
   * To be tested. 
     1. Build an Arduino project with Flash DIO.
     2. From `preinit()`, set the volatile copy of the QE bit to 1.
-    3. Try and use GPIO9 and GPIO10 for output
+       * If the bit is not volatile, then set the non-volatile version.
+    3. Try and use GPIO9 and GPIO10 for output.
     4. Using these pins for input or pulling the pins low - may create problems at boot.
 
+Simple Test with Flash Mode DIO:
+  1. Place 10K pull-down resistors on GPIO9 and GPIO10. Set QE=0. And set GPIO pins 9 and 10 as inputs.
+     * as expected: `ets Jan  8 2013,rst cause:4, boot mode:(3,0)`
+  1. Place 10K pull-down resistors on GPIO9 and GPIO10. Set QE=0. And use GPIO pins 9 and 10 as outputs set LOW.
+     * as expected: `ets Jan  8 2013,rst cause:4, boot mode:(3,0)`
+  2. Place 10K pull-down resistors on GPIO9 and GPIO10. Set QE=1. And use GPIO pins 9 and 10 as inputs.
+     * worked. `Result: GPIO_9(0) GPIO_10(0)`
+  2. Place 10K pull-down resistors on GPIO9 and GPIO10. Set QE=1. And use GPIO pins 9 and 10 as outputs set LOW.
+     * worked. `Passed`
+
+Code snippet:
+```cpp
+  ETS_PRINTF("  Test: QE=%c, GPIO pins 9 and 10 as INPUT\n", is_QE() ? '1' : '0');
+  pinMode(9, INPUT);
+  pinMode(10, INPUT);
+  ETS_PRINTF("  Result: GPIO_9(%u) GPIO_10(%u)\n", digitalRead(9), digitalRead(10));
+  delay(100);
+  ETS_PRINTF("  Test: QE=%c, GPIO pins 9 and 10 as OUTPUT set LOW\n", is_QE() ? '1' : '0');
+  pinMode(9, OUTPUT);
+  pinMode(10, OUTPUT);
+  digitalWrite(9, LOW);
+  digitalWrite(10, LOW);
+  delay(100);
+  ETS_PRINTF("  Passed\n");
+```
+Conclusion: GPIO pins 9 and 10 are usable without crashing. 
+* When in default pinMode SPECIAL, these pins are actively driven. 
+* When used as an input, consider using a series resistor to limit virtual short circuit current at boot time.
+* When used as an output, take into consideration that the output will be driven high at boot time until pinMode is called. This could pose an application issue. GPIO15 has to be low for the system to boot. After boot, it can go high. This makes an ideal pin to control a master enable/disable signal for added logic to gate GPIO pins that wiggle at boot time, like GPIOs 0, 1, 2, 3, 16, 9, and 10.
+
+## Possible complications
 Setting the non-volatile copy of QE=1 may not always work for every flash device. The ESP8266 BootROM reads the Flash Mode from the boot image and tries to reprogram the non-volatile QE bit. With a Flash Mode of DIO, the BootROM will try and set QE=0. 
 * The BootROM expects a flash chip that supports 16-bit status register writes. 
 * Not all Flash chips support a 2nd status register. eg. EN25Q32C
