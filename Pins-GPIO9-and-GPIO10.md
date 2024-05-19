@@ -8,7 +8,7 @@ References:
 
 This makes sense. When the Flash has QE=0 and the Flash pin /HOLD is held low, the Flash chip's SPI bus operation is put on hold (stopped) while some other activity is allowed. To reclaim GPIO pins 9 and 10, we need the Flash chip to ignore /WP and /HOLD. From the datasheets I have read when QE=1, pins /WP and /HOLD are ignored for Modes DOUT and DIO. For Quad operations, these pins are repurposed for data bits IO<sub>2</sub>(/WP) and IO<sub>3</sub>(/HOLD). Otherwise, they are ignored. If we promise not to use Quad SPI commands, we should be able to use GPIO9 and GPIO10 for our needs.
 
-To complicate things, the BootROM will turn off the QE bit when Flash Mode is DIO in the `.bin` header. We can turn it back on; however, it will be turned off at each boot. (Assumptions made, see [Possible complications](Pins-GPIO9-and-GPIO10/#possible-complications).) Ideally, we should be able to set the volatile copy of the QE bit from `preinit()` at each boot before using `pinMode()` to configure GPIO9 and GPIO10.
+To complicate things, the BootROM will turn off the QE bit when Flash Mode is DIO in the `.bin` header. We can turn it back on; however, it will be turned off at each boot. (Assumptions made, see [Possible complications](Pins-GPIO9-and-GPIO10/#possible-complications).) Ideally, we should be able to set the volatile copy of the QE bit from `preinit()` (At `setup()` should also work) at each boot before using `pinMode()` to configure GPIO9 and GPIO10.
 
   * To be tested. 
     1. Build an Arduino project with Flash DIO.
@@ -16,6 +16,7 @@ To complicate things, the BootROM will turn off the QE bit when Flash Mode is DI
        * If the bit is not volatile, then set the non-volatile version.
     3. Try and use GPIO9 and GPIO10 for output.
     4. Using these pins for input or pulling the pins low - may create problems at boot.
+  * Done, tested, and works.
 
 Simple Test with Flash Mode DIO:
   1. Place 10K pull-down resistors on GPIO9 and GPIO10. Set QE=0. And set GPIO pins 9 and 10 as inputs.
