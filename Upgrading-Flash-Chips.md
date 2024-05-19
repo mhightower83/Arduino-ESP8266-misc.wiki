@@ -11,6 +11,8 @@ Clippings from Gitter:
 > On the esp12 gpio 9 and 10 are hard-wired to the flash. Whether they are usable or not depends on several things, including the flash brand. Attempting to use them blindly can crash the esp, damage the esp, damage the flash, all of the previous, or none of the previous. There is no guide that provides specifics. If using them is a necessity, there is only one safe solution: you need to open the shield and cut the two PCB tracks that lead to the flash, leaving the esp tracks connected, then change to DIO mode. QIO is then obviously no longer viable. That assumes that your flash supports DIO.
 The other pins on that edge are not usable for gpio afaik.
 
+**New, additional details for using [Pins-GPIO9-and-GPIO10](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10#research-notes-for-nodemcu-10)**
+
 These comments leave me wondering about some of the ESP8266 Modules I have seen, with silkscreen marks DIO or QIO on the back of the antenna area. The ones marked with DIO had flash chips that appeared to support QIO based on the claims in the datasheets; however, they only worked when using DIO.
 
 ## Flash Memory for ESP8266
