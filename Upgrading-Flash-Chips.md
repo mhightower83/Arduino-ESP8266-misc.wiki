@@ -8,12 +8,12 @@ The Winbond W25Q128JVSIQ and others support both 8-bit and legacy 16-bit writes 
 I think this may explains why some ESP8266 Modules have silkscreen marks of DIO or QIO on the back of the antenna area. The ones marked with DIO had flash chips that appeared to support QIO. At least, according to the datasheets. However, they only worked when using DIO.
 
 ## Flash Memory for ESP8266
-For Winbond there is no concerned for ordering parts with QE preset. The BootROM can succesfully update the QE bit as specified by the `SPI Flash Mode` setting.
+For Winbond, there is no concern for ordering parts with QE preset. The BootROM can successfully update the QE bit as specified by the `SPI Flash Mode` setting.
 * W25Q128JVSIQ - This has the status flag QE preset.
 * W25Q128FVSG - This does not have QE set
 
 ## Use GPIO9-and-GPIO10
-See [Pins-GPIO9-and-GPIO10](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10#research-notes-for-nodemcu-10) for how to safely use GPIO9 and GPIO10.
+See [Pins-GPIO9-and-GPIO10](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10#research-notes-for-nodemcu-10) for how to safely use GPIO9 and GPIO10. Note, that this will be Flash Chip vendor-specific.
 
 # Below here needs updating
 
