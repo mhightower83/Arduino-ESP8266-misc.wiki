@@ -12,8 +12,8 @@ For Winbond, there is no concern for ordering parts with QE preset. The BootROM 
 * W25Q128JVSIQ - This has the status flag QE preset.
 * W25Q128FVSG - This does not have QE set
 
-## Use GPIO9-and-GPIO10
-See [Pins-GPIO9-and-GPIO10](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10#research-notes-for-nodemcu-10) for how to safely use GPIO9 and GPIO10. Note, that this will be Flash Chip vendor-specific.
+## Use GPIO9 and GPIO10
+See [Pins GPIO9 and GPIO10](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10#research-notes-for-nodemcu-10) for how to safely use GPIO9 and GPIO10. Note, that this will be Flash Chip vendor-specific.
 
 # Below here needs updating
 
