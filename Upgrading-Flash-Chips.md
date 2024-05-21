@@ -5,7 +5,7 @@ Based on the `SPI Flash Mode` found in the [Firmware Image Header](https://docs.
 
 This may explain why some ESP8266 Modules have silkscreen marks of DIO or QIO on the back of the antenna area. The ones marked with DIO had flash chips that appeared to support QIO. At least, according to the datasheets. However, they only worked when using DIO.
 
-The Winbond W25Q128JVSIQ and others support both 8-bit and legacy 16-bit writes to Status Register-1. Other vendors like GigaDevice GD25Q32E only support the 8-bit Write Status Register-1 option and will fail BootROM initialization; however, the `esptool.py` helps when programming the module by turning on the non-volatile QE bit as part of the flashing process. For the GD25Q32E, once the QE bit is set it stays set. The BootROM is unable to change it. Each Flash Chip vendor seems to have its own set of nuances.
+The Winbond W25Q128JVSIQ and others support both 8-bit and legacy 16-bit writes to Status Register-1. Other vendors like GigaDevice GD25Q32E only support the 8-bit Write Status Register-1 option and will fail BootROM initialization. ~However, as a command line option the `esptool.py` can turn on the non-volatile QE bit.[need example line and confirmation]~ For the GD25Q32E, once the QE bit is set it stays set. The BootROM is unable to change it. Each Flash Chip vendor appears to have its own set of nuances.
 
 ## Flash Memory for ESP8266
 For Winbond, there is no concern for ordering parts with QE preset. The BootROM can successfully update the QE bit as specified by the `SPI Flash Mode` setting.
