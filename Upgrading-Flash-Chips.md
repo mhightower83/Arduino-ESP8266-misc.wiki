@@ -1,5 +1,23 @@
 # Upgrading Flash Chips
 
+## ESP8266EX BootROM Expectations
+Based on the `SPI Flash Mode` found in the [Firmware Image Header](https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/firmware-image-format.html#file-header), the BootROM tries to set or clear the non-volatile QE bit in the SPI Flash Status Register-2. Some ESP8266 module providers do not pair the ESP8266EX with a compatible SPI Flash Chip. And, the BootROM's attempt to update the QE bit fails. While some Flash Chips are QIO capable, they are not compatible because they do not support 16-bit status register-1 writes or other differences. If the Status Register `WEL` bit is still set after a Write Status Register, this is a good indicator that the 16-bit write operation failed.
+
+The Winbond W25Q128JVSIQ and others support both 8-bit and legacy 16-bit writes to Status Register-1. Other vendors like GigaDevice GD25Q32E only support the 8-bit Write Status Register-1 option and will fail BootROM initialization; however, the `esptool.py` helps when programming the module by turning on the non-volatile QE bit as part of the flashing process. For the GD25Q32E, once the QE bit is set it stays set. The BootROM is unable to change it. Each Flash Chip vendor seems to have its own set of nuonces.
+
+I think this may explains why some ESP8266 Modules have silkscreen marks of DIO or QIO on the back of the antenna area. The ones marked with DIO had flash chips that appeared to support QIO. At least, according to the datasheets. However, they only worked when using DIO.
+
+## Flash Memory for ESP8266
+For Winbond there is no concerned for ordering parts with QE preset. The BootROM can succesfully update the QE bit as specified by the `SPI Flash Mode` setting.
+* W25Q128JVSIQ - This has the status flag QE preset.
+* W25Q128FVSG - This does not have QE set
+
+## Use GPIO9-and-GPIO10
+See [Pins-GPIO9-and-GPIO10](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10#research-notes-for-nodemcu-10) for how to safely use GPIO9 and GPIO10.
+
+# Below here needs updating
+
+
 ## DIO vs QIO Concerns
 Clippings from Gitter:
 > StanJ @Tech-TX Feb 24 16:02, February 22, 2021 2:51 AM
@@ -15,12 +33,6 @@ The other pins on that edge are not usable for gpio afaik.
 
 These comments leave me wondering about some of the ESP8266 Modules I have seen, with silkscreen marks DIO or QIO on the back of the antenna area. The ones marked with DIO had flash chips that appeared to support QIO based on the claims in the datasheets; however, they only worked when using DIO.
 
-## Flash Memory for ESP8266
-Make sure _QIO_ is enabled before buying
-* Winbond W25Q128JVSIQ - This has the status flag QE preset. This is the one to get.
-* Winbond W25Q128FVSG - This does not have QE set
-
-From my reading of the datasheets, you should be able to modify the non-volatile flash QE status bit for the W25Q128FVSG. I would expect the `esptool.py` to able to set _non-volatile_ status register bits; however, for the QE bit, it does not appear to survive past a reset or power cycle. 
 
 ## [Resolved see Update - 04/10/24](#update---041024)
 
@@ -52,14 +64,14 @@ esptool.py --chip esp8266 write_flash_status  0x600200 --bytes 3 --non-volatile
 ```
 And persist after a power cycle as you would expect.
 
-# Update - 04/10/24
+## Update - 04/10/24
 The "Boot ROM" knows how to change the QE bit on the Flash chip. Functions `Enable_QMode()` and `Disable_QMode()` handle the instruction for changing it. It is very likely the Boot ROM rewrites the non-volatile status register bit QE based on the bits in the bin header for flash mode DIO vs QIO. 
 
 Rely on Arduino ESP8266 `Tools->Flash Mode` for selecting DIO, QIO, etc. 
 
 A side topic for later. While using Flash Mode DIO, GPIO9 and GPIO10 may work as output pins if you turn on the QE bit. With the QE bit set, it disables the "/WP" and "/HOLD" functions of those pins. This method may be different for each manufacturer - use with caution.
 
-# Tangent 
+## Tangent 
 https://github.com/espressif/ESP8266_NONOS_SDK/issues/8#issuecomment-302009367
 
 5. Reduce iRAM usage by transferring some functions to flash；
@@ -93,7 +105,7 @@ Booting from blank flash
 
 ets_main.c 
 ```
-# Backup flash notes
+## Backup flash notes
 Example get Flash Chip info
 ```
 ./esptool.py --port /dev/ttyUSB0 flash_id
@@ -103,3 +115,10 @@ Example of backing up 4MB External Flash
 cd tools/esptool/
 ./esptool.py --port /dev/ttyUSB0 read_flash 0x00000 0x400000 image.bin
 ```
+
+## Other Notes
+The BootROM has two functions to manage the SPI Flash Chip setup
+> ```cpp 
+> err_t Enable_QMode(uint8_t FlashMode);  // sub_44c0, 0x400044c0
+> err_t Disable_QMode();                  // sub_4508, 0x40004508
+> ```
