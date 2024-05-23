@@ -64,15 +64,21 @@ Setting the non-volatile copy of QE=1 may not always work for every flash device
 # WIP - Reorganizing Thoughts
 
 ## 
+# To Safely Use GPIO Pins 9 and 10
+Overview:
+1. The ESP8266's SPI0 controller must be configured for DIO or DOUT.
+2. The SPI Flash memory will need a setting that turns off the /WP and /HOLD pin functions. 
+This feature is often found when SPI Flash supports QIO. We are not going to use QIO transfers. We need the side effect of QE=1 turning off the /WP and /HOLD pin functions. The SPI Flash will only do a QUAD transfer if it receives a QUAD command.
+
 QE stands for Quad Enable, which refers to a bit often found in SPI Flash
 Status Register-2 bit S9. When enabled, the SPI Flash no longer uses the /WP and
 /HOLD signal pins. When a QUAD command is received, those pins become data pins SD2 and SD3.
 While processing non-QUAD commands those pins are ignored.
 If we enable QE and keep the system SPI0 controller in DIO mode, then any activity
 on the GPIO pins will be ignored by the SPI Flash. In this state, the SPI0 controller
-should never send QUAD commands to the SPI Flash. Now we use pinMode() to
-change the GPIO pin to INPUT or OUTPUT. Thus, we have logically isolated 
+should never send QUAD commands to the SPI Flash. Thus, we have logically isolated 
 SPI Flash pins /WP and /HOLD from the GPIO INPUT/OUTPUT operations. 
+Now we can use `pinMode()` to change the GPIO pin to INPUT or OUTPUT.
 
 With the QE=1 bit set, this disables the use of /HOLD and /WP signaling on
 their respective pin. The ESP8266 BootROM expects the Flash Chip to support
@@ -80,7 +86,7 @@ their respective pin. The ESP8266 BootROM expects the Flash Chip to support
 expects a QE bit in status register-2 at `BIT1` (or S9 from a 16-bit
 perspective). When the Flash Chip does not support 16-bit writes, the write
 operation does not occur and the WEL bit (Write-Enable-Latch) is left set.
-The lack of 16-bit write status register-1 support may explain why some modules with quad supporting
+The lack of 16-bit write status register-1 support may explain why some ESP-12 modules with QUAD supporting
 Flash Chips do not work with SPI Flash Mode QIO.
 
 There are some Flash Chips that do not conform to this behavior.
@@ -90,3 +96,5 @@ Examples:
 BIT6 in status register-1 disables the /WP signal.
 * GigaDevice's GD25Q32ET, does not support 16-bit writes to status register-1.
 The QE bit (BIT1) must be set via an 8-bit write to status register-2.
+
+While EN25Q32C and GD25Q32ET may not work with SPI Flash Mode: "QIO", we can use them in DIO mode and free up the use of GPIO9 and GPIO10.
