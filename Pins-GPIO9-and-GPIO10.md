@@ -97,4 +97,4 @@ BIT6 in status register-1 disables the /WP signal.
 * GigaDevice's GD25Q32ET, does not support 16-bit writes to status register-1.
 The QE bit (BIT1) must be set via an 8-bit write to status register-2.
 
-While EN25Q32C and GD25Q32ET may not work with SPI Flash Mode: "QIO", we can use them in DIO mode and free up the use of GPIO9 and GPIO10.
+While EN25Q32C and GD25Q32ET may not work with SPI Flash Mode: "QIO", we can use them in DIO mode and access GPIO9 and GPIO10 within our Sketch.
