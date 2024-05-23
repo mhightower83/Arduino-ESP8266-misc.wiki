@@ -47,6 +47,7 @@ Code snippet:
 * Select a non-quad SPI Flash Mode: DIO or DOUT. For the Arduino IDE selection `Tools->Board: "NodeMCU v1.0"`, DIO is internally selected.
 * After BootROM and NONOS SDK init, the state of the GPIO pins 9 and 10 is equivalent to `pinMode( , SPECIAL)`. These pins are actively driven. 
 * Before taking control of these pins with `pinMode()`, the SPI Flash Chip _must_ be configured to ignore the /WP and /HOLD signal lines.
+  * This is the hard part. Most SPI Flash Chips I have seen, differ in how you set them up to ignore the /WP and /HOLD pins.
 * After reset the /WP and /HOLD signals are actively driven. When used as an input, use a series resistor (maybe 1K) to limit the virtual short circuit current that occurs. When booting, the ESP8266 must be allowed to win this conflict or the system will not run.
 * When used as an output, take into consideration that the output will be driven high at boot time until pinMode is called. 
 If this poses a problem, additional logic may be needed to gate these GPIO pins. (A similar issue exists with other GPIOs 0, 1, 2, 16). Since GPIO15 must be low for the system to boot, this could be leveraged to create a master enable/disable gate signal. 
@@ -57,5 +58,5 @@ Setting the non-volatile copy of QE=1 may not always work for every flash device
 * The BootROM expects a flash chip that supports 16-bit status register writes. 
 * Not all Flash chips support a 2nd status register. For example, the EN25Q32C does not have the QE bit as defined by other vendors. It does not have the /HOLD signal. And /WP is disabled by status register-1 BIT6.
 * Not all Flash chips support 16-bit status register writes. eg. QD25Q32E
-* Not all devices that support 16-bit register writes support 8-bit status register writes to status register-2. eg. ??
+* Not all devices that support 16-bit register writes support 8-bit status register writes to status register-2. eg. BG25Q32A
 * Each Flash Chip vendor of interest, may need individual initialization code.
