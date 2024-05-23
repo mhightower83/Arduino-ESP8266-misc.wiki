@@ -46,10 +46,10 @@ Code snippet:
 ## Conclusion: With proper initialization, GPIO pins 9 and 10 are usable without crashing. 
 * Select a non-quad SPI Flash Mode: DIO or DOUT. For the Arduino IDE selection `Tools->Board: "NodeMCU v1.0"`, DIO is internally selected.
 * After BootROM and NONOS SDK init, the state of the GPIO pins 9 and 10 is equivalent to `pinMode( , SPECIAL)`. These pins are actively driven. 
-* Before using pinMode on GPIO pins 9 and 10, the SPI Flash Chip _must_ be configured to ignore the /WP and /HOLD signal lines.
+* Before taking control of these pins with `pinMode()`, the SPI Flash Chip _must_ be configured to ignore the /WP and /HOLD signal lines.
 * After reset the /WP and /HOLD signals are actively driven. When used as an input, use a series resistor (maybe 1K) to limit the virtual short circuit current that occurs. When booting, the ESP8266 must be allowed to win this conflict or the system will not run.
 * When used as an output, take into consideration that the output will be driven high at boot time until pinMode is called. 
-If this poses a problem, additional logic may be needed to gate these GPIO pins. (A similar issue exists with other GPIOs 0, 1, 2, 16). Since GPIO15 has to be low for the system to boot, this could be leveraged to create a master enable/disable gate signal. 
+If this poses a problem, additional logic may be needed to gate these GPIO pins. (A similar issue exists with other GPIOs 0, 1, 2, 16). Since GPIO15 must be low for the system to boot, this could be leveraged to create a master enable/disable gate signal. 
 * Not likely an issue; however, the capacitive load of the Flash Chip's /WP and /HOLD pins may need to be considered on rare occasions.
 
 ## Possible complications
