@@ -65,10 +65,11 @@ Setting the non-volatile copy of QE=1 may not always work for every flash device
 
 ## 
 # To Safely Use GPIO Pins 9 and 10
-Overview:
+### Overview:
 1. The ESP8266's SPI0 controller must be configured for DIO or DOUT.
 2. The SPI Flash memory will need a setting that turns off the /WP and /HOLD pin functions. 
-This feature is often found when SPI Flash supports QIO. We are not going to use QIO transfers. We need the side effect of QE=1 turning off the /WP and /HOLD pin functions. The SPI Flash will only do a QUAD transfer if it receives a QUAD command.
+This feature is often found when SPI Flash supports QIO. We are not going to use QIO transfers. We need the side effect of QE=1 turning off the /WP and /HOLD pin functions. The SPI Flash will only do a QUAD transfer if it receives a QUAD command. Provided that the SPI0 controller stays in DIO mode we should be safe.
+3. Because of the large pool of SPI Flash memory vendors/devices, proper operation should be verified with each new SPI Flash device.
 
 QE stands for Quad Enable, which refers to a bit often found in SPI Flash
 Status Register-2 bit S9. When enabled, the SPI Flash no longer uses the /WP and
