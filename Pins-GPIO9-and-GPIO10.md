@@ -9,7 +9,7 @@ With an unmodified EPS-12E or NodeMCU, some report that GPIO10 worked; however, 
 * [Another ESP8266 NodeMCU Development Board](https://www.sigmdel.ca/michel/ha/esp8266/doit_nodemcu_v3_en.html)
   * "However, simple experiments using an LED and a tactile switch showed that SD2 cannot be used as a input or output pin. Attempts to use SD2 would freeze the device. Indeed the schematic in the DOIT ESP-12F manual (page 8) shows SD2 and SD3 connected to the /HOLD and /WP pins of the flash memory chip." 
 
-We will focus on a software solution to make GPIO9 and GPIO10 accessible. 
+## We will focus on a software solution to make GPIO9 and GPIO10 accessible. 
 
 > Reference clarification:
 > * GPIO9, /HOLD, SD3, and IO<sub>3</sub> all refer to the same connection but from different perspectives.
@@ -42,7 +42,7 @@ In this ideal case, we could set the volatile copy of the QE bit from `preinit()
 Assumptions have been made in reality it gets complicated. See [Possible complications](Pins-GPIO9-and-GPIO10/#possible-complications). 
 -->
 
-Back to the question, why does GPIO10 work and not GPIO9?
+## Back to the question, why does GPIO10 work and not GPIO9?
 
 It is easy to see why GPIO9 does not work. 
 When the Flash has QE=0 and the Flash pin /HOLD is held low, the Flash chip's SPI bus operation is put on hold (stopped) while some other activity is allowed. 
@@ -61,7 +61,7 @@ The BootROM configures the SPI0 controller and the SPI Flash Status Registers to
 Assumptions have been made in reality it gets complicated. See [Possible complications](Pins-GPIO9-and-GPIO10/#possible-complications). 
 -->
 
-### ESP8266EX BootROM Expectations
+## ESP8266EX BootROM Expectations
 Based on the `SPI Flash Mode` found in the [Firmware Image Header](https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/firmware-image-format.html#file-header), the BootROM tries to set or clear the non-volatile QE bit in the SPI Flash Status Register-2. Some ESP8266 module providers do not pair the ESP8266EX with a compatible SPI Flash Chip. And, the BootROM's attempt to update the QE bit fails. While some Flash Chips are QIO capable, they are not compatible because they do not support 16-bit status register-1 writes (or don't have a QE bit at S9). If the Status Register `WEL` bit is still set after a Write Status Register, this is a good indicator that the 16-bit transfer failed.
 
 This may explain why some ESP8266 Modules have silkscreen marks of DIO or QIO on the back of the antenna area. The ones marked with DIO had flash chips that appeared to support QIO. At least, according to the datasheets. However, they only worked when using DIO.
