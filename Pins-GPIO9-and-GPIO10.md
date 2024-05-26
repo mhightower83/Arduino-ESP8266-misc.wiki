@@ -66,7 +66,7 @@ Based on the `SPI Flash Mode` found in the [Firmware Image Header](https://docs.
 
 This may explain why some ESP8266 Modules have silkscreen marks of DIO or QIO on the back of the antenna area. The ones marked with DIO had flash chips that appeared to support QIO. At least, according to the datasheets. However, they only worked when using DIO.
 
-The Winbond W25Q128JVSIQ and others support both 8-bit and legacy 16-bit writes to Status Register-1. Other vendors like GigaDevice GD25Q32E only support the 8-bit Write Status Register-1 option and the BootROM initialization will fail to change it. 
+The Winbond W25Q128JVSIQ and others support both 8-bit and legacy 16-bit writes to Status Register-1. However, older parts with legacy 16-bit Write Status Register-1 only are in circulation and shipping. Other vendors like GigaDevice GD25Q32E only support the 8-bit Write Status Register-1 option and the BootROM initialization will fail to change it. 
 
 
 ## Attempt to reclaim the use of GPIO pins 9 and 10.
