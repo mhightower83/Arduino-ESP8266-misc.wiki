@@ -63,7 +63,7 @@
    * [Motion Detection](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Motion-Detection)
    * [Air Quality Sensors](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Air-Quality-Sensor)
    * [Gas Sensors](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Natural-Gas,-NG-Sensor)
-   * [Using GPIO Pins 9 and 10 on nodeMCU](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10#research-notes-for-nodemcu-10)
+   * [Using GPIO Pins 9 & 10 on ESP-12F or NodeMCU](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10#research-notes-for-nodemcu-10)
 </details>
 <details>
   <summary>ESP8266 Libraries</summary>
