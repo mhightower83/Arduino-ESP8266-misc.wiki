@@ -1,9 +1,9 @@
-# Research Notes for NodeMCU 1.0
+# Research Notes for ESP-12F Module or NodeMCU 1.0
 # WIP
 ## Past Attempts
-Over the years, attempts to reclaim GPIO9 and GPIO10 have centered around hardware modifications: cutting traces, lifting pads, strapping /WP, and /HOLD Flash pins to +V.
+Over the years, attempts to reclaim GPIO9 and GPIO10 have centered around hardware modifications: cutting traces, lifting pads, strapping /WP, and /HOLD Flash pins to +V directly or through a pullup resistors. If you do this, always use a pullup resistor.
 * [ESP8266 ESP-201 module - freeing up GPIO9 and GPIO10](https://smarpl.com/content/esp8266-esp-201-module-freeing-gpio9-and-gpio10) 
-* [GPIO9 and GPIO10 cause wdt reset](https://bbs.espressif.com/viewtopic.php?f=7&t=654&sid=c745ec068658b957a96ba4366ee514c6)](https://bbs.espressif.com/viewtopic.php?t=654)
+* [GPIO9 and GPIO10 cause wdt reset](https://bbs.espressif.com/viewtopic.php?t=654)
 
 With an unmodified EPS-12E or NodeMCU, some report that GPIO10 works; however, GPIO9 caused WDT Resets.
 * [Another ESP8266 NodeMCU Development Board](https://www.sigmdel.ca/michel/ha/esp8266/doit_nodemcu_v3_en.html)
@@ -33,6 +33,9 @@ It is easy to see why GPIO9 does not work.
 For the case SPI Flash Mode: "DIO", when the Flash pin /HOLD is active, the Flash chip's SPI bus operation is put on hold (stopped) allowing for a higher priority bus activity. 
 When held on hold too long, as in the case of the GPIO9 set LOW, a WDT Reset occurs.
 
+However, if your module has an EON EN25Q32C the GPIO9 pin will work. That Flash memory does not have a /HOLD function. The status register bits are quite different, I do not know if GPIO10 works.
+
+Your success with this will vary with the SPI Flash memory used on your ESP module. There are a lot of differences between vendors.
 
 ## A software solution to make GPIO9 and GPIO10 accessible. 
 
@@ -85,7 +88,7 @@ Based on the `SPI Flash Mode` found in the [Firmware Image Header](https://docs.
 
 This may explain why some ESP8266 Modules have silkscreen marks of DIO or QIO on the back of the antenna area. The ones marked with DIO had flash chips that appeared to support QIO. At least, according to the datasheets. However, they only worked when using DIO.
 
-The Winbond W25Q128JVSIQ and others support both 8-bit and legacy 16-bit writes to Status Register-1. However, older parts with legacy 16-bit Write Status Register-1 only are in circulation and shipping. Other vendors like GigaDevice GD25Q32E only support the 8-bit Write Status Register-1 option and the BootROM initialization will fail to change it. 
+The Winbond W25Q128JVSIQ and others support both 8-bit and legacy 16-bit writes to Status Register-1. However, older parts with only legacy 16-bit Write Status Register-1 are still in the supply chain and shipping. Other vendors like GigaDevice GD25Q32E only support the 8-bit Write Status Register-1 option and the BootROM initialization will fail to change it. 
 
 
 ## Attempt to reclaim the use of GPIO pins 9 and 10.
