@@ -23,16 +23,18 @@ In the current GIT for Arduino ESP8266, an empty `user_spi_flash_dio_to_qio_pre_
 > In NON-OS SDK version 3.0.5 the bits are reset after the first boot. (?) With v2.2.1, this does not happen. 
 > [Configuring Flash DIO to QIO Mode](https://www.espressif.com/sites/default/files/documentation/2a-esp8266-sdk_getting_started_guide_en.pdf#page=30)
 
+Pseudo code for `user_spi_flash_dio_to_qio_pre_init`
 ```cpp
 extern "C" void user_spi_flash_dio_to_qio_pre_init(void) {
-  uint32_t flash_id = 0xFFFFFFu & spi_flash_get_id();
-  bool to_qio = false;
+  const uint32_t _flash_id = spi_flash_get_id();
+  const uint32_t _id = 0xFFu & _flash_id;
 
-  const uint32_t _id = flash_id & 0xFFu;
+  bool to_qio;
   if (/* ISSI */ 0x9Du == _id || /* Macronix */ 0xC2u == _id) {
     // Enable Flash QIO with QE=1, BIT6 on Status Register-1
     to_qio = spi_flash_issi_enable_QIO_mode();
-  } else if (0x1640c8u == flash_id || 0x1840c8u == flash_id)) { // 4M and 16M GigaDevice
+  } else if (0x1640C8u == _flash_id || 0x1840C8u == _flash_id)) { 
+    // 4M and 16M GigaDevice
     // Enable Flash QIO with QE=1, BIT1 on Status Register-2
     to_qio = flash_gd25q32c_enable_QIO_mode();
   } else {
