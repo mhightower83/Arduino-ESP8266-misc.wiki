@@ -29,7 +29,11 @@ For Winbond, there is no concern for ordering parts with QE preset. The BootROM 
 ## How to Use GPIO9 and GPIO10
 See [Pins GPIO9 and GPIO10](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10#research-notes-for-nodemcu-10) for how to safely use GPIO9 and GPIO10. Note, that this is very SPI Flash Chip vendor-specific.
 
-
+## Flash DIO to QIO
+If reclaiming GPIO9 and GPIO10, this topic is of no use.
+And, if you are not, it is still of no use.
+It is an academic topic that captures my understanding of how user_spi_flash_dio_to_qio_pre_init would have worked. Because I know I will forget the details.
+What is [user_spi_flash_dio_to_qio_pre_init](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Flash-DIO-to-QIO-Mode#configuring-flash-dio-to-qio-mode) about?
 ##
 ##
 ##
@@ -89,20 +93,6 @@ The "Boot ROM" knows how to change the QE bit on the Flash chip. Functions `Enab
 Rely on Arduino ESP8266 `Tools->Flash Mode` for selecting DIO, QIO, etc. 
 
 A side topic for later. While using Flash Mode DIO, GPIO9 and GPIO10 may work as output pins if you turn on the QE bit. With the QE bit set, it disables the "/WP" and "/HOLD" functions of those pins. This method may be different for each manufacturer - use with caution.
-
-## Tangent 
-https://github.com/espressif/ESP8266_NONOS_SDK/issues/8#issuecomment-302009367
-
-5. Reduce iRAM usage by transferring some functions to flash；
-    * add weak function void user_spi_flash_dio_to_qio_pre_init(void). If the DIO to QIO flash mode is not used, users can add an empty user_spi_flash_dio_to_qio_pre_init on the application side to reduce iRAM usage;
-
-In the current GIT for Arduino ESP8266, an empty `user_spi_flash_dio_to_qio_pre_init()` can be found in `core_esp8266_phy.cpp`
-Does this mean QIO is disabled or is this an alternative method to that of setting QIO in the Boot Header? I cannot find a clear discussion on this. The old way to use `user_spi_flash_dio_to_qio_pre_init()` required setting some bits in `blank.bin` when flashing. In NON-OS SDK version 3.0.5 the bits are reset after the first boot. (?) With v2.2.1, this does not happen. 
-
-[Configuring Flash DIO to QIO Mode](https://www.espressif.com/sites/default/files/documentation/2a-esp8266-sdk_getting_started_guide_en.pdf#page=30)
-
-TODO: write low-level code to read the flash register for operating state/mode.
-
 
 ## `flashchip->deviceId` not updated by NONOS SDK
 `flashchip->deviceId` is preset by the Boot ROM and the NONOS SDK does _not_ update to match the actual Flash Chip ID. This failure is not affected by the presence or absence of an empty `user_spi_flash_dio_to_qio_pre_init()`.
