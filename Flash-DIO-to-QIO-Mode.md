@@ -39,7 +39,7 @@ extern "C" void user_spi_flash_dio_to_qio_pre_init(void) {
     to_qio = (0 == spi_flash_enable_qmode());
   }
 
-  if (to_qio == true) {
+  if (to_qio) {
     SPI0C &= ~(SPICQIO | SPICDIO | SPICQOUT | SPICDOUT | SPICFASTRD);
     SPI0C |= (SPICQIO | SPICFASTRD);
   }
