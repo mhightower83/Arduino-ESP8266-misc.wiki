@@ -2,9 +2,9 @@
 
 ## ESP8266EX BootROM Expectations
 Based on the `SPI Flash Mode` found in the [Firmware Image Header](https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/firmware-image-format.html#file-header), the BootROM tries to set or clear the non-volatile QE bit in the SPI Flash Status Register-2. Some ESP8266 module providers do not pair the ESP8266EX with a compatible SPI Flash Chip. And, the BootROM's attempt to update the QE bit fails. While some Flash Chips are QIO capable, they are not compatible because they do not support 16-bit status register-1 writes (or don't have a QE bit at S9). If the Status Register `WEL` bit is still set after a Write Status Register, this is a good indicator that the 16-bit transfer failed.
-> In the NONOS SDK, a bug exists that needlessly turns on the `WEL` bit when the SDK calls `flash_gd25q32c_read_status()`.
 
 This may explain why some ESP8266 Modules have silkscreen marks of DIO or QIO on the back of the antenna area. The ones marked with DIO had flash chips that appeared to support QIO. At least, according to the datasheets. However, they only worked when using DIO.
+> In the NONOS SDK, a bug exists that needlessly turns on the `WEL` bit when the SDK calls `flash_gd25q32c_read_status()`.
 
 The Winbond W25Q128JVSIQ and others support both 8-bit and legacy 16-bit writes to Status Register-1. Other vendors like GigaDevice GD25Q32E only support the 8-bit Write Status Register-1 option and the BootROM initialization will fail to change it. 
 
@@ -27,7 +27,7 @@ For Winbond, there is no concern for ordering parts with QE preset. The BootROM 
 * W25Q128FVSG - This does not have QE set
 
 ## How to Use GPIO9 and GPIO10
-See [Pins GPIO9 and GPIO10](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10#research-notes-for-nodemcu-10) for how to safely use GPIO9 and GPIO10. Note, that this is very SPI Flash Chip vendor-specific.
+See [Pins GPIO9 and GPIO10](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10#research-notes-for-nodemcu-10) for how to safely use GPIO9 and GPIO10. Note, that this is very SPI Flash vendor-specific.
 
 ## Flash DIO to QIO
 If reclaiming GPIO9 and GPIO10, this topic is of no use.
