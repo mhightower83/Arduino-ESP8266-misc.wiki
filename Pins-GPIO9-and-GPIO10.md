@@ -16,6 +16,19 @@ With an unmodified EPS-12E or NodeMCU, some report that GPIO10 works; however, G
 > * The ESP8266 mux decides if the SPI0 controller has the pin connection or if the GPIO has the pin. You alter this assignment when you call `pinMode`. Example `pinMode(9, SPECIAL)` assigns the connection to the SPI0 controller. Where `pinMode(9, OUTPUT)` connects to a GPIO output function.
 
 
+
+And some clippings from Gitter:
+> StanJ @Tech-TX Feb 24 16:02, February 22, 2021 2:51 AM
+>
+> IF and only if the module/flash is wired for it AND you've programmed the flash in DIO mode, you might be able to use GPIO10? for input. It's very rare that anyone gets it to work. There's also the possibility that you can use that Flash SPI port in 'Overlap Mode' with LCDs, but again it's rare that people get it to work.
+>
+> Develo @devyte Feb 24 17:05
+>
+> On the esp12 gpio 9 and 10 are hard-wired to the flash. Whether they are usable or not depends on several things, including the flash brand. Attempting to use them blindly can crash the esp, damage the esp, damage the flash, all of the previous, or none of the previous. There is no guide that provides specifics. If using them is a necessity, there is only one safe solution: you need to open the shield and cut the two PCB tracks that lead to the flash, leaving the esp tracks connected, then change to DIO mode. QIO is then obviously no longer viable. That assumes that your flash supports DIO.
+The other pins on that edge are not usable for gpio afaik.
+
+Develo said, "There is no guide that provides specifics." The goal here is to provide some guidance. What has worked, why, and hopefully, enough details to make it repeatable.
+
 ## Why does GPIO10 work and not GPIO9?
 
 GPIO10 is connected to the /WP pin on the SPI Flash; however, it works.
