@@ -26,47 +26,6 @@ For Winbond, there is no concern for ordering parts with QE preset. The BootROM 
 * W25Q128JVSIQ - This has the status flag QE preset.
 * W25Q128FVSG - This does not have QE set
 
-## How to Use GPIO9 and GPIO10
-See [Pins GPIO9 and GPIO10](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10#research-notes-for-nodemcu-10) for how to safely use GPIO9 and GPIO10. Note, that this is very SPI Flash vendor-specific.
-
-## Flash DIO to QIO
-If reclaiming GPIO9 and GPIO10, this topic is of no use.
-And, if you are not, it is still of no use.
-It is an academic topic that captures my understanding of how user_spi_flash_dio_to_qio_pre_init would have worked. Because I know I will forget the details.
-What is [user_spi_flash_dio_to_qio_pre_init](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Flash-DIO-to-QIO-Mode#configuring-flash-dio-to-qio-mode) about?
-##
-##
-##
-##
-## Ignore below here. These need to be revised and moved to a new page(s)
-
-## Update - 04/10/24
-The "Boot ROM" knows how to change the QE bit on the Flash chip. Functions `Enable_QMode()` and `Disable_QMode()` handle the instruction for changing it. It is very likely the Boot ROM rewrites the non-volatile status register bit QE based on the bits in the bin header for flash mode DIO vs QIO. 
-
-Rely on Arduino ESP8266 `Tools->Flash Mode` for selecting DIO, QIO, etc. 
-
-A side topic for later. While using Flash Mode DIO, GPIO9 and GPIO10 may work as output pins if you turn on the QE bit. With the QE bit set, it disables the "/WP" and "/HOLD" functions of those pins. This method may be different for each manufacturer - use with caution.
-
-## `flashchip->deviceId` not updated by NONOS SDK
-`flashchip->deviceId` is preset by the Boot ROM and the NONOS SDK does _not_ update to match the actual Flash Chip ID. This failure is not affected by the presence or absence of an empty `user_spi_flash_dio_to_qio_pre_init()`.
-`spi_flash_get_id()` or `ESP.getFlashChipId()` return the correct Flash Chip ID. 
-```
-extern uint32_t spi_flash_get_id (void); // <user_interface.h>
-```
-However, the NONOS SDK does set `flashchip->chip_size` to the configured size of Flash Chip as supplied by the [Firmware Image Header](https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/firmware-image-format.html#file-header). Byte 3, _SPI Flash Info_, at the beginning of the flashed image.
-
-Booting from blank flash
-```
-└─▶ pyserial-miniterm  /dev/ttyUSB0 74880
---- Miniterm on /dev/ttyUSB0  74880,8,N,1 ---
---- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---
---- DTR inactive ---
---- DTR active ---
-
- ets Jan  8 2013,rst cause:2, boot mode:(3,7)
-
-ets_main.c 
-```
 ## Backup flash notes
 Example get Flash Chip info
 ```
@@ -78,9 +37,44 @@ cd tools/esptool/
 ./esptool.py --port /dev/ttyUSB0 read_flash 0x00000 0x400000 image.bin
 ```
 
+
+## How to Use GPIO9 and GPIO10
+See [Pins GPIO9 and GPIO10](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10#research-notes-for-nodemcu-10) for how to safely use GPIO9 and GPIO10. Note, that this is very SPI Flash vendor-specific.
+
+
 ## Other Notes
-The BootROM has two functions to manage the SPI Flash Chip setup
-> ```cpp 
-> err_t Enable_QMode(uint8_t FlashMode);  // sub_44c0, 0x400044c0
-> err_t Disable_QMode();                  // sub_4508, 0x40004508
-> ```
+
+### Flash DIO to QIO
+If reclaiming GPIO9 and GPIO10, this topic is of no use.
+And, if you are not, it is still of no use.
+It is an academic topic that captures my understanding of how user_spi_flash_dio_to_qio_pre_init would have worked. Because I know I will forget the details.
+What is [user_spi_flash_dio_to_qio_pre_init](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Flash-DIO-to-QIO-Mode#configuring-flash-dio-to-qio-mode) about?
+
+### `flashchip->deviceId` not updated by NONOS SDK
+`flashchip->deviceId` is preset by the Boot ROM and the NONOS SDK does _not_ update to match the actual Flash Chip ID. 
+Use `spi_flash_get_id()` or `ESP.getFlashChipId()` to get the real Flash Chip ID. 
+```
+extern uint32_t spi_flash_get_id (void); // <user_interface.h>
+```
+However, the NONOS SDK does set `flashchip->chip_size` to the configured size of Flash Chip as supplied by the [Firmware Image Header](https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/firmware-image-format.html#file-header). Byte 3, _SPI Flash Info_, at the beginning of the flashed image.
+
+
+### Booting from blank flash Looks like this:
+```
+└─▶ pyserial-miniterm  /dev/ttyUSB0 74880
+--- Miniterm on /dev/ttyUSB0  74880,8,N,1 ---
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---
+--- DTR inactive ---
+--- DTR active ---
+
+ ets Jan  8 2013,rst cause:2, boot mode:(3,7)
+
+ets_main.c 
+```
+
+### Setting Flash QE Bit
+When you use an ESP8266 module with compatible Flash memory, the "Boot ROM" knows how to change the QE bit in the Flash Status Register. Functions `Enable_QMode()` and `Disable_QMode()` handle the instruction for changing it. The easiest indicator that you have a compatible Flash Chip is building with `Tools->Flash Mode: "QIO"` and having work.
+```cpp 
+err_t Enable_QMode(uint8_t FlashMode);  // sub_44c0, 0x400044c0
+err_t Disable_QMode();                  // sub_4508, 0x40004508
+```
