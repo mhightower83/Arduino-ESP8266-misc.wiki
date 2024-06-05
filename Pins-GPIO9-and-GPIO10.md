@@ -1,5 +1,6 @@
 # Research Notes for ESP-12F Module or NodeMCU 1.0
-# WIP
+# WIP 
+# Using GPIO9 GPIO10 on ESP-12F Module or NodeMCU 1.0
 ## Past Attempts
 Over the years, attempts to reclaim GPIO9 and GPIO10 have centered around hardware modifications: cutting traces, lifting pads, strapping /WP, and /HOLD Flash pins to +V directly or through a pullup resistors. If you do this, always use a pullup resistor.
 * [ESP8266 ESP-201 module - freeing up GPIO9 and GPIO10](https://smarpl.com/content/esp8266-esp-201-module-freeing-gpio9-and-gpio10) 
@@ -50,7 +51,7 @@ However, if your module has an EON EN25Q32C the GPIO9 pin will work. That Flash 
 
 Your success with this will vary with the SPI Flash memory used on your ESP module. There are a lot of differences between vendors.
 
-## A software solution to make GPIO9 and GPIO10 accessible. 
+## A Guide to making GPIO9 and GPIO10 work
 
 We now look at the SPI Flash Status Register-2's Quad Enable (QE) bit. On an 8-pin SPI Flash, two of the pins function as either /WP (Write Protect) and /HOLD or two data pins SD2 and SD3 when in a Quad-data mode. When QE is clear the /WP and /HOLD pin functions are active. If /HOLD pin is held LOW, the Flash is put on hold and its output lines float. If /HOLD is LOW too long, a WDT Reset will occur. When QE is set, the /WP and /HOLD pin functions are disabled and those physical pins become SD2 and SD3 when Quad transfers are made, which only occurs with a quad opcode. Otherwise, the pins float and are ignored by the Flash. We will come back and use this to our advantage.
 
