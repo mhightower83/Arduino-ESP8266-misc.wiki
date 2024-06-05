@@ -50,3 +50,5 @@ Look here for info on creating/managing libraries as well as other useful detail
 [Nice collection of Pinouts](https://randomnerdtutorials.com/esp8266-pinout-reference-gpios/)
 
 [Contains a discussion of unexpected pin behavior](https://rayshobby.net/wordpress/tips-and-tricks-for-using-esp8266/)
+
+[d-a-v's quick pinout reference](https://d-a-v.github.io/esp8266/pinout.html)
