@@ -40,53 +40,6 @@ What is [user_spi_flash_dio_to_qio_pre_init](https://github.com/mhightower83/Ard
 ##
 ## Ignore below here. These need to be revised and moved to a new page(s)
 
-
-## DIO vs QIO Concerns
-Clippings from Gitter:
-> StanJ @Tech-TX Feb 24 16:02, February 22, 2021 2:51 AM
->
-> IF and only if the module/flash is wired for it AND you've programmed the flash in DIO mode, you might be able to use GPIO10? for input. It's very rare that anyone gets it to work. There's also the possibility that you can use that Flash SPI port in 'Overlap Mode' with LCDs, but again it's rare that people get it to work.
->
-> Develo @devyte Feb 24 17:05
->
-> On the esp12 gpio 9 and 10 are hard-wired to the flash. Whether they are usable or not depends on several things, including the flash brand. Attempting to use them blindly can crash the esp, damage the esp, damage the flash, all of the previous, or none of the previous. There is no guide that provides specifics. If using them is a necessity, there is only one safe solution: you need to open the shield and cut the two PCB tracks that lead to the flash, leaving the esp tracks connected, then change to DIO mode. QIO is then obviously no longer viable. That assumes that your flash supports DIO.
-The other pins on that edge are not usable for gpio afaik.
-
-**New, additional details for using [Pins-GPIO9-and-GPIO10](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10#research-notes-for-nodemcu-10)**
-
-These comments leave me wondering about some of the ESP8266 Modules I have seen, with silkscreen marks DIO or QIO on the back of the antenna area. The ones marked with DIO had flash chips that appeared to support QIO based on the claims in the datasheets; however, they only worked when using DIO.
-
-
-## [Resolved see Update - 04/10/24](#update---041024)
-
-This should work, but does not stick:
-```
-esptool.py --chip esp8266 write_flash_status  0x0200 --non-volatile
-```
-```
-esptool.py v2.6
-Found 1 serial ports
-Serial port /dev/ttyUSB0
-Connecting....
-Chip is ESP8266EX
-Features: WiFi
-MAC: 2c:3a:e8:05:34:6c
-Uploading stub...
-Running stub...
-Stub running...
-Initial flash status: 0x0000
-Setting flash status: 0x0200
-After flash status:   0x0200
-Hard resetting via RTS pin...
-```
-However, after a reset, it reverts back. :frowning_face: 
-
-Just to prove the `--non-volatile` option can work. With this line the setting of the Driver Strength bits does work!
-```
-esptool.py --chip esp8266 write_flash_status  0x600200 --bytes 3 --non-volatile
-```
-And persist after a power cycle as you would expect.
-
 ## Update - 04/10/24
 The "Boot ROM" knows how to change the QE bit on the Flash chip. Functions `Enable_QMode()` and `Disable_QMode()` handle the instruction for changing it. It is very likely the Boot ROM rewrites the non-volatile status register bit QE based on the bits in the bin header for flash mode DIO vs QIO. 
 
