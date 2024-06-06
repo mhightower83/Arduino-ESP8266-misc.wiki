@@ -2,7 +2,7 @@
 # WIP 
 # Using GPIO9 GPIO10 on ESP-12F Module or NodeMCU 1.0
 
-## 1ST Pin Name Clarifications and Terms:
+## Pin Name Clarifications and Terms:
 * GPIO9, /HOLD, SD3, and IO<sub>3</sub> all refer to the same connection but from different perspectives.
 * GPIO10, /WP, SD2, and IO<sub>2</sub> all refer to the same connection but from different perspectives.
 * The ESP8266 mux decides if the SPI0 controller has the pin connection or if the GPIO has the pin. You alter this assignment when you call `pinMode`. Example `pinMode(9, SPECIAL)` assigns the connection to the SPI0 controller. Where `pinMode(9, OUTPUT)` connects to a GPIO output function.
