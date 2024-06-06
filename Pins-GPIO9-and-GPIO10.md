@@ -6,7 +6,7 @@
 * GPIO9, /HOLD, SD3, and IO<sub>3</sub> all refer to the same connection but from different perspectives.
 * GPIO10, /WP, SD2, and IO<sub>2</sub> all refer to the same connection but from different perspectives.
 * The ESP8266 mux decides if the SPI0 controller has the pin connection or if the GPIO has the pin. You alter this assignment when you call `pinMode`. Example `pinMode(9, SPECIAL)` assigns the connection to the SPI0 controller. Where `pinMode(9, OUTPUT)` connects to a GPIO output function.
-* Quad Enable, QE, is a bit in the Flash Status Register. When QE is set, pin functions /WP and /HOLD are disabled. This allows the Chip to reuse those pins in SPI Modes QIO or QOUT without creating conflicts. ~(Yes, this will be part of the answer.)~
+* Quad Enable, QE, is a bit in the Flash Status Register. When QE is set, pin functions /WP and /HOLD are disabled. This allows the Chip to reuse those pins in SPI Modes QIO or QOUT without creating conflicts.
 
 ## A Review of Past Attempts
 Over the years, attempts to reclaim GPIO9 and GPIO10 have centered around hardware modifications: cutting traces, lifting pads, strapping /WP, and /HOLD Flash pins to +V directly or through pull-up resistors. If you do this, always use a pullup resistor.
@@ -65,11 +65,13 @@ If the Status Register `WEL` bit is still set after a Write Status Register, thi
 This may explain why some ESP8266 Modules have silkscreen marks of DIO or QIO on the back of the antenna area. The ones marked with DIO may have Flash chips that technically support QIO but are noncompatible with the ESP8266's BootROM code for QIO. However, they work fine using DIO.
 
 The Winbond W25Q128JVSIQ and others support 8-bit and legacy 16-bit writes to Status Register-1. Note older parts with `only` legacy 16-bit Write Status Register-1 are still in the supply chain and shipping. 
-Also, vendors like GigaDevice GD25Q32E only support discrete 8-bit Write Status Registers 1, 2 & 3 options and the BootROM initialization will fail to change the current mode. 
+Also, vendors like GigaDevice GD25Q32E only support discrete 8-bit Write Status Registers 1, 2 & 3 and the BootROM initialization will fail to change the current mode. 
 
 
 ### What Works
-We now look at the SPI Flash Status Register-2's QE bit. On an 8-pin SPI Flash, two of the pins function as either /WP (Write Protect) and /HOLD or two data pins SD2 and SD3 when in a Quad-data mode. When QE is clear the /WP and /HOLD pin functions are active. If /HOLD pin is held LOW, the Flash is put on hold and its output lines float. If /HOLD is LOW too long, a WDT Reset will occur. When QE is set, the /WP and /HOLD pin functions are disabled and those physical pins become SD2 and SD3 when Quad transfers are made, which only occurs with a quad Flash instruction. Otherwise, the pins float and are ignored by the Flash. ~We will come back and use this to our advantage.~
+We now look at the SPI Flash Status Register-2's QE bit. On an 8-pin SPI Flash, two of the pins function as either /WP (Write Protect) and /HOLD or two data pins SD2 and SD3 when in a Quad-data mode. When QE is clear the /WP and /HOLD pin functions are active. If /HOLD pin is held LOW, the Flash is put on hold and its output lines float. If /HOLD is LOW too long, a WDT Reset will occur. When QE is set, the /WP and /HOLD pin functions are disabled and those physical pins become SD2 and SD3 when Quad transfers are made, which only occurs with a quad Flash instruction. Otherwise, the pins float and are ignored by the Flash. 
+<!--
+~We will come back and use this to our advantage.~
 
 ~Now, we need some background information about the ESP8266 startup.
 The BootROM configures the SPI0 controller for accessing the SPI Flash memory. 
@@ -79,6 +81,7 @@ Additional changes will be done later at NONOS SDK init.~
 
 ~When `SPI Flash Mode: "DIO"` or `"DOUT"` are selected, the QE bit in the Flash Status Register is cleared by the BootROM. 
 This assumes the SPI Flash memory paired with the ESP8266 is 100% compatible. Key features needed: support for 16-bit Write Status Register-1 and support of the QE bit a BIT9.~
+-->
 
 By selecting `SPI Flash Mode: "DIO"` for our Sketch build, we have the SPI0 controller setup for DIO operations thus no Quad Flash instructions will be used.
 In this ideal case, we could set the volatile copy of the QE bit from `preinit()` or `setup()`, before calling `pinMode()` to configure GPIO9 and GPIO10 for the Sketch. 
