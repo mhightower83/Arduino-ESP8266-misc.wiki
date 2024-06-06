@@ -1,22 +1,21 @@
 # Research Notes for ESP-12F Module or NodeMCU 1.0
 # WIP 
 # Using GPIO9 GPIO10 on ESP-12F Module or NodeMCU 1.0
-## Past Attempts
-Over the years, attempts to reclaim GPIO9 and GPIO10 have centered around hardware modifications: cutting traces, lifting pads, strapping /WP, and /HOLD Flash pins to +V directly or through a pullup resistors. If you do this, always use a pullup resistor.
+
+## 1ST Pin Name Clarifications and Terms:
+* GPIO9, /HOLD, SD3, and IO<sub>3</sub> all refer to the same connection but from different perspectives.
+* GPIO10, /WP, SD2, and IO<sub>2</sub> all refer to the same connection but from different perspectives.
+* The ESP8266 mux decides if the SPI0 controller has the pin connection or if the GPIO has the pin. You alter this assignment when you call `pinMode`. Example `pinMode(9, SPECIAL)` assigns the connection to the SPI0 controller. Where `pinMode(9, OUTPUT)` connects to a GPIO output function.
+* Quad Enable, QE, is a bit in the Flash Status Register. When QE is set, pin functions /WP and /HOLD are disabled. This allows the Chip to reuse those pins in SPI Modes QIO or QOUT without creating conflicts. ~(Yes, this will be part of the answer.)~
+
+## A Review of Past Attempts
+Over the years, attempts to reclaim GPIO9 and GPIO10 have centered around hardware modifications: cutting traces, lifting pads, strapping /WP, and /HOLD Flash pins to +V directly or through pull-up resistors. If you do this, always use a pullup resistor.
 * [ESP8266 ESP-201 module - freeing up GPIO9 and GPIO10](https://smarpl.com/content/esp8266-esp-201-module-freeing-gpio9-and-gpio10) 
 * [GPIO9 and GPIO10 cause wdt reset](https://bbs.espressif.com/viewtopic.php?t=654)
 
 With an unmodified EPS-12E or NodeMCU, some report that GPIO10 works; however, GPIO9 caused WDT Resets.
 * [Another ESP8266 NodeMCU Development Board](https://www.sigmdel.ca/michel/ha/esp8266/doit_nodemcu_v3_en.html)
   * "However, simple experiments using an LED and a tactile switch showed that SD2 cannot be used as a input or output pin. Attempts to use SD2 would freeze the device. Indeed the schematic in the DOIT ESP-12F manual (page 8) shows SD2 and SD3 connected to the /HOLD and /WP pins of the flash memory chip." 
-
-
-> Reference clarification:
-> * GPIO9, /HOLD, SD3, and IO<sub>3</sub> all refer to the same connection but from different perspectives.
-> * GPIO10, /WP, SD2, and IO<sub>2</sub> all refer to the same connection but from different perspectives.
-> * The ESP8266 mux decides if the SPI0 controller has the pin connection or if the GPIO has the pin. You alter this assignment when you call `pinMode`. Example `pinMode(9, SPECIAL)` assigns the connection to the SPI0 controller. Where `pinMode(9, OUTPUT)` connects to a GPIO output function.
-
-
 
 And some clippings from Gitter:
 > StanJ @Tech-TX Feb 24 16:02, February 22, 2021 2:51 AM
@@ -32,8 +31,8 @@ Develo said, "There is no guide that provides specifics." The goal here is to pr
 
 ## Why does GPIO10 work and not GPIO9?
 
-GPIO10 is connected to the /WP pin on the SPI Flash; however, it works.
-For the why look up the SPI Flash Status Registers BIT8 and BIT7 in the Flash memory datasheet. 
+GPIO10 is connected to the /WP pin on the SPI Flash. Yet in many cases, it works as a GPIO pin without any issue on many devices.
+For the why? We focus on SPI Flash Status Register's BIT8 and BIT7 in the Flash memory datasheet. 
 When these bits are 0, pin /WP is ignored. 
 And, this tends to be the factory default. 
 Confirmed with datasheets for: W25Q32 bits SRL:SRP=0:0, GD25Q32C bits SRP1:SRP0=0:0, XM25Q32C SRP1:SRP0=0:0.
@@ -41,7 +40,7 @@ However, not all Flash memory is the same.
 For example, EN25Q32C does not work this way. 
 It has only one status register and no QE bit. (more later on QE bit)
 It _does_ have a Status Register BIT6, WPDis, to disable the /WP pin.
-And, the /HOLD pin function does not exist on this part, only an SD3 pin.
+And, the /HOLD pin function does not exist on this part only an SD3 pin.
 
 It is easy to see why GPIO9 does not work. 
 For the case SPI Flash Mode: "DIO", when the Flash pin /HOLD is active, the Flash chip's SPI bus operation is put on hold (stopped) allowing for a higher priority bus activity. 
@@ -53,18 +52,31 @@ Your success with this will vary with the SPI Flash memory used on your ESP modu
 
 ## A Guide to making GPIO9 and GPIO10 work
 
-We now look at the SPI Flash Status Register-2's Quad Enable (QE) bit. On an 8-pin SPI Flash, two of the pins function as either /WP (Write Protect) and /HOLD or two data pins SD2 and SD3 when in a Quad-data mode. When QE is clear the /WP and /HOLD pin functions are active. If /HOLD pin is held LOW, the Flash is put on hold and its output lines float. If /HOLD is LOW too long, a WDT Reset will occur. When QE is set, the /WP and /HOLD pin functions are disabled and those physical pins become SD2 and SD3 when Quad transfers are made, which only occurs with a quad opcode. Otherwise, the pins float and are ignored by the Flash. We will come back and use this to our advantage.
+### What is the hardware expecting?
+The ESP8266EX BootROM expects:
+* The Flash to support 16-bit Writes to Flash Status Register-1. For many newer Flash parts, the datasheets describe this as legacy support.
+* The Flash has a Quad Enable bit in the Status Register at S9/BIT9. AKA BIT1 in status register-2.
 
-Now, we need some background information about the ESP8266 startup.
+Based on the `SPI Flash Mode` found in the [Firmware Image Header](https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/firmware-image-format.html#file-header), the BootROM tries to set or clear the non-volatile QE bit in the SPI Flash Status Register-2. Some ESP8266 module providers do not pair the ESP8266EX with a 100% compatible SPI Flash Chip. And the BootROM's attempt to update the QE bit fails. While some Flash Chips are QIO capable, they are noncompatible because they do not support 16-bit status register-1 writes (or don't have a QE bit at S9). If the Status Register `WEL` bit is still set after a Write Status Register, this is a good indicator that the 16-bit transfer failed.
+
+This may explain why some ESP8266 Modules have silkscreen marks of DIO or QIO on the back of the antenna area. The ones marked with DIO may have Flash chips that technically support QIO but are noncompatible with the ESP8266's BootROM code for QIO. However, they work fine using DIO.
+
+The Winbond W25Q128JVSIQ and others support 8-bit and legacy 16-bit writes to Status Register-1. Note older parts with only legacy 16-bit Write Status Register-1 are still in the supply chain and shipping. Also, vendors like GigaDevice GD25Q32E only support the 8-bit Write Status Register-1 option and the BootROM initialization will fail to change it. 
+
+
+### What Works
+We now look at the SPI Flash Status Register-2's QE bit. On an 8-pin SPI Flash, two of the pins function as either /WP (Write Protect) and /HOLD or two data pins SD2 and SD3 when in a Quad-data mode. When QE is clear the /WP and /HOLD pin functions are active. If /HOLD pin is held LOW, the Flash is put on hold and its output lines float. If /HOLD is LOW too long, a WDT Reset will occur. When QE is set, the /WP and /HOLD pin functions are disabled and those physical pins become SD2 and SD3 when Quad transfers are made, which only occurs with a quad Flash instruction. Otherwise, the pins float and are ignored by the Flash. ~We will come back and use this to our advantage.~
+
+~Now, we need some background information about the ESP8266 startup.
 The BootROM configures the SPI0 controller for accessing the SPI Flash memory. 
 This involves reading, in standard mode, the SPI Flash Mode from the `.bin` header. 
 Then, initializing the SPI0 controller for the properties specified.
-Additional changes will be done later at NONOS SDK init.
+Additional changes will be done later at NONOS SDK init.~
 
-When `SPI Flash Mode: "DIO"` or `"DOUT"` are selected, the QE bit in the Flash Status Register is cleared by the BootROM. 
-This assumes the SPI Flash memory paired with the ESP8266 is 100% compatible. Key features needed: support for 16-bit Write Status Register-1 and support of the QE bit a BIT9.
+~When `SPI Flash Mode: "DIO"` or `"DOUT"` are selected, the QE bit in the Flash Status Register is cleared by the BootROM. 
+This assumes the SPI Flash memory paired with the ESP8266 is 100% compatible. Key features needed: support for 16-bit Write Status Register-1 and support of the QE bit a BIT9.~
 
-By selecting `SPI Flash Mode: "DIO"` for our Sketch build, we have the SPI0 controller setup for DIO operations thus no Quad opcodes will be used.
+By selecting `SPI Flash Mode: "DIO"` for our Sketch build, we have the SPI0 controller setup for DIO operations thus no Quad Flash instructions will be used.
 In this ideal case, we could set the volatile copy of the QE bit from `preinit()` or `setup()`, before calling `pinMode()` to configure GPIO9 and GPIO10 for the Sketch. 
 With the QE bit set in the Flash Status Register, we have disabled the /WP and /HOLD functions so that no crash will occur from reassigning ESP8266's mux pin for SPI /HOLD to GPIO9 or SPI /WP to GPIO10. 
 The SPI Flash memory pins for /WP and /HOLD are still connected; however, they stay in the Float state because the SPI0 controller does not issue Quad opcodes.
@@ -97,12 +109,7 @@ The BootROM configures the SPI0 controller and the SPI Flash Status Registers to
 Assumptions have been made in reality it gets complicated. See [Possible complications](Pins-GPIO9-and-GPIO10/#possible-complications). 
 -->
 
-## ESP8266EX BootROM Expectations
-Based on the `SPI Flash Mode` found in the [Firmware Image Header](https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/firmware-image-format.html#file-header), the BootROM tries to set or clear the non-volatile QE bit in the SPI Flash Status Register-2. Some ESP8266 module providers do not pair the ESP8266EX with a compatible SPI Flash Chip. And, the BootROM's attempt to update the QE bit fails. While some Flash Chips are QIO capable, they are not compatible because they do not support 16-bit status register-1 writes (or don't have a QE bit at S9). If the Status Register `WEL` bit is still set after a Write Status Register, this is a good indicator that the 16-bit transfer failed.
 
-This may explain why some ESP8266 Modules have silkscreen marks of DIO or QIO on the back of the antenna area. The ones marked with DIO had flash chips that appeared to support QIO. At least, according to the datasheets. However, they only worked when using DIO.
-
-The Winbond W25Q128JVSIQ and others support both 8-bit and legacy 16-bit writes to Status Register-1. However, older parts with only legacy 16-bit Write Status Register-1 are still in the supply chain and shipping. Other vendors like GigaDevice GD25Q32E only support the 8-bit Write Status Register-1 option and the BootROM initialization will fail to change it. 
 
 
 ## Attempt to reclaim the use of GPIO pins 9 and 10.
