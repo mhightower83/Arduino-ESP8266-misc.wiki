@@ -8,7 +8,11 @@
 * The ESP8266 mux decides if the SPI0 controller has the pin connection or if the GPIO has the pin. You alter this assignment when you call `pinMode`. Example `pinMode(9, SPECIAL)` assigns the connection to the SPI0 controller. Where `pinMode(9, OUTPUT)` connects to a GPIO output function.
 * Quad Enable, QE, is a bit in the Flash Status Register. When QE is set, pin functions /WP and /HOLD are disabled. This allows the Chip to reuse those pins in SPI Modes QIO or QOUT without creating conflicts.
 
+
 ## A Review of Past Attempts
+<details>
+<summary>Expand or collapse view</summary>
+
 Over the years, attempts to reclaim GPIO9 and GPIO10 have centered around hardware modifications: cutting traces, lifting pads, strapping /WP, and /HOLD Flash pins to +V directly or through pull-up resistors. If you do this, always use a pullup resistor.
 * [ESP8266 ESP-201 module - freeing up GPIO9 and GPIO10](https://smarpl.com/content/esp8266-esp-201-module-freeing-gpio9-and-gpio10) 
 * [GPIO9 and GPIO10 cause wdt reset](https://bbs.espressif.com/viewtopic.php?t=654)
@@ -48,13 +52,21 @@ When held on hold too long, as in the case of the GPIO9 set LOW, a WDT Reset occ
 However, if your module has an EON EN25Q32C the GPIO9 pin will work. That Flash memory does not have a /HOLD function. The status register bits are quite different, I do not know if GPIO10 works.
 
 Your success with this will vary with the SPI Flash memory used on your ESP module. There are a lot of differences between vendors.
+</details>
 
 ## A Guide to making GPIO9 and GPIO10 work
 
-### What is the hardware expecting?
+### What is the hardware and NONOS SDK expecting?
 The ESP8266EX BootROM expects:
 * The Flash to support 16-bit Writes to Flash Status Register-1 using Flash instruction 0x01u. For many newer Flash parts, the datasheets describe this as legacy support.
-* The Flash has a Quad Enable bit in the Status Register at S9/BIT9. AKA BIT1 in status register-2.
+* The Flash has a Quad Enable bit in the Status Register at S9/BIT9. AKA BIT1 in Status Register-2.
+* WEL Write Enable Latch at BIT1 of SR1 and WIP Write In Progress at BIT0 of SR1.
+
+The NONOS SDK is repaired to handle:
+* The above items for BootROM.
+* GigaDevice GD25Q32 and GD25Q128 support only 8-bit Write Status Registers 1 and 2; however, it does have the QE bit at S9.
+* ISSI Flash with the QE/S6 BIT6 in Status Register-1
+* Macronix Flash with the QE/S6 BIT6 in Status Register-1
 
 Based on the `SPI Flash Mode` found in the [Firmware Image Header](https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/firmware-image-format.html#file-header), the BootROM tries to set or clear the non-volatile QE bit in the SPI Flash Status Register-2, 
 using QE=1 for QIO & QOUT and QE=0 for DIO and DOUT.
@@ -68,8 +80,9 @@ The Winbond W25Q128JVSIQ and others support 8-bit and legacy 16-bit writes to St
 Also, vendors like GigaDevice GD25Q32E only support discrete 8-bit Write Status Registers 1, 2 & 3 and the BootROM initialization will fail to change the current mode. 
 
 
-### What Works
-We now look at the SPI Flash Status Register-2's QE bit. On an 8-pin SPI Flash, two of the pins function as either /WP (Write Protect) and /HOLD or two data pins SD2 and SD3 when in a Quad-data mode. When QE is clear the /WP and /HOLD pin functions are active. If /HOLD pin is held LOW, the Flash is put on hold and its output lines float. If /HOLD is LOW too long, a WDT Reset will occur. When QE is set, the /WP and /HOLD pin functions are disabled and those physical pins become SD2 and SD3 when Quad transfers are made, which only occurs with a quad Flash instruction. Otherwise, the pins float and are ignored by the Flash. 
+### Theory of Operation
+<!-- ~We now look at the SPI Flash Status Register-2's QE bit.~  -->
+On an 8-pin SPI Flash, two of the pins function as either /WP (Write Protect) and /HOLD or two data pins SD2 and SD3 when in a Quad-data mode. When QE is clear the pin functions /WP and /HOLD are enabled. If the /HOLD pin is held `LOW`, the Flash is put on hold and its output lines float. If /HOLD is `LOW` too long, a WDT Reset will occur. When QE is set, the pin functions /WP and /HOLD are disabled and those physical pins become SD2 and SD3 when Quad transfers are made, which only occurs with a quad Flash instruction. Otherwise, the pins float and are ignored by the Flash. 
 <!--
 ~We will come back and use this to our advantage.~
 
@@ -84,13 +97,15 @@ This assumes the SPI Flash memory paired with the ESP8266 is 100% compatible. Ke
 -->
 
 By selecting `SPI Flash Mode: "DIO"` for our Sketch build, we have the SPI0 controller setup for DIO operations thus no Quad Flash instructions will be used.
-In this ideal case, we could set the volatile copy of the QE bit from `preinit()` or `setup()`, before calling `pinMode()` to configure GPIO9 and GPIO10 for the Sketch. 
-By setting the QE bit in the Flash Status Register, we disable the /WP and /HOLD functions so that no crash will occur from reassigning ESP8266's mux pin from SPI /HOLD to GPIO9 or SPI /WP to GPIO10. 
-The SPI Flash memory pins for /WP and /HOLD are still connected; however, they stay in the Float state because the SPI0 controller is configured to use/send Quad instructions.
+In this ideal case, we could set the volatile copy of the QE bit, before calling `pinMode()` to configure GPIO9 and GPIO10 for the Sketch. 
+By setting the QE bit in the Flash Status Register, we disable the pin functions /WP and /HOLD so that no crash will occur from reassigning ESP8266's mux pin from SPI /HOLD to GPIO9 or SPI /WP to GPIO10. 
+The SPI Flash memory pins for /WP and /HOLD are still connected; however, they stay in the Float state because the SPI0 controller is _not_ configured to use Quad instructions.
 
-Assumptions have been made in reality it gets complicated. See [Possible complications](Pins-GPIO9-and-GPIO10/#possible-complications). 
+This is for the ideal case where an ESP8266 Module works well with all SPI Flash Modes, QIO, QOUT, DIO, and DOUT. While we don't use QIO or QOUT mode, a device that functions with those options is more likely to support turning off pin functions /WP and /HOLD in a way we are familiar with.
 
 <!--
+Assumptions have been made in reality it gets complicated. See [Possible complications](Pins-GPIO9-and-GPIO10/#possible-complications). 
+
 In the Status Register, there is the QE bit, Quad Enable. This bit toggles the function of two dual-purpose SPI Flash pins, /WP(IO<sub>2</sub>) and /HOLD(IO<sub>3</sub>).
  to function as data pins when set. Otherwise, 
 
@@ -117,48 +132,13 @@ Assumptions have been made in reality it gets complicated. See [Possible complic
 
 
 
-
-## Attempt to reclaim the use of GPIO pins 9 and 10.
-
-  * To be tested. 
-    1. Build an Arduino project with Flash DIO.
-    2. From `preinit()`, set the volatile copy of the QE bit to 1.
-       * If the bit is not volatile, then set the non-volatile version.
-    3. Try and use GPIO9 and GPIO10 for output.
-    4. Using these pins for input or pulling the pins low - may create problems at boot.
-  * Done, tested, and works.
-
-Simple Test with Flash Mode DIO:
-  1. Place 10K pull-down resistors on GPIO9 and GPIO10. Set QE=0. And set GPIO pins 9 and 10 as inputs.
-     * as expected: `ets Jan  8 2013,rst cause:4, boot mode:(3,0)`
-  1. Place 10K pull-down resistors on GPIO9 and GPIO10. Set QE=0. And use GPIO pins 9 and 10 as outputs set LOW.
-     * as expected: `ets Jan  8 2013,rst cause:4, boot mode:(3,0)`
-  2. Place 10K pull-down resistors on GPIO9 and GPIO10. Set QE=1. And use GPIO pins 9 and 10 as inputs.
-     * worked. `Result: GPIO_9(0) GPIO_10(0)`
-  2. Place 10K pull-down resistors on GPIO9 and GPIO10. Set QE=1. And use GPIO pins 9 and 10 as outputs set LOW.
-     * worked. `Passed`
-
-Code snippet:
-```cpp
-  ETS_PRINTF("  Test: QE=%c, GPIO pins 9 and 10 as INPUT\n", is_QE() ? '1' : '0');
-  pinMode(9, INPUT);
-  pinMode(10, INPUT);
-  ETS_PRINTF("  Result: GPIO_9(%u) GPIO_10(%u)\n", digitalRead(9), digitalRead(10));
-  delay(100);
-  ETS_PRINTF("  Test: QE=%c, GPIO pins 9 and 10 as OUTPUT set LOW\n", is_QE() ? '1' : '0');
-  pinMode(9, OUTPUT);
-  pinMode(10, OUTPUT);
-  digitalWrite(9, LOW);
-  digitalWrite(10, LOW);
-  delay(100);
-  ETS_PRINTF("  Passed\n");
-```
-## Conclusion: With proper initialization, GPIO pins 9 and 10 are usable without crashing. 
+## Review and Considerations
+<!-- ~Conclusion: With proper initialization, GPIO pins 9 and 10 are usable without crashing.~ -->
 * Select a non-quad SPI Flash Mode: DIO or DOUT. For the Arduino IDE selection `Tools->Board: "NodeMCU v1.0"`, DIO is internally selected.
 * After BootROM and NONOS SDK init, the state of the GPIO pins 9 and 10 is equivalent to `pinMode( , SPECIAL)`. These pins are actively driven. 
 * Before taking control of these pins with `pinMode()`, the SPI Flash Chip _must_ be configured to ignore the /WP and /HOLD signal lines.
   * This is the hard part. Most SPI Flash Chips I have seen, differ in how you set them up to ignore the /WP and /HOLD pins.
-* After reset the /WP and /HOLD signals are actively driven. When used as an input, use a series resistor (maybe 1K) to limit the virtual short circuit current that occurs. When booting, the ESP8266 must be allowed to win this conflict or the system will not run. The GPIO pins are rated for 12ma MAX. When calculating the resistor values, between the ESP and the signal source, use the smaller current limit.
+* After reset or boot the /WP and /HOLD signals are actively driven. When used as an input, insert a series resistor (maybe 1K) to limit the virtual short circuit current that occurs from connecting two opposing drivers. When booting, the ESP8266 must be allowed to win this conflict or the system will not run. The GPIO pins are rated for 12ma MAX. When calculating the resistor values, between the ESP and the signal source, use the smaller current limit.
 * When used as an output, take into consideration that the output will be driven high at boot time until pinMode is called. 
 If this poses a problem, additional logic may be needed to gate these GPIO pins. (A similar issue exists with other GPIOs 0, 1, 2, 3, and 16). Since GPIO15 must be low for the system to boot, this could be leveraged to create a master enable/disable gate signal. 
 * Not likely an issue; however, the capacitive load of the Flash Chip's /WP and /HOLD pins may need to be considered on rare occasions.
@@ -173,8 +153,11 @@ Setting the non-volatile copy of QE=1 may not always work for every flash device
 
 # WIP - Reorganizing Thoughts
 
-## 
+
 # To Safely Use GPIO Pins 9 and 10
+<details>
+<summary>Redundant Info: Expand or collapse view</summary>
+
 ### Overview:
 1. The ESP8266's SPI0 controller must be configured for DIO or DOUT.
 2. The SPI Flash memory will need a setting that turns off the /WP and /HOLD pin functions. 
@@ -209,3 +192,42 @@ BIT6 in status register-1 disables the /WP signal.
 The QE bit (BIT1) must be set via an 8-bit write to status register-2.
 
 While the EN25Q32C and GD25Q32ET may not work with SPI Flash Mode: "QIO", we can use them in DIO mode and with proper initialization access GPIO9 and GPIO10 within our Sketch.
+</details>
+
+## Tests for reclaiming the use of GPIO pins 9 and 10.
+<details>
+<summary>Expand or collapse view</summary>
+  * To be tested. 
+    1. Build an Arduino project with Flash DIO.
+    2. From `preinit()`, set the volatile copy of the QE bit to 1.
+       * If the bit is not volatile, then set the non-volatile version.
+    3. Try and use GPIO9 and GPIO10 for output.
+    4. Using these pins for input or pulling the pins low - may create problems at boot.
+  * Done, tested, and works.
+
+Simple Test with Flash Mode DIO:
+  1. Place 10K pull-down resistors on GPIO9 and GPIO10. Set QE=0. And set GPIO pins 9 and 10 as inputs.
+     * as expected: `ets Jan  8 2013,rst cause:4, boot mode:(3,0)`
+  1. Place 10K pull-down resistors on GPIO9 and GPIO10. Set QE=0. And use GPIO pins 9 and 10 as outputs set LOW.
+     * as expected: `ets Jan  8 2013,rst cause:4, boot mode:(3,0)`
+  2. Place 10K pull-down resistors on GPIO9 and GPIO10. Set QE=1. And use GPIO pins 9 and 10 as inputs.
+     * worked. `Result: GPIO_9(0) GPIO_10(0)`
+  2. Place 10K pull-down resistors on GPIO9 and GPIO10. Set QE=1. And use GPIO pins 9 and 10 as outputs set LOW.
+     * worked. `Passed`
+
+Code snippet:
+```cpp
+  ETS_PRINTF("  Test: QE=%c, GPIO pins 9 and 10 as INPUT\n", is_QE() ? '1' : '0');
+  pinMode(9, INPUT);
+  pinMode(10, INPUT);
+  ETS_PRINTF("  Result: GPIO_9(%u) GPIO_10(%u)\n", digitalRead(9), digitalRead(10));
+  delay(100);
+  ETS_PRINTF("  Test: QE=%c, GPIO pins 9 and 10 as OUTPUT set LOW\n", is_QE() ? '1' : '0');
+  pinMode(9, OUTPUT);
+  pinMode(10, OUTPUT);
+  digitalWrite(9, LOW);
+  digitalWrite(10, LOW);
+  delay(100);
+  ETS_PRINTF("  Passed\n");
+```
+</details>
