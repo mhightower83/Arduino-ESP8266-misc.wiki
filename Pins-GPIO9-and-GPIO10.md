@@ -154,10 +154,10 @@ Setting the non-volatile copy of QE=1 may not always work for every flash device
 # WIP - Reorganizing Thoughts
 
 
-# To Safely Use GPIO Pins 9 and 10
 <details>
 <summary>Redundant Info: Expand or collapse view</summary>
 
+## To Safely Use GPIO Pins 9 and 10
 ### Overview:
 1. The ESP8266's SPI0 controller must be configured for DIO or DOUT.
 2. The SPI Flash memory will need a setting that turns off the /WP and /HOLD pin functions. 
@@ -192,11 +192,12 @@ BIT6 in status register-1 disables the /WP signal.
 The QE bit (BIT1) must be set via an 8-bit write to status register-2.
 
 While the EN25Q32C and GD25Q32ET may not work with SPI Flash Mode: "QIO", we can use them in DIO mode and with proper initialization access GPIO9 and GPIO10 within our Sketch.
-</details>
 
-## Tests for reclaiming the use of GPIO pins 9 and 10.
+</details>
 <details>
 <summary>Expand or collapse view</summary>
+
+## Tests for reclaiming the use of GPIO pins 9 and 10.
   * To be tested. 
     1. Build an Arduino project with Flash DIO.
     2. From `preinit()`, set the volatile copy of the QE bit to 1.
