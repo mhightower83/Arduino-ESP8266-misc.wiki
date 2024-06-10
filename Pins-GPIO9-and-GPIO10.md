@@ -104,7 +104,7 @@ The SPI Flash memory pins for /WP and /HOLD are still connected; however, they s
 
 This is for the ideal case where an ESP8266 Module works well with all SPI Flash Modes, QIO, QOUT, DIO, and DOUT. While we don't use QIO or QOUT mode, a device that functions with those options is more likely to support turning off pin functions /WP and /HOLD in a way we are familiar with.
 
-[Add link to example]()
+[Link to example](https://github.com/mhightower83/SpiFlashUtils/tree/master/examples)
 <!--
 Assumptions have been made in reality it gets complicated. See [Possible complications](Pins-GPIO9-and-GPIO10/#possible-complications). 
 
