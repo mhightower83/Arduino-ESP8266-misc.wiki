@@ -8,7 +8,7 @@
 * The ESP8266 mux decides if the SPI0 controller has the pin connection or if the GPIO has the pin. You alter this assignment when you call `pinMode`. Example `pinMode(9, SPECIAL)` assigns the connection to the SPI0 controller. Where, `pinMode(9, OUTPUT)` connects to a GPIO output function or `pinMode(9, INPUT)` connects to a GPIO input function.
 * Quad Enable, QE, is a bit in the Flash Status Register. When QE is set, pin functions /WP and /HOLD are disabled. This allows the Chip to reuse those pins in SPI Modes QIO or QOUT without creating conflicts.
 * SR1, SR2, and SR3 refer to 8-bit SPI Status Registers 1, 2, and 3.
-* S6, S9, and S15 refer to bits in the SPI Flash Status Registers. SR1 bits 0 - 7 is S0 - S7. SR2 bits 8 - 15 is S8 - S17.
+* S6, S9, and S15 refer to bits in the SPI Flash Status Registers. SR1 bits 0 - 7 are S0 - S7. SR2 bits 0 - 7 are S8 - S17.
 
 ## A Review of Past Attempts
 <details>
