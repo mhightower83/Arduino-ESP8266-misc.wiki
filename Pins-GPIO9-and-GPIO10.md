@@ -141,6 +141,12 @@ Assumptions have been made in reality it gets complicated. See [Possible complic
 * When used as an output, take into consideration that the output will be driven high at boot time until pinMode is called. 
 If this poses a problem, additional logic may be needed to gate these GPIO pins. (A similar issue exists with other GPIOs 0, 1, 2, 3, and 16). Since GPIO15 must be low for the system to boot, this could be leveraged to create a master enable/disable gate signal. 
 * Not likely an issue; however, the capacitive load of the Flash Chip's /WP and /HOLD pins may need to be considered on rare occasions.
+The datasheets have parameters: COUT, CIN, and CL. Only CIN is of interest.
+CIN is the capacitance contributed by a Flash pin for an input operation.
+The typical capacitive load of a Flash input pin is 6pF. 
+This contribution to a circuit should be negligible. 
+However, you should include it when calculating the capacitive loading for something like I<sup>2</sup>C.
+
 
 ## Possible complications
 Setting the non-volatile copy of QE=1 may not always work for every flash device. The ESP8266 BootROM reads the Flash Mode from the boot image and tries to reprogram the non-volatile QE bit. With a Flash Mode of DIO, the BootROM will try to set QE=0. 
@@ -151,7 +157,7 @@ Setting the non-volatile copy of QE=1 may not always work for every flash device
 * Not all devices that support 16-bit register writes support 8-bit status register writes to status register-2. eg. BG25Q32A
 * Each Flash Chip vendor of interest, may need individual initialization code.
 
-# WIP - Reorganizing Thoughts
+# WIP - old fragments
 
 
 <details>
