@@ -73,7 +73,7 @@ ets_main.c
 ```
 
 ### Setting Flash QE Bit
-When you use an ESP8266 module with compatible Flash memory, the "Boot ROM" knows how to change the QE bit in the Flash Status Register. Functions `Enable_QMode()` and `Disable_QMode()` handle the instruction for changing it. The easiest indicator that you have a compatible Flash Chip is building with `Tools->Flash Mode: "QIO"` and having work.
+When you use an ESP8266 module with compatible Flash memory, the "Boot ROM" knows how to change the QE bit in the Flash Status Register. Functions `Enable_QMode()` and `Disable_QMode()` handle the instruction for changing it. The easiest indicator that you have a compatible Flash Chip is building with `Tools->Flash Mode: "QIO"` and having it work.
 ```cpp 
 err_t Enable_QMode(uint8_t FlashMode);  // sub_44c0, 0x400044c0
 err_t Disable_QMode();                  // sub_4508, 0x40004508
