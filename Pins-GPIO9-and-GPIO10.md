@@ -157,8 +157,9 @@ Setting the non-volatile copy of QE=1 may not always work for every flash device
 * Not all devices that support 16-bit register writes support 8-bit status register writes to status register-2. eg. BG25Q32A
 * Each Flash Chip vendor of interest, may need individual initialization code.
 
-# WIP - old fragments
 
+<!--
+# WIP - old fragments
 
 <details>
 <summary>Redundant Info: Expand or collapse view</summary>
@@ -238,3 +239,4 @@ Code snippet:
   ETS_PRINTF("  Passed\n");
 ```
 </details>
+-->
