@@ -1,6 +1,6 @@
-# Research Notes for ESP-12F Module or NodeMCU 1.0
-# WIP 
-# Using GPIO9 GPIO10 on ESP-12F Module or NodeMCU 1.0
+# WIP - Using GPIO9 GPIO10 on ESP-12F Module or NodeMCU 1.0
+
+Spoiler first. I think this solution should work in most cases for the ESP-12F Module and the NodeMCU 1.0 DEV board. However, It all depends on the SPI Flash chip the manufacturer selected. The few I have are working. I am hoping that the Flash memory I see on ESP-01 boards is _not_ a fair sampling of what has been installed on ESP-12F modules. If it is this will not go well.
 
 ## Pin Name Clarifications and Terms:
 * GPIO9, /HOLD, SD3, and IO<sub>3</sub> all refer to the same connection but from different perspectives.
@@ -66,7 +66,7 @@ The ESP8266EX BootROM expects:
 The NONOS SDK is Prepared to handle:
 * The above items for BootROM.
 * GigaDevice GD25Q32 and GD25Q128 support only 8-bit Write SR1 and SR2; however, it does have the QE bit at S9.
-* ISSI Flash with the QE/S6 BIT6 in SR1
+* ISSI/PMC Flash with the QE/S6 BIT6 in SR1
 * Macronix Flash with the QE/S6 BIT6 in SR1
 
 Based on the `SPI Flash Mode` found in the [Firmware Image Header](https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/firmware-image-format.html#file-header), the BootROM tries to set or clear the non-volatile QE bit in the SPI Flash Status Register-2, 
