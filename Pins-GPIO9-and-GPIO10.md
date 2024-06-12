@@ -1,4 +1,4 @@
-# WIP - Using GPIO9 GPIO10 on ESP-12F Module or NodeMCU 1.0
+# WIP - Using GPIO9 and GPIO10 on ESP-12F Module or NodeMCU 1.0
 
 Spoiler first. I think this solution should work in most cases for the ESP-12F Module and the NodeMCU 1.0 DEV board. However, It all depends on the SPI Flash chip the manufacturer selected. The few I have are working. I am hoping that the Flash memory I see on ESP-01 boards is _not_ a fair sampling of what has been installed on ESP-12F modules. If it is this will not go well.
 
