@@ -38,6 +38,8 @@ extern "C" void user_spi_flash_dio_to_qio_pre_init(void) {
     // Enable Flash QIO with QE=1, BIT1 on Status Register-2
     to_qio = flash_gd25q32c_enable_QIO_mode();
   } else {
+    // Assume the Flash supports 16-bit Write Status Register-1 
+    // and QE bit is at S9
     to_qio = (0 == spi_flash_enable_qmode());
   }
 
