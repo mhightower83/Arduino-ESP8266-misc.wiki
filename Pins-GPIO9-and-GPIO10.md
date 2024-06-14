@@ -104,6 +104,8 @@ The SPI Flash memory pins for /WP and /HOLD are still connected; however, they s
 
 This is for the ideal case where an ESP8266 Module works well with all SPI Flash Modes, QIO, QOUT, DIO, and DOUT. While we don't use QIO or QOUT mode, a device that functions with those options is more likely to support turning off pin functions /WP and /HOLD in a way we are familiar with.
 
+Not all Flash devices that claim to disable pin function /WP with QE=1, actually do what they say. Some will also need SRP1 and SRP0 set to 0. This was the case for me with BergMicro and XMC Flash.
+
 [Link to example](https://github.com/mhightower83/SpiFlashUtils/tree/master/examples)
 <!--
 Assumptions have been made in reality it gets complicated. See [Possible complications](Pins-GPIO9-and-GPIO10/#possible-complications). 
