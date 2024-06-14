@@ -83,7 +83,7 @@ Also, vendors like GigaDevice GD25Q32 only support discrete 8-bit Write Status R
 
 ### Theory of Operation
 <!-- ~We now look at the SPI Flash Status Register-2's QE bit.~  -->
-On an 8-pin SPI Flash, two of the pins function as either /WP (Write Protect) and /HOLD or two data pins SD2 and SD3 when in a Quad-data mode. When QE is clear the pin functions /WP and /HOLD are enabled. If the /HOLD pin is held `LOW`, the Flash is put on hold and its output lines float. If /HOLD is `LOW` too long, a WDT Reset will occur. When QE is set, the pin functions /WP and /HOLD are disabled and those physical pins become SD2 and SD3 when Quad transfers are made, which only occurs with a quad Flash instruction. Otherwise, the pins float and are ignored by the Flash. 
+On an 8-pin SPI Flash, two of the pins function as either /WP (Write Protect) and /HOLD or two data pins SD2 and SD3 when in a Quad-data mode. When QE is clear the pin functions /WP and /HOLD are enabled. If the /HOLD pin is held `LOW`, the Flash is put on hold and its output lines float. If /HOLD is `LOW` too long, a WDT Reset will occur. When QE is set, the pin functions /WP[<sup>1</sup>](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10/#1-nuance) and /HOLD are disabled and those physical pins become SD2 and SD3 when Quad transfers are made, which only occurs with a quad Flash instruction. Otherwise, the pins float and are ignored by the Flash. 
 <!--
 ~We will come back and use this to our advantage.~
 
@@ -99,7 +99,7 @@ This assumes the SPI Flash memory paired with the ESP8266 is 100% compatible. Ke
 
 By selecting `SPI Flash Mode: "DIO"` for our Sketch build, we have the SPI0 controller setup for DIO operations thus no Quad Flash instructions will be used.
 In this ideal case, we set the volatile copy of the QE bit, before calling `pinMode()` to configure GPIO9 and GPIO10 for the Sketch. 
-By setting the QE bit in the Flash Status Register, we disable the pin functions /WP and /HOLD so that no crash will occur from reassigning ESP8266's mux pin from /HOLD to GPIO9 or /WP to GPIO10. 
+By setting the QE bit in the Flash Status Register, we disable the pin functions /WP[<sup>1</sup>](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10/#1-nuance) and /HOLD so that no crash will occur from reassigning ESP8266's mux pin from /HOLD to GPIO9 or /WP to GPIO10. 
 The SPI Flash memory pins for /WP and /HOLD are still connected; however, they stay in the Float state because the SPI0 controller is _not_ configured to use Quad instructions.
 
 This is for the ideal case where an ESP8266 Module works well with all SPI Flash Modes, QIO, QOUT, DIO, and DOUT. While we don't use QIO or QOUT mode, a device that functions with those options is more likely to support turning off pin functions /WP and /HOLD in a way we are familiar with.
