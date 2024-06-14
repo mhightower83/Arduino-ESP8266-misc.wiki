@@ -6,7 +6,7 @@ Spoiler first. I think this solution should work in most cases for the ESP-12F M
 * GPIO9, /HOLD, SD3, and IO<sub>3</sub> all refer to the same connection but from different perspectives.
 * GPIO10, /WP, SD2, and IO<sub>2</sub> all refer to the same connection but from different perspectives.
 * The ESP8266 mux decides if the SPI0 controller has the pin connection or if the GPIO has the pin. You alter this assignment when you call `pinMode`. Example `pinMode(9, SPECIAL)` assigns the connection to the SPI0 controller. Where, `pinMode(9, OUTPUT)` connects to a GPIO output function or `pinMode(9, INPUT)` connects to a GPIO input function.
-* Quad Enable, QE, is a bit in the Flash Status Register. When QE is set, pin functions /WP and /HOLD are disabled. This allows the Chip to reuse those pins in SPI Modes QIO or QOUT without creating conflicts.
+* Quad Enable, QE, is a bit in the Flash Status Register. When QE is set, pin functions /WP[<sup>1</sup>](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10/#1) and /HOLD are disabled. This allows the Chip to reuse those pins in SPI Modes QIO or QOUT without creating conflicts.
 * SR1, SR2, and SR3 refer to 8-bit SPI Status Registers 1, 2, and 3.
 * S6, S9, and S15 refer to bits in the SPI Flash Status Registers. SR1 bits 0 - 7 are S0 - S7. SR2 bits 0 - 7 are S8 - S17.
 
@@ -104,7 +104,8 @@ The SPI Flash memory pins for /WP and /HOLD are still connected; however, they s
 
 This is for the ideal case where an ESP8266 Module works well with all SPI Flash Modes, QIO, QOUT, DIO, and DOUT. While we don't use QIO or QOUT mode, a device that functions with those options is more likely to support turning off pin functions /WP and /HOLD in a way we are familiar with.
 
-Not all Flash devices that claim to disable pin function /WP with QE=1, actually do what they say. Some will also need SRP1 and SRP0 set to 0. This was the case for me with BergMicro and XMC Flash.
+#### <sup>1</sup> Nuance 
+Not all Flash devices that claim to disable pin function /WP with QE=1, actually do what they say. At least as I understand the datasheet.  To fully ignore the /WP pin, some Flash require SRP1 and SRP0 set to 0. This was the case for me with BergMicro, Winbond, and XMC Flash. With those, I must be reading something, into the datasheet, that is not there.
 
 [Link to example](https://github.com/mhightower83/SpiFlashUtils/tree/master/examples)
 <!--
