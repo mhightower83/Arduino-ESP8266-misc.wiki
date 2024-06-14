@@ -1,6 +1,6 @@
 # WIP - Using GPIO9 and GPIO10 on ESP-12F Module or NodeMCU 1.0
 
-Spoiler first. I think this solution should work in most cases for the ESP-12F Module and the NodeMCU 1.0 DEV board. However, It all depends on the SPI Flash chip the manufacturer selected. The few I have are working. I am hoping that the Flash memory I see on ESP-01 boards is _not_ a fair sampling of what has been installed on ESP-12F modules. If it is this will not go well.
+Spoiler first. I think this solution should work in most cases for the ESP-12F Module and the NodeMCU 1.0 DEV board. However, It all depends on the SPI Flash chip the module manufacturer selected. The few I have are working. I am hoping that the Flash memory I see on ESP-01 boards is _not_ a fair sampling of what has been installed on ESP-12F modules. If it is this will not go well.
 
 ## Pin Name Clarifications and Terms:
 * GPIO9, /HOLD, SD3, and IO<sub>3</sub> all refer to the same connection but from different perspectives.
@@ -105,7 +105,7 @@ The SPI Flash memory pins for /WP and /HOLD are still connected; however, they s
 This is for the ideal case where an ESP8266 Module works well with all SPI Flash Modes, QIO, QOUT, DIO, and DOUT. While we don't use QIO or QOUT mode, a device that functions with those options is more likely to support turning off pin functions /WP and /HOLD in a way we are familiar with.
 
 #### <sup>1</sup> Nuance 
-Not all Flash devices that claim to disable pin function /WP with QE=1, fully do so. To fully ignore the /WP pin, some Flash require SRP1 and SRP0 set to 0. This was my case with BergMicro, Winbond, and XMC Flash; however, GigaDevice worked as I expected. I must be reading something, into the datasheet, that is not there.
+Not all Flash devices that claim to disable pin function /WP with QE=1, fully do so. To fully ignore the /WP pin, some Flash require SRP1 and SRP0 set to 0. This was my case with BergMicro, Winbond, and XMC Flash; however, GigaDevice worked as I expected. I must be reading something, into the datasheet, that is not there. From what I have seen so far except for the QE bit, all bits in SR1 and SR2 should be zero.
 
 [Link to example](https://github.com/mhightower83/SpiFlashUtils/tree/master/examples)
 <!--
