@@ -34,7 +34,7 @@ These worked; however, scaling does not :(
 
 [[images/Ringing/Ringing0-1.png]]
 -->
-[[images/Ringing/Ringing0-1.png]]
+<img src="../images/Ringing/Ringing0-1.png" width="50%">
 
 
 ## My Summary Thoughts
