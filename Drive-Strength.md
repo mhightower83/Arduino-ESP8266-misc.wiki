@@ -23,7 +23,19 @@ So concluding: the ESP32 can drive 50mA or so on an output pin, but this may lea
 ["Pull up resistor (47k or 10k) on the MISO pin"](https://github.com/esp8266/Arduino/issues/6007#issuecomment-705805657) This has proven to be a successful solution for many with the "ESP.deepSleep hangs after wakeup" issue. If this is from ringing caused by a strong Flash Chip output pin, a series resistor would be a better solution; however, a pullup is much easier to install on an existing board. TODO: Check DOUT for traces of ringing with an Oscilloscope. If ringing is present, this could explain a wide range of infrequent crashes like exception 28 and many others possibly due to bad ICACHE Flash reads. Note, Keep [Tech-TX](https://github.com/esp8266/Arduino/issues/6007#issuecomment-1205892703) concerns on XTX Flash memory issues for sleep/wakeup. I think in the discussion for "ESP.deepSleep hangs after wakeup" issue, there are two causes being reported/discussed. Additional concerns for XTX and maybe other manufacturers, output drive current specifications are asymmetric, 1.6ma for low and 100ua for high. It is easy to see how a pullup might help. CMOS inputs are capacitive and I would expect a symmetric drive current.
 
 ## Signal Limits 
-Espressif's ESP8266EX Datasheet [5.1. Electrical Characteristics](https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf#page=25) is missing an "Absolute Maximum" specification all we have are operating values. On the low side for an input pin, we have -0.3V, and the high side at 3.6V. This is significant when you start to evaluate ringing at an input. I am seeing -1V with an output driven by GPIO5. It might be even lower since my oscilloscope is rated at 50MHz. As a reference point, SPI Flash datasheets commonly have -0.5V as the minimum allowed and an "Absolute Maximum" of -2V. This means anything in between would not damage the part, but may not provide reliable behavior. So with the ESP8266, we need to be above -0.3V. A series resistor can help with this. (TODO: get some pictures from the oscilloscope.)
+Espressif's ESP8266EX Datasheet [5.1. Electrical Characteristics](https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf#page=25) is missing an "Absolute Maximum" specification all we have are operating values. On the low side for an input pin, we have -0.3V, and the high side at 3.6V. This is significant when you start to evaluate ringing at an input. I am seeing -1V with an output driven by GPIO5. It might be even lower since my oscilloscope is rated at 50MHz. As a reference point, SPI Flash datasheets commonly have -0.5V as the minimum allowed and an "Absolute Maximum" of -2V. This means anything in between would not damage the part, but may not provide reliable behavior. So with the ESP8266, we need to be above -0.3V. A series resistor can help with this. (TODO: get some pictures from the oscilloscope.) 
+<!--
+These worked; however, scaling does not :(
+[1]: ../images/Ringing/Ringing0-1.png "Ringing"
+
+![Ringing](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/images/Ringing/Ringing0-1.png)
+
+[![Ringing][1]]
+
+[[images/Ringing/Ringing0-1.png]]
+-->
+[[images/Ringing/Ringing0-1.png]]
+
 
 ## My Summary Thoughts
 
