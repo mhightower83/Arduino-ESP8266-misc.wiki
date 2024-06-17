@@ -33,6 +33,8 @@ These worked; however, scaling does not :(
 [![Ringing][1]]
 
 [[images/Ringing/Ringing0-1.png]]
+
+Also note preview does not work because of the path level change between editing and saved
 -->
 <img src="images/Ringing/Ringing0-1.png" width="50%">
 
