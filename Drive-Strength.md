@@ -39,6 +39,16 @@ Also, wiki links to here fail unless I use the full web path :(
 -->
 <img src="https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/images/Ringing/Ringing0-1.png" width="50%">
 
+0" wire 
+
+<img src="https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/images/Ringing/Ringing6-2.png" width="50%">
+
+6" wire 
+
+<img src="https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/images/Ringing/Ringing12-3.png" width="50%"> 
+
+12" wire 
+
 
 ## My Summary Thoughts
 
