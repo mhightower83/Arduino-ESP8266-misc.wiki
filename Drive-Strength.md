@@ -36,7 +36,7 @@ These worked; however, scaling does not :(
 
 Also note preview does not work because of the path level change between editing and saved
 -->
-<img src="../images/Ringing/Ringing0-1.png" width="50%">
+<img src="images/Ringing/Ringing0-1.png" width="50%">
 
 
 ## My Summary Thoughts
