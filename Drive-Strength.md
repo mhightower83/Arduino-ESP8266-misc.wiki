@@ -35,6 +35,7 @@ These worked; however, scaling does not :(
 [[images/Ringing/Ringing0-1.png]]
 
 Also note preview does not work because of the path level change between editing and saved
+Also, wiki links to here fail unless I use the full web path :(
 -->
 <img src="https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/images/Ringing/Ringing0-1.png" width="50%">
 
