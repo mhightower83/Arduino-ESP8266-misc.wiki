@@ -58,6 +58,8 @@ Your success with this will vary with the SPI Flash memory used on your ESP modu
 ## A Guide to making GPIO9 and GPIO10 work
 
 ### What is the hardware and NONOS SDK expecting?
+Espressif's [SPI Flash Modes](https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/spi-flash-modes.html) provides good background knowledge of supported Flash Modes and the [FAQ](https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/spi-flash-modes.html#frequently-asked-questions) covers when they don't work.
+
 The ESP8266EX BootROM expects:
 * The Flash to support 16-bit Writes to Flash Status Register-1 using Flash instruction 01h. For many newer Flash parts, the datasheets describe this as legacy support.
 * The Flash has a Quad Enable bit in the Status Register at S9/BIT9. AKA BIT1 in Status Register-2.
