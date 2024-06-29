@@ -12,7 +12,7 @@
 
 1. The safest path is to avoid C++ classes for ISRs. And avoid class instantiation inside an ISR.    
 
-There may be other rare situations; however, #1 may be the most common. The best practice keep your ISR as short and simple as possible. Allocate any DRAM needed outside the routine and defer more detailed processing to the main loop.
+There may be other rare situations; however, #1 may be the most common. It is a good practice to keep ISRs as short and simple as possible. Allocate any DRAM needed outside the routine and defer more detailed processing to the main loop.
 
 ### Why do ISRs need to be in IRAM?
 The first immediate answer you might think is "to keep execution fast", while true it is not the main reason for the ESP8266. The ESP8266 has three places for executing code ROM, IRAM, and ICACHE (instruction cache - instructions read from flash and saved for repeated execution).
@@ -30,9 +30,9 @@ This exception was reported in these recent issues:
 # Exception 3
 "LoadStoreErrorCause - Processor internal physical address or data error during instruction fetch" - Register `EXCVADDR` will have the pointer address attempting the load or store operation. And, register `EPC1` will have the code address performing the access. The storage must be accessed as aligned 32-bit data elements. Access 8 or 16-bit elements can cause this exception. Unaligned access would fail with [Exception 9](#exception-9).
 
-1. This exception is common when incorrectly accessing [PROGMEM](PROGMEM.rst) storage. To access PROGMEM you need to use the supporting APIs.
+1. This exception is common when accessing [PROGMEM](PROGMEM.rst) storage incorrectly. To access PROGMEM you need to use the supporting APIs.
 
-1. You can construct word-aligned pointers to access ICACHE/PROGMEM with some success. However, the compiler tries really hard to optimize things. And, each newer compiler does a better job of it. I have seen a word access pointer where a word was read, but only a byte was used. A newer compiler changed the word pointer into a byte pointer read. This works fine for DRAM, but not with IRAM or ICACHE.
+1. You can construct word-aligned pointers to access ICACHE/PROGMEM with some success. However, the compiler tries hard to optimize things. And, each newer compiler does a better job of it. I have seen a word access pointer where a word was read, but only a byte was used. A newer compiler changed the word pointer into a byte pointer read. This works fine for DRAM, but not with IRAM or ICACHE.
 
 # Exception 9
 "LoadStoreAlignmentCause - Load or store to an unaligned address" - Register `EXCVADDR` will have the pointer address attempting the load or store operation. And, register `EPC1` will have the code address performing the access. A common example is a 16-bit value being addressed at an odd address. Or a 32-bit value split across two 16-bit address slots.
@@ -48,7 +48,7 @@ This exception was reported in these recent issues:
 
 1. A callback function address stored in a block of allocated memory that was previously freed. The freed allocation is reallocated and the value is overwritten.
 
-1. Calling a weak function that was declared, but no function was defined in the build. No linker errors or warnings for this scenario.
+1. Calling a weak function that was declared, but no function was defined in the build: no linker errors or warnings for this scenario.
 
 # Exception 28
 "LoadProhibitedCause - A load referenced a page mapped with an attribute that does not permit loads" - Memory read with an invalid address. For us, these are commonly memory address ranges without any memory behind them on the SoC. Register `EXCVADDR` will have the invalid pointer address used in the load operation. And register `EPC1` will have the code address performing the access.
@@ -61,7 +61,7 @@ This exception was reported in these recent issues:
 
 1. Attempts to read strings, tables, or any other elements in Flash from an ISR may sometimes read zeros. Pointers to pointers in the Flash address space are more likely to result in this exception than the other data read. See [Why do ISRs need to be in IRAM?](#why-do-isrs-need-to-be-in-iram).
 
-1. There may be an issue with the VTables: "Flash" option and an ISR using a C++ class with virtual methods. Try VTables: "DRAM" or VTables: "IRAM". Depending on how the VTables are accessed, this could also express as an Exception 0. See [Why do ISRs need to be in IRAM?](#why-do-isrs-need-to-be-in-iram).
+1. There may be an issue with the VTables: "Flash" option and an ISR using a C++ class with virtual methods. Try VTables: "DRAM" or VTables: "IRAM". Depending on how the VTables are accessed, this could also be expressed as an Exception 0. See [Why do ISRs need to be in IRAM?](#why-do-isrs-need-to-be-in-iram).
 
 # Exception 29
 "StoreProhibitedCause - A store referenced a page mapped with an attribute that does not permit stores" - Memory writes to an invalid address. For us, these are commonly memory address ranges without any memory behind them on the SoC. Register `EXCVADDR` will have the invalid pointer address attempting the store operation. And register `EPC1` will have the code address performing the access.
