@@ -109,7 +109,11 @@ This is for the ideal case where an ESP8266 Module works well with all SPI Flash
 #### <sup>1</sup> Nuance 
 Not all Flash devices that claim to disable pin function /WP with QE=1, fully do so. To fully ignore the /WP pin, some Flash require SRP1 and SRP0 set to 0. This was my case with BergMicro, Winbond, and XMC Flash; however, GigaDevice worked as I expected. I must be reading something, into the datasheet, that is not there. From what I have seen so far except for the QE bit, it would be best that all bits in SR1 and SR2 are zero.
 
-[Link to examples](https://github.com/mhightower83/SpiFlashUtils/tree/master/examples)
+### Sample Code and Library
+[SpiFlashUtils](https://github.com/mhightower83/SpiFlashUtils) library
+* [An Analyze example](https://github.com/mhightower83/SpiFlashUtils/blob/master/examples/Analyze/Analyze.ino) to evaluate if the Flash supports turning off pin features /WP and /HOLD. It also generates a program stub for your Sketch utilizing the SpiFlashUtils library.
+* [Link to all of the examples](https://github.com/mhightower83/SpiFlashUtils/tree/master/examples)
+
 <!--
 Assumptions have been made in reality it gets complicated. See [Possible complications](Pins-GPIO9-and-GPIO10/#possible-complications). 
 
