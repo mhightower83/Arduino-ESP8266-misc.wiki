@@ -34,9 +34,9 @@ The other pins on that edge are not usable for gpio afaik.
 
 Develo said, "There is no guide that provides specifics." The goal here is to provide some guidance. What has worked, why, and hopefully, enough details to make it repeatable.
 
-## Why does GPIO10 work and not GPIO9?
+## Why does GPIO9 work and not GPIO10?
 
-GPIO10 is connected to the /WP pin on the SPI Flash. Yet in many cases, it works as a GPIO pin without any issue on many devices.
+GPIO9 is connected to the /WP pin on the SPI Flash. Yet in many cases, it works as a GPIO pin without any issue on many devices.
 For the why? We focus on SPI Flash Status Register's BIT8 and BIT7 in the Flash memory datasheet. 
 When these bits are 0, pin /WP is ignored. 
 And, this tends to be the factory default. 
@@ -46,11 +46,11 @@ For example, EN25Q32C is different; It has only one status register and no QE bi
 It _does_ have a Status Register BIT6, WPDis, to disable pin function /WP.
 And, the pin function /HOLD does not exist on this part only an SD3 pin.
 
-It is easy to see why GPIO9 does not work. 
+It is easy to see why GPIO10 does not work. 
 For the case SPI Flash Mode: "DIO", when the Flash pin /HOLD is active, the Flash chip's SPI bus operation is put on hold (stopped) allowing for a higher priority bus activity. 
 When held on hold too long, as in the case of the GPIO9 set LOW, a WDT Reset occurs.
 
-However, if your module has an EON EN25Q32C the GPIO9 pin will work. That Flash memory does not have a /HOLD function. The status register bits are quite different, I do not know if GPIO10 works.
+However, if your module has an EON EN25Q32C the GPIO10 pin will work. That Flash memory does not have a /HOLD function. The status register bits are quite different, I do not know if GPIO9 works.
 
 Your success with this will vary with the SPI Flash memory used on your ESP module. There are a lot of differences between vendors.
 </details>
@@ -131,7 +131,7 @@ To reclaim GPIO pins 9 and 10, we need the Flash chip to ignore /WP and /HOLD fu
 
 > It is easy to see why GPIO9 did not work. You cannot load code from Flash when the device is stuck on hold. Why did GPIO10 work? 
 >
-> GPIO10 is connected to /WP on the SPI Flash. As long as Status Register BIT8 and BIT7 (split across Status Registers 1 and 2) are 0, the /WP pin is ignored. And, this tends to be the factory default. Confirmed with datasheets for: W25Q32 bits SRL:SRP=0:0, GD25Q32C bits SRP1:SRP0=0:0, XM25Q32C SRP1:SRP0=0:0, ...
+> GPIO9 is connected to /WP on the SPI Flash. As long as Status Register BIT8 and BIT7 (split across Status Registers 1 and 2) are 0, the /WP pin is ignored. And, this tends to be the factory default. Confirmed with datasheets for: W25Q32 bits SRL:SRP=0:0, GD25Q32C bits SRP1:SRP0=0:0, XM25Q32C SRP1:SRP0=0:0, ...
 
 The BootROM configures the SPI0 controller and the SPI Flash Status Registers to match the Flash Mode defined in the `.bin` header. When the Flash Mode is DIO or DOUT, the QE bit is cleared. (For QIO and QOUT, the QE bit is set.) Thus, when the ESP8266 is paired with 100% compatible Flash memory, the QE bit will always be 0 for the `SPI Flash Mode: "DIO"` selection. In this ideal case, we could set the volatile copy of the QE bit from `preinit()` or `setup()` at each boot, before using `pinMode()` to configure GPIO9 and GPIO10 for our Sketch.
 Assumptions have been made in reality it gets complicated. See [Possible complications](Pins-GPIO9-and-GPIO10/#possible-complications). 
