@@ -3,8 +3,8 @@
 Spoiler first. This solution should work in most cases for the ESP-12F Module and the NodeMCU 1.0 DEV board. However, It all depends on the SPI Flash chip the module manufacturer selected. The few I have are working. I hope the Flash memory I see on ESP-01 boards is _not_ a fair sampling of what has been installed on ESP-12F modules. If it is this will not go well. With all the variability in SPI Flash memory, I don't believe you can have a comprehensive solution. That said, the modules I have on hand are working! So I think this is worth sharing.
 
 ## Pin Name Clarifications and Terms:
-* GPIO9, /HOLD, SD3, and IO<sub>3</sub> all refer to the same connection but from different perspectives.
-* GPIO10, /WP, SD2, and IO<sub>2</sub> all refer to the same connection but from different perspectives.
+* GPIO9, /HOLD, Flash SD3, Espressif SD_D2, and IO<sub>3</sub> all refer to the same connection, but from different perspectives.
+* GPIO10, /WP, Flash SD2, Espressif SD_D3, and IO<sub>2</sub> all refer to the same connection, but from different perspectives.
 * The ESP8266 mux decides if the SPI0 controller has the pin connection or if the GPIO has the pin. You alter this assignment when you call `pinMode`. Example `pinMode(9, SPECIAL)` assigns the connection to the SPI0 controller. Where, `pinMode(9, OUTPUT)` connects to a GPIO output function or `pinMode(9, INPUT)` connects to a GPIO input function.
 * Quad Enable, QE, is a bit in the Flash Status Register. When QE is set, pin functions /WP[<sup>1</sup>](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10/#1-nuance) and /HOLD are disabled. This allows the Chip to reuse those pins in SPI Modes QIO or QOUT without creating conflicts.
 * SR1, SR2, and SR3 refer to 8-bit SPI Status Registers 1, 2, and 3.
