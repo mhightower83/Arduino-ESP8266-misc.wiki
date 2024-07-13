@@ -3,6 +3,7 @@
 Spoiler first. This solution should work in most cases for the ESP-12F Module and the NodeMCU 1.0 DEV board. However, It all depends on the SPI Flash chip the module manufacturer selected. The few I have are working. I hope the Flash memory I see on ESP-01 boards is _not_ a fair sampling of what has been installed on ESP-12F modules. If it is this will not go well. With all the variability in SPI Flash memory, I don't believe you can have a comprehensive solution. That said, the modules I have on hand are working! So I think this is worth sharing.
 
 ## Pin Name Clarifications and Terms:
+* WIP there are inconsistencies in which pin is GPIO9 vs GPIO10 and SD2 vs SD3 - the usage shown here may be confused/reversed.
 * GPIO9, /WP, SD2, and IO<sub>2</sub> all refer to the same connection but from different perspectives.
 * GPIO10, /HOLD, SD3, and IO<sub>3</sub> all refer to the same connection but from different perspectives.
 * The ESP8266 mux decides if the SPI0 controller has the pin connection or if the GPIO has the pin. You alter this assignment when you call `pinMode`. Example `pinMode(9, SPECIAL)` assigns the connection to the SPI0 controller. Where, `pinMode(9, OUTPUT)` connects to a GPIO output function or `pinMode(9, INPUT)` connects to a GPIO input function.
