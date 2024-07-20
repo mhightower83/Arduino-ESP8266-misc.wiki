@@ -79,7 +79,7 @@ If the Status Register `WEL` bit is still set after a Write Status Register, thi
 
 This may explain why some ESP8266 Modules have silkscreen marks of DIO or QIO on the back of the antenna area. The ones marked with DIO may have Flash chips that technically support QIO but are incompatible with the ESP8266's BootROM code for QIO. However, they work fine using DIO.
 
-The Winbond W25Q128JVSIQ and others support 8-bit and legacy 16-bit writes to Status Register-1. Note older parts with `only` legacy 16-bit Write Status Register-1 are still in the supply chain and shipping. 
+The Winbond W25Q128JVSIQ and others support 8-bit and legacy 16-bit writes to Status Register-1. Note older parts with _only_ legacy 16-bit Write Status Register-1 are still in the supply chain and shipping. 
 Also, vendors like GigaDevice GD25Q32 only support discrete 8-bit Write Status Registers 1, 2 & 3 then, the BootROM initialization fails to change the current mode. 
 
 
