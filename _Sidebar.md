@@ -60,20 +60,20 @@
   <summary>Project Research Notes</summary>
 
    * [433MHz Transmitter Receiver](433MHz-Transmitter-Receiver)
-   * [WiFi Packet Sniffer links](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/WiFi-Packet-Sniffers)
-   * [Motion Detection](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Motion-Detection)
    * [Air Quality Sensors](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Air-Quality-Sensor)
    * [Gas Sensors](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Natural-Gas,-NG-Sensor)
+   * [Motion Detection](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Motion-Detection)
    * [Using GPIO Pins 9 & 10 on ESP-12F or NodeMCU](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10#research-notes-for-nodemcu-10)
+   * [WiFi Packet Sniffer links](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/WiFi-Packet-Sniffers)
 </details>
 <details>
   <summary>ESP8266 Libraries</summary>
 
-   * [BacktraceLog Library](https://github.com/mhightower83/BacktraceLog)
    * [AbendInfo Library](https://github.com/mhightower83/AbendInfo)
-   * [Stream WiFi to Wireshark (ESP32S3)](https://github.com/mhightower83/WiFiPcap)
+   * [BacktraceLog Library](https://github.com/mhightower83/BacktraceLog)
    * [MAX31855K Library](https://github.com/mhightower83/MAX31855K/wiki)
    * [Spi0 Flash Utilities for GPIO9/10](https://github.com/mhightower83/SpiFlashUtils?tab=readme-ov-file#spi0-flash-utilities)
+   * [Stream WiFi to Wireshark (ESP32S3)](https://github.com/mhightower83/WiFiPcap)
 </details>
 <details>
   <summary>Bash Scripts</summary>
