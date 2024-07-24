@@ -71,6 +71,7 @@
 
    * [AbendInfo Library](https://github.com/mhightower83/AbendInfo)
    * [BacktraceLog Library](https://github.com/mhightower83/BacktraceLog)
+   * [Arduino wrapper for JedecJep106Lib](https://github.com/mhightower83/JedecJep106Lib)
    * [MAX31855K Library](https://github.com/mhightower83/MAX31855K/wiki)
    * [Spi0 Flash Utilities for GPIO9/10](https://github.com/mhightower83/SpiFlashUtils?tab=readme-ov-file#spi0-flash-utilities)
    * [Stream WiFi to Wireshark (ESP32S3)](https://github.com/mhightower83/WiFiPcap)
