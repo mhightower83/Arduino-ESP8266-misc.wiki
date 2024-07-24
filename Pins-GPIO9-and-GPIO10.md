@@ -11,8 +11,6 @@ Spoiler first. This solution should work in most cases for the ESP-12F Module an
 * S6, S9, and S15 refer to bits in the SPI Flash Status Registers. SR1 bits 0 - 7 are S0 - S7. SR2 bits 0 - 7 are S8 - S17.
 
 ## A Review of Past Attempts
-<details>
-<summary>Expand or collapse view</summary>
 
 Over the years, attempts to reclaim GPIO9 and GPIO10 have centered around hardware modifications: cutting traces, lifting pads, strapping /WP, and /HOLD Flash pins to +V directly or through pull-up resistors. If you do this, always use a pullup resistor.
 * [ESP8266 ESP-201 module - freeing up GPIO9 and GPIO10](https://smarpl.com/content/esp8266-esp-201-module-freeing-gpio9-and-gpio10) 
@@ -53,7 +51,15 @@ When held on hold too long, as in the case of the GPIO9 set LOW, a WDT Reset occ
 However, if your module has an EON EN25Q32C the GPIO9 pin will work. That Flash memory does not have a /HOLD function. The status register bits are quite different, I do not know if GPIO10 works.
 
 Your success with this will vary with the SPI Flash memory used on your ESP module. There are a lot of differences between vendors.
-</details>
+
+See library [SpiFlashUtils](https://github.com/mhightower83/SpiFlashUtils) for "How to" and more details.
+
+##
+##
+##
+##
+##
+## ------- Delete Below -- Merged into Library README ------
 
 ## A Guide to making GPIO9 and GPIO10 work
 
