@@ -2,13 +2,26 @@
 
 Spoiler first. This solution should work in most cases for the ESP-12F Module and the NodeMCU 1.0 DEV board. However, It all depends on the SPI Flash chip the module manufacturer selected. The few I have are working. I hope the Flash memory I see on ESP-01 boards is _not_ a fair sampling of what has been installed on ESP-12F modules. If it is this will not go well. With all the variability in SPI Flash memory, I don't believe you can have a comprehensive solution. That said, the modules I have on hand are working! So I think this is worth sharing.
 
-## Pin Name Clarifications and Terms:
-* GPIO9, /HOLD, Flash SD3, Espressif SD_D2, and IO<sub>3</sub> all refer to the same connection, but from different perspectives.
-* GPIO10, /WP, Flash SD2, Espressif SD_D3, and IO<sub>2</sub> all refer to the same connection, but from different perspectives.
-* The ESP8266 mux decides if the SPI0 controller has the pin connection or if the GPIO has the pin. You alter this assignment when you call `pinMode`. Example `pinMode(9, SPECIAL)` assigns the connection to the SPI0 controller. Where, `pinMode(9, OUTPUT)` connects to a GPIO output function or `pinMode(9, INPUT)` connects to a GPIO input function.
-* Quad Enable, QE, is a bit in the Flash Status Register. When QE is set, pin functions /WP[<sup>1</sup>](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10/#1-nuance) and /HOLD are disabled. This allows the Chip to reuse those pins in SPI Modes QIO or QOUT without creating conflicts.
+## Pin Name Clarifications and Terms[:](https://github.com/mhightower83/SpiFlashUtils?tab=readme-ov-file#pin-name-clarifications-and-terms)
+
+* GPIO9, /HOLD, Flash SD3, Espressif SD_D2, and IO<sub>3</sub> all refer to the
+same connection, but from different perspectives.
+* GPIO10, /WP, Flash SD2, Espressif SD_D3, and IO<sub>2</sub> all refer to the
+same connection, but from different perspectives.
+* The ESP8266 mux decides if the SPI0 controller has the pin connection or if
+the GPIO has the pin. You alter this assignment when you call `pinMode`. Example
+`pinMode(9, SPECIAL)` assigns the connection to the SPI0 controller. Where,
+`pinMode(9, OUTPUT)` connects to a GPIO output function or `pinMode(9, INPUT)`
+connects to a GPIO input function.
+* Quad Enable, QE, is a bit in the Flash Status Register. When QE is set, pin
+functions /WP and /HOLD are disabled. This allows the Chip to reuse those pins
+in SPI Modes QIO or QOUT without creating conflicts.
+* SRP1 and SRP0 refer to Status Register Protect-1 and Status Register
+Protect-0. Not all flash memory implements these bits; however, when they do,
+SRP1:SRP0 may implement an ignore /WP function.
 * SR1, SR2, and SR3 refer to 8-bit SPI Status Registers 1, 2, and 3.
-* S6, S9, and S15 refer to bits in the SPI Flash Status Registers. SR1 bits 0 - 7 are S0 - S7. SR2 bits 0 - 7 are S8 - S17.
+* S6, S9, and S15 refer to bits in the SPI Flash Status Registers. SR1 bits
+0 - 7 are S0 - S7. SR2 bits 0 - 7 are S8 - S17.
 
 ## A Review of Past Attempts
 
@@ -52,15 +65,11 @@ However, if your module has an EON EN25Q32C the GPIO9 pin will work. That Flash 
 
 Your success with this will vary with the SPI Flash memory used on your ESP module. There are a lot of differences between vendors.
 
-See library [SpiFlashUtils](https://github.com/mhightower83/SpiFlashUtils) for "How to" and more details.
+More insight can be found in the library's [Theory of Operation](https://github.com/mhightower83/SpiFlashUtils?tab=readme-ov-file#theory-of-operation) section of the readme.
 
-##
-##
-##
-##
-##
-## ------- Delete Below -- Merged into Library README ------
+See library [SpiFlashUtils](https://github.com/mhightower83/SpiFlashUtils?tab=readme-ov-file#spi0-flash-utilities) for "How to" and more details.
 
+<!--
 ## A Guide to making GPIO9 and GPIO10 work
 
 ### What is the hardware and NONOS SDK expecting?
@@ -90,7 +99,6 @@ Also, vendors like GigaDevice GD25Q32 only support discrete 8-bit Write Status R
 
 
 ### Theory of Operation
-<!-- ~We now look at the SPI Flash Status Register-2's QE bit.~  -->
 On an 8-pin SPI Flash, two of the pins function as either /WP (Write Protect) and /HOLD or two data pins SD2 and SD3 when in a Quad-data mode. When QE is clear the pin functions /WP and /HOLD are enabled. If the /HOLD pin is held `LOW`, the Flash is put on hold and its output lines float. If /HOLD is `LOW` too long, a WDT Reset will occur. When QE is set, the pin functions /WP[<sup>1</sup>](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10/#1-nuance) and /HOLD are disabled and those physical pins become SD2 and SD3 when Quad transfers are made, which only occurs with a quad Flash instruction. Otherwise, the pins float and are ignored by the Flash. 
 
 By selecting `SPI Flash Mode: "DIO"` for our Sketch build, we have the SPI0 controller setup for DIO operations thus no Quad Flash instructions will be used.
@@ -108,33 +116,8 @@ Library [SpiFlashUtils](https://github.com/mhightower83/SpiFlashUtils) provides 
 * [An Analyze example](https://github.com/mhightower83/SpiFlashUtils/blob/master/examples/Analyze/Analyze.ino) to evaluate if the Flash supports turning off pin features /WP and /HOLD. It also generates a program stub for your Sketch utilizing the SpiFlashUtils library.
 * [Link to all of the examples](https://github.com/mhightower83/SpiFlashUtils/tree/master/examples)
 
-<!--
-Assumptions have been made in reality it gets complicated. See [Possible complications](Pins-GPIO9-and-GPIO10/#possible-complications). 
-
-In the Status Register, there is the QE bit, Quad Enable. This bit toggles the function of two dual-purpose SPI Flash pins, /WP(IO<sub>2</sub>) and /HOLD(IO<sub>3</sub>).
- to function as data pins when set. Otherwise, 
-
-When the Flash Mode is DIO or DOUT the QE bit is clear. (For QIO and QOUT, the QE bit is set.) Thus, when the ESP8266 is paired with 100% compatible Flash memory, the QE bit will always be 0 for the `SPI Flash Mode: "DIO"` selection. 
-
-
-
-In this ideal case, we could set the volatile copy of the QE bit from `preinit()` or `setup()` at each boot, before using `pinMode()` to configure GPIO9 and GPIO10 for our Sketch.
-Assumptions have been made in reality it gets complicated. See [Possible complications](Pins-GPIO9-and-GPIO10/#possible-complications). 
-
-To reclaim GPIO pins 9 and 10, we need the Flash chip to ignore /WP and /HOLD functions. From the datasheets I have read when QE=1, pins /WP (IO<sub>2</sub>) and /HOLD (IO<sub>3</sub>) are ignored for Modes DOUT and DIO. For Quad operations, these pins are repurposed for data bits IO<sub>2</sub> and IO<sub>3</sub>. Otherwise, they are ignored. If we promise not to use Quad SPI commands, we should be able to use GPIO9 and GPIO10 for our needs.
-
-> It is easy to see why GPIO9 did not work. You cannot load code from Flash when the device is stuck on hold. Why did GPIO10 work? 
->
-> GPIO10 is connected to /WP on the SPI Flash. As long as Status Register BIT8 and BIT7 (split across Status Registers 1 and 2) are 0, the /WP pin is ignored. And, this tends to be the factory default. Confirmed with datasheets for: W25Q32 bits SRL:SRP=0:0, GD25Q32C bits SRP1:SRP0=0:0, XM25Q32C SRP1:SRP0=0:0, ...
-
-The BootROM configures the SPI0 controller and the SPI Flash Status Registers to match the Flash Mode defined in the `.bin` header. When the Flash Mode is DIO or DOUT, the QE bit is cleared. (For QIO and QOUT, the QE bit is set.) Thus, when the ESP8266 is paired with 100% compatible Flash memory, the QE bit will always be 0 for the `SPI Flash Mode: "DIO"` selection. In this ideal case, we could set the volatile copy of the QE bit from `preinit()` or `setup()` at each boot, before using `pinMode()` to configure GPIO9 and GPIO10 for our Sketch.
-Assumptions have been made in reality it gets complicated. See [Possible complications](Pins-GPIO9-and-GPIO10/#possible-complications). 
--->
-
-
 
 ## Review and Considerations
-<!-- ~Conclusion: With proper initialization, GPIO pins 9 and 10 are usable without crashing.~ -->
 * No generic solution for all modules. There are too many partially compatible Flash memories in use.
 * Select a non-quad SPI Flash Mode: DIO or DOUT. For the Arduino IDE selection `Tools->Board: "NodeMCU v1.0"`, DIO is internally selected.
 * After BootROM and NONOS SDK init, the state of the GPIO pins 9 and 10 is equivalent to `pinMode( , SPECIAL)`. These pins are actively driven. 
@@ -159,7 +142,7 @@ Setting the non-volatile copy of QE=1 may not always work for every flash device
 * Not all Flash chips support 16-bit status register writes. eg. QD25Q32E
 * Not all devices that support 16-bit register writes support 8-bit status register writes to status register-2. eg. BG25Q32A
 * Each Flash Chip vendor of interest, may need individual initialization code.
-
+-->
 
 <!--
 # WIP - old fragments
