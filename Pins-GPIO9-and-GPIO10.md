@@ -2,6 +2,8 @@ Using GPIO9 and GPIO10 on ESP-12F Module or NodeMCU 1.0
 
 Spoiler first. This solution should work in most cases for the ESP-12F Module and the NodeMCU 1.0 DEV board. However, It all depends on the SPI Flash chip the module manufacturer selected. The few I have are working. I hope the Flash memory I see on ESP-01 boards is _not_ a fair sampling of what has been installed on ESP-12F modules. If it is this will not go well. With all the variability in SPI flash memory, I don't believe you can have a comprehensive solution. That said, the modules I have on hand are working! So I think this is worth sharing.
 
+See the library [SpiFlashUtils](https://github.com/mhightower83/SpiFlashUtils) link.
+
 ## Pin Name Clarifications and Terms[:](https://github.com/mhightower83/SpiFlashUtils?tab=readme-ov-file#pin-name-clarifications-and-terms)
 
 * GPIO9, /HOLD, Flash SD3, Espressif SD_D2, and IO<sub>3</sub> all refer to the
