@@ -69,7 +69,7 @@ Your success with this will vary with the SPI Flash memory used on your ESP modu
 
 More insight can be found in the library's [Theory of Operation](https://github.com/mhightower83/SpiFlashUtils?tab=readme-ov-file#theory-of-operation) section of the readme.
 
-See library [SpiFlashUtils](https://github.com/mhightower83/SpiFlashUtils?tab=readme-ov-file#spi0-flash-utilities) for "How to" and more details.
+See library [SpiFlashUtils](https://github.com/mhightower83/SpiFlashUtils?tab=readme-ov-file#spi0-flash-utilities) for "How to" and details on reclaiming the use of both GPIO9 and GPIO10.
 
 <!--
 ## A Guide to making GPIO9 and GPIO10 work
