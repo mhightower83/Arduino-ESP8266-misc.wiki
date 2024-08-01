@@ -63,7 +63,7 @@
    * [Air Quality Sensors](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Air-Quality-Sensor)
    * [Gas Sensors](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Natural-Gas,-NG-Sensor)
    * [Motion Detection](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Motion-Detection)
-   * [GPIO Pins 9 & 10 on ESP-12F](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10#research-notes-for-nodemcu-10)
+   * [GPIO Pins 9 & 10 on ESP-12F](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10)
    * [WiFi Packet Sniffer links](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/WiFi-Packet-Sniffers)
 </details>
 <details>
