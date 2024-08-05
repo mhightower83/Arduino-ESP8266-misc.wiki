@@ -69,6 +69,6 @@ This exception was reported in these recent issues:
 1. Writing memory with a NULL or uninitialized pointer containing an invalid address value.
 
 1. When out of memory (OOM), malloc returns a NULL pointer. Be sure to verify success after malloc or other Heap allocation functions.
-> Side note, the SDK may miss checking for a NULL return after malloc. eg. 'ieee80211_setup_ratetable()' does not check for NULL allocation result then cashes with Exception 29 in 'memcpy'. Consider the OOM counter a hint you have run dangerously low on memory.
+> Side note, the SDK may miss checking for a NULL return after malloc. eg. 'ieee80211_setup_ratetable()' does not check for NULL allocation result then crashes with Exception 29 in 'memcpy'. Consider the OOM counter a hint you have run dangerously low on memory.
 
 1. Another possible cause is attempting to dereference a write pointer stowed in a previously freed heap allocation. After a subsequent reallocation of the block, the pointer is destroyed. Be sure to zero old references to freed Heap allocations. For debugging, it may also help to zero any reference pointers in a Heap allocation before free.
