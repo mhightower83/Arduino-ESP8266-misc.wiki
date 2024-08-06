@@ -46,9 +46,17 @@ See [Pins GPIO9 and GPIO10](https://github.com/mhightower83/Arduino-ESP8266-misc
 
 ### Flash DIO to QIO
 If reclaiming GPIO9 and GPIO10, this topic is of no use.
-And, if you are not, it is still of no use.
-It is an academic topic that captures my understanding of how user_spi_flash_dio_to_qio_pre_init would have worked. Because I know I will forget the details.
-What is [user_spi_flash_dio_to_qio_pre_init](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Flash-DIO-to-QIO-Mode#configuring-flash-dio-to-qio-mode) about?
+This is more of an academic topic that captures my understanding of how `user_spi_flash_dio_to_qio_pre_init()` would have worked. Because I know I will forget the details.
+What is [`user_spi_flash_dio_to_qio_pre_init()`](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Flash-DIO-to-QIO-Mode#configuring-flash-dio-to-qio-mode) about?
+
+### Occasional Crashes 
+The possibilities here are endless. However, poor quality flash or noisy board could contribute.
+
+After reviewing some flash datasheets, that discuss the use of /WP signal for preventing flash corruption due to SPI bus data errors, I am left with the question, are some of these occasional crashes possible due to noise and flash quality?
+
+The SPI bus cannot be too unreliable, or we would frequently crash as the iCache hardware has no error detection/recovery process unless you count the HWDT reset. Could higher-quality flash memory and/or a quiet board design help?
+
+I have a sketch, that has been running on one device for 141 days without crashing. The same build on a different device may stay up for 2 weeks, 4 at the most. On the latter, I have had crashes that cannot occur unless the instruction was misread. It is rare to have an event that can be identified with confidence.
 
 ### `flashchip->deviceId` not updated by NONOS SDK
 `flashchip->deviceId` is preset by the Boot ROM and the NONOS SDK does _not_ update to match the actual Flash Chip ID. 
