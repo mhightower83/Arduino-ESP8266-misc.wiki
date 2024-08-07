@@ -49,7 +49,7 @@ If reclaiming GPIO9 and GPIO10, this topic is of no use.
 This is more of an academic topic that captures my understanding of how `user_spi_flash_dio_to_qio_pre_init()` would have worked. Because I know I will forget the details.
 What is [`user_spi_flash_dio_to_qio_pre_init()`](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Flash-DIO-to-QIO-Mode#configuring-flash-dio-to-qio-mode) about?
 
-### Occasional Crashes 
+### Occasional Crashes - speculations 
 The possibilities here are endless. However, poor quality flash or noisy board could contribute.
 
 After reviewing some flash datasheets, that discuss the use of /WP signal for preventing flash corruption due to SPI bus data errors, I am left with the question, are some of these occasional crashes possible due to noise and flash quality?
