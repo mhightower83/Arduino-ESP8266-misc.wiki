@@ -58,9 +58,11 @@ The SPI bus cannot be too unreliable, or we would frequently crash as the iCache
 
 I have a sketch, that has been running on one device for 141 days without crashing. The same build on a different device may stay up for 2 weeks, 4 at the most. On the latter, I have had crashes that cannot occur unless the instruction was misread. It is rare to have an event that can be identified with confidence.
 
+Don't forget the noise left by poor bus capacitors, ringing on long traces/wires, etc.
+
 ### `flashchip->deviceId` not updated by NONOS SDK
 `flashchip->deviceId` is preset by the Boot ROM and the NONOS SDK does _not_ update to match the actual Flash Chip ID. 
-Use `spi_flash_get_id()` or `ESP.getFlashChipId()` to get the real Flash Chip ID. 
+Use `spi_flash_get_id()` or `ESP.getFlashChipId()` to get the "real" Flash Chip ID. 
 ```
 extern uint32_t spi_flash_get_id (void); // <user_interface.h>
 ```
