@@ -1,8 +1,11 @@
 Using GPIO9 and GPIO10 on ESP-12F Module or NodeMCU 1.0
 
-Spoiler first. This solution should work in most cases for the ESP-12F Module and the NodeMCU 1.0 DEV board. However, It all depends on the SPI Flash chip the module manufacturer selected. The few I have are working. I hope the Flash memory I see on ESP-01 boards is _not_ a fair sampling of what has been installed on ESP-12F modules. If it is this will not go well. With all the variability in SPI flash memory, I don't believe you can have a comprehensive solution. That said, the modules I have on hand are working! So I think this is worth sharing.
+Please look at the library [SpiFlashUtils](https://github.com/mhightower83/SpiFlashUtils) for my solution.
+In most cases, this solution should work for the ESP-12F Module and the NodeMCU 1.0 DEV board; however, It all depends on the SPI flash chip the module manufacturer selected. The few I have are working. 
+I assume that board vendors that expose GPIO pins 9 and 10 have made wise choices with their flash chip selection. Allowing the pin functions /WP and /HOLD to be disabled. I am cautiously optimistic about this solution. Confidence will only come with experience.
 
-See the library [SpiFlashUtils](https://github.com/mhightower83/SpiFlashUtils) link.
+To increase my pool of devices for testing, I used the few ESP-01 boards I had on hand. These did not do as well. One of these ESP-01 vendors had chosen a flash memory part that shorted /HOLD to Vcc. I was not expecting to find that.
+
 
 ## Pin Name Clarifications and Terms:
 
