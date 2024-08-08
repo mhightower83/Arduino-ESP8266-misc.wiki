@@ -4,7 +4,7 @@ Please look at the library [SpiFlashUtils](https://github.com/mhightower83/SpiFl
 In most cases, this solution should work for the ESP-12F Module and the NodeMCU 1.0 DEV board; however, It all depends on the SPI flash chip the module manufacturer selected. The few I have are working. 
 I assume that board vendors that expose GPIO pins 9 and 10 have made wise choices with their flash chip selection. Allowing the pin functions /WP and /HOLD to be disabled. I am cautiously optimistic about this solution. Confidence will only come with experience.
 
-To increase my pool of devices for testing, I used the few ESP-01 boards I had on hand. These did not do as well. One of these ESP-01 vendors had chosen a flash memory part that shorted /HOLD to Vcc. I was not expecting to find that.
+> To increase my pool of devices for testing, I used the few ESP-01 boards I had on hand. These did not do as well. One of these ESP-01 vendors had chosen a flash memory part that shorted /HOLD to Vcc. I was not expecting to find that.
 
 
 ## Pin Name Clarifications and Terms:
