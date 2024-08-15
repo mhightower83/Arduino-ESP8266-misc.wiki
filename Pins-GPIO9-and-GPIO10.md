@@ -40,6 +40,7 @@ Over the years, attempts to reclaim GPIO9 and GPIO10 have centered around hardwa
 With an unmodified EPS-12E or NodeMCU, some report that GPIO10 works; however, GPIO9 caused WDT Resets.
 * [Another ESP8266 NodeMCU Development Board](https://www.sigmdel.ca/michel/ha/esp8266/doit_nodemcu_v3_en.html)
   * "However, simple experiments using an LED and a tactile switch showed that SD2 cannot be used as a input or output pin. Attempts to use SD2 would freeze the device. Indeed the schematic in the DOIT ESP-12F manual (page 8) shows SD2 and SD3 connected to the /HOLD and /WP pins of the flash memory chip." 
+* [ESP8266 DIO mysteries SOLVED - Peter Scargill's Tech Blog](https://tech.scargill.net/esp8266-dio-mysteries-solved/)
 
 And some clippings from Gitter:
 > StanJ @Tech-TX Feb 24 16:02, February 22, 2021 2:51 AM
@@ -76,6 +77,9 @@ Your success with this will vary with the SPI Flash memory used on your ESP modu
 More insight can be found in the library's [Theory of Operation](https://github.com/mhightower83/SpiFlashUtils?tab=readme-ov-file#theory-of-operation) section of the readme.
 
 See library [SpiFlashUtils](https://github.com/mhightower83/SpiFlashUtils?tab=readme-ov-file#spi0-flash-utilities) for "How to" and details on reclaiming the use of both GPIO9 and GPIO10.
+
+##
+In my writing these days I struggle to see the details (that are in my head) that did not make it to the page. If you happen to see an information gap (or confusing wording), please feel free to open an issue.
 
 <!--
 ## A Guide to making GPIO9 and GPIO10 work
