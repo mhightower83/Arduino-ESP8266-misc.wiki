@@ -4,7 +4,7 @@ In favor of more IRAM space, this NONOS SDK option was not utilized by the Ardui
 Most SPI Flash memory, that supports a QE (Quad Enable) bit at S9 and 16-bit Write Status Register-1 should work. For QIO support with these devices, select the Arduino IDE &rarr; Tools &rarr; SPI Flash Mode: "QIO" build option.
 
 ### What is this `user_spi_flash_dio_to_qio_pre_init`
-Introduced with NONOS SDK Release Version 2.1.0 - Release Notes System.5 [ref](https://github.com/espressif/ESP8266_NONOS_SDK/issues/8#issuecomment-302009367)
+Introduced with NONOS SDK Release Version 2.1.0 - [Release Notes System.5](https://github.com/espressif/ESP8266_NONOS_SDK/issues/8#issuecomment-302009367)
 
 5. Reduce iRAM usage by transferring some functions to flash；
     * add weak function void user_spi_flash_dio_to_qio_pre_init(void). If the DIO to QIO flash mode is not used, users can add an empty user_spi_flash_dio_to_qio_pre_init on the application side to reduce iRAM usage;
