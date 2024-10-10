@@ -5,14 +5,15 @@ This description is based on search results and observations.
 
 Update: It has been a while since I updated. (Going from memory - I believe) In all cases of success with the ESP8266, I was using the runtime patch version of the Espressif SDK v3.05 offered in the current Arduino ESP8266 git. The patch addresses some memory leak issues when using the eWiFi Enterprise option.
 
-# On pfSense->Services->FreeRADIUS->EAP there are 7 config blocks.
+# FreeRADIUS On pfSense
+From pfSense->Services->FreeRADIUS->EAP there are 7 config blocks.
 * EAP
 * Certificates for TLS
-* [EAP-TLS](EAP-TLS)
+* [EAP-TLS](FreeRADIUS#eap-tls)
 * EAP-TLS Cache
 * EAP-TLS with [OCSP](https://en.wikipedia.org/wiki/OCSP_stapling) support
-* [EAP-TTLS](EAP-TTLS)
-* [EAP-PEAP](EAP-PEAP)
+* [EAP-TTLS](FreeRADIUS#eap-ttls)
+* [EAP-PEAP](FreeRADIUS#eap-peap)
 
 ## EAP
 EAP is basically a framework and is used as a transport for the authentication protocol. 
