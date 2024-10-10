@@ -3,14 +3,16 @@
 Notes for FreeRADIUS running on pfsense and the WiFi Enterprise option on the ESP8266.
 This description is based on search results and observations.
 
-On pfSense->Services->FreeRADIUS->EAP there are 7 config blocks.
+Update: It has been a while since I updated. (Going from memory - I believe) In all cases of success with the ESP8266, I was using the runtime patch version of the Espressif SDK v3.05 offered in the current Arduino ESP8266 git. The patch addresses some memory leak issues when using the eWiFi Enterprise option.
+
+# On pfSense->Services->FreeRADIUS->EAP there are 7 config blocks.
 * EAP
 * Certificates for TLS
-* EAP-TLS
+* [EAP-TLS](EAP-TLS)
 * EAP-TLS Cache
 * EAP-TLS with [OCSP](https://en.wikipedia.org/wiki/OCSP_stapling) support
-* EAP-TTLS
-* EAP-PEAP
+* [EAP-TTLS](EAP-TTLS)
+* [EAP-PEAP](EAP-PEAP)
 
 ## EAP
 EAP is basically a framework and is used as a transport for the authentication protocol. 
@@ -19,11 +21,12 @@ While EAP is _not_ an authentication method, it can encapsulate an authenticatio
 
 ## EAP-TLS 
 * The client must have a certificate.
-* Deployment wise may be the most popular
-* The ESP8266 crashes on connect double free of a memory allocation.
+* Deployment-wise, this may be the most popular
+* The ESP8266 crashes on a connection with a double free of memory allocation.
    - May also have memory leaks on reconnects.
       - The heap spaced leaked contains the string for Identity
       - For "anonymous@espressif.com", that is about 40 bytes for the debug build. (16 bytes overhead, 8 byte aligned)
+   - Resolved in current Arduino ESP8266 core git.
 
 ## EAP-TTLS
 ### EAP-TTLS-MD5
