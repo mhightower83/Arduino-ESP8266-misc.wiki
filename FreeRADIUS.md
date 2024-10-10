@@ -3,7 +3,7 @@
 Notes for FreeRADIUS running on pfsense and the WiFi Enterprise option on the ESP8266.
 This description is based on search results and observations.
 
-Update: It has been a while since I updated. (Going from memory - I believe) In all cases of success with the ESP8266, I was using the runtime patch version of the Espressif SDK v3.05 offered in the current Arduino ESP8266 git. The patch addresses some memory leak issues when using the eWiFi Enterprise option.
+Update: It has been a while since I updated. (Going from memory - I believe) In all cases of success with the ESP8266, I was using the runtime patch version of the Espressif SDK v3.05 offered in the current Arduino ESP8266 git. The patch addresses some memory leak issues when using the WiFi Enterprise option.
 
 # FreeRADIUS On pfSense
 From pfSense->Services->FreeRADIUS->EAP there are 7 config blocks.
@@ -16,7 +16,7 @@ From pfSense->Services->FreeRADIUS->EAP there are 7 config blocks.
 * [EAP-PEAP](FreeRADIUS#eap-peap)
 
 ## EAP
-EAP is basically a framework and is used as a transport for the authentication protocol. 
+EAP is effectively a framework used to transport the authentication protocol. 
 It can be used for wireless or wired networks. 
 While EAP is _not_ an authentication method, it can encapsulate an authentication method like MD5, GTC, LEAP, TLS, TTLS, PEAP, and MSCHAPv2.
 
