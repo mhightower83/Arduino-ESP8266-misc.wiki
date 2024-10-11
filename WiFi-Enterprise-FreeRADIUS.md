@@ -28,7 +28,7 @@ While EAP is _not_ an authentication method, it can encapsulate an authenticatio
    - Memory leaks may also be present on reconnects.
       - The heap spaced leaked contains the string for Identity
       - For "anonymous@espressif.com", that is about 40 bytes for the debug build. (16 bytes overhead, 8 byte aligned)
-   - Resolved in current Arduino ESP8266 core git.
+   - Resolved by merged https://github.com/esp8266/Arduino/pull/8746#issue-1482451894 in current Arduino ESP8266 core git.
 
 ## EAP-TTLS
 ### EAP-TTLS-MD5
