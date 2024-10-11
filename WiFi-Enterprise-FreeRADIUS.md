@@ -1,7 +1,8 @@
-# WIP
 # FreeRADIUS
 Notes for FreeRADIUS running on pfsense and the WiFi Enterprise option on the ESP8266.
 This description is based on search results and observations.
+
+Hardware: Used ASUS RT-N16 configured as WiFi AP using FreeRADIUS running on pfsense Fire Wall for authentication.
 
 Update: It has been a while since I updated. (Going from memory - I believe) In all cases of success with the ESP8266, I was using the runtime patch version of the Espressif SDK v3.05 offered in the current Arduino ESP8266 git. The patch addresses some memory leak issues when using the WiFi Enterprise option.
 
@@ -24,7 +25,7 @@ While EAP is _not_ an authentication method, it can encapsulate an authenticatio
 * The client must have a certificate.
 * Deployment-wise, this may be the most popular
 * The ESP8266 crashes on a connection with a double free of memory allocation.
-   - May also have memory leaks on reconnects.
+   - Memory leaks may also be present on reconnects.
       - The heap spaced leaked contains the string for Identity
       - For "anonymous@espressif.com", that is about 40 bytes for the debug build. (16 bytes overhead, 8 byte aligned)
    - Resolved in current Arduino ESP8266 core git.
@@ -45,4 +46,4 @@ Second-most widely supported EAP standard. Works with Windows.
 * To be secure a CA certificate is required on the client! [REF](https://en.wikipedia.org/wiki/Protected_Extensible_Authentication_Protocol), [REF](https://eprint.iacr.org/2002/163.pdf)
 
 MS Challenge Handshake Authentication Protocol version 2
-MSCHAPv2 is a USERNAME/PASSOWRD based authentication method. 
+MSCHAPv2 is a USERNAME/PASSOWRD-based authentication method. 
