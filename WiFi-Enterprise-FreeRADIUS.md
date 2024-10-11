@@ -1,8 +1,8 @@
 # FreeRADIUS
-Notes for FreeRADIUS running on pfsense and the WiFi Enterprise option on the ESP8266.
+Notes for FreeRADIUS running on pfSense and the WiFi Enterprise option on the ESP8266.
 This description is based on search results and observations.
 
-Hardware: Used ASUS RT-N16 configured as WiFi AP using FreeRADIUS running on pfsense Fire Wall for authentication.
+Hardware: Used ASUS RT-N16 configured as WiFi AP using FreeRADIUS running on pfSense Fire Wall for authentication.
 
 Update: It has been a while since I updated. (Going from memory - I believe) In all cases of success with the ESP8266, I was using the runtime patch version of the Espressif SDK v3.05 offered in the current Arduino ESP8266 git. The patch addresses some memory leak issues when using the WiFi Enterprise option.
 
