@@ -10,11 +10,11 @@ Update: It has been a while since I updated. (Going from memory - I believe) In 
 From pfSense->Services->FreeRADIUS->EAP there are 7 config blocks.
 * EAP
 * Certificates for TLS
-* [EAP-TLS](FreeRADIUS#eap-tls)
+* [EAP-TLS](WiFi-Enterprise-FreeRADIUS#eap-tls)
 * EAP-TLS Cache
 * EAP-TLS with [OCSP](https://en.wikipedia.org/wiki/OCSP_stapling) support
-* [EAP-TTLS](FreeRADIUS#eap-ttls)
-* [EAP-PEAP](FreeRADIUS#eap-peap)
+* [EAP-TTLS](WiFi-Enterprise-FreeRADIUS#eap-ttls)
+* [EAP-PEAP](WiFi-Enterprise-FreeRADIUS#eap-peap)
 
 ## EAP
 EAP is effectively a framework used to transport the authentication protocol. 
