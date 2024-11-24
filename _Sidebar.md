@@ -61,6 +61,7 @@
 
    * [433MHz Transmitter Receiver](433MHz-Transmitter-Receiver)
    * [Air Quality Sensors](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Air-Quality-Sensor)
+   * [Garage Door Openers](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Garage-Door-Openers)
    * [Gas Sensors](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Natural-Gas,-NG-Sensor)
    * [Motion Detection](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Motion-Detection)
    * [GPIO Pins 9 & 10 on ESP-12F](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki/Pins-GPIO9-and-GPIO10)
